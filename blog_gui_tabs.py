@@ -36,6 +36,18 @@ def setup_automation_tab(app):
     input_card.pack(fill="x")
 
     tk.Label(input_card, text="포스팅 키워드 (쉼표 구분)", font=app.font_bold, bg=app.color_card, fg=app.color_text_dark).grid(row=0, column=0, sticky="w")
+    
+    def open_presets():
+        import blog_keyword_presets
+        blog_keyword_presets.open_keyword_preset_dialog(app)
+
+    preset_btn = tk.Button(
+        input_card, text="💡 키워드 프리셋 선택기", font=app.font_main,
+        bg="#2563eb", fg="white", bd=0, activebackground="#1d4ed8",
+        activeforeground="white", cursor="hand2", padx=10, command=open_presets
+    )
+    preset_btn.grid(row=0, column=1, sticky="w", padx=10)
+
     app.entry_keywords = app.create_modern_entry(input_card, "ex) 듀라코트 리빙코트, 욕실코팅제", 50)
     app.entry_keywords.grid(row=1, column=0, columnspan=4, pady=(5, 5), sticky="ew")
     # 배포용 autoblog.exe에서는 기본 키워드 세트를 채우고,
