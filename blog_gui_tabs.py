@@ -406,9 +406,9 @@ def setup_automation_tab(app):
         app.lbl_vercel_status.pack(side="left", padx=(12, 0))
         vercel_card.columnconfigure(3, weight=1)
 
-    # 버튼들을 정렬할 프레임 생성 (간격을 가깝게 배치)
+    # 버튼들을 정렬할 프레임 생성 (발행 개수 밑에 왼쪽 정렬하여 배치)
     app.btn_action_frame = tk.Frame(input_card, bg=app.color_card)
-    app.btn_action_frame.grid(row=6, column=2, columnspan=2, sticky="e", pady=(5, 0))
+    app.btn_action_frame.grid(row=7, column=0, columnspan=4, sticky="w", pady=(15, 5))
 
     app.btn_weekday = tk.Button(
         app.btn_action_frame,
@@ -447,18 +447,30 @@ def setup_automation_tab(app):
         relief="flat",
         command=app.start_processing,
     )
-    app.btn_run.pack(side="left")
+    app.btn_run.pack(side="left", padx=(0, 8))
+
+    app.btn_pause = tk.Button(
+        app.btn_action_frame,
+        text="⏸ 일시정지",
+        bg="#f97316",
+        fg="white",
+        font=app.font_bold,
+        padx=20,
+        pady=10,
+        relief="flat",
+        command=app.toggle_pause,
+        state="disabled"
+    )
+    app.btn_pause.pack(side="left")
+
     tk.Label(
         input_card,
         text="월~금: 글쓰기 → hymini1↔hymini11 서로이웃·답글 → 티스토리",
         font=app.font_subtitle,
         bg=app.color_card,
         fg=app.color_text_light,
-    ).grid(row=7, column=0, columnspan=3, sticky="w", pady=(4, 0))
+    ).grid(row=8, column=0, columnspan=4, sticky="w", pady=(4, 0))
 
-    app.btn_pause = tk.Button(input_card, text="⏸ 일시정지", bg="#f97316", fg="white", font=app.font_bold,
-                             padx=20, pady=10, relief="flat", command=app.toggle_pause, state="disabled")
-    app.btn_pause.grid(row=8, column=3, sticky="e")
     app.lbl_quality_status = tk.Label(
         input_card,
         text="품질 점수: 아직 없음",
@@ -466,7 +478,7 @@ def setup_automation_tab(app):
         bg=app.color_card,
         fg=app.color_text_light,
     )
-    app.lbl_quality_status.grid(row=8, column=0, columnspan=3, sticky="w", pady=(6, 0))
+    app.lbl_quality_status.grid(row=9, column=0, columnspan=4, sticky="w", pady=(6, 0))
     app.lbl_quality_details = tk.Label(
         input_card,
         text="세부 항목: 아직 없음",
@@ -474,7 +486,7 @@ def setup_automation_tab(app):
         bg=app.color_card,
         fg=app.color_text_light,
     )
-    app.lbl_quality_details.grid(row=9, column=0, columnspan=3, sticky="w", pady=(2, 0))
+    app.lbl_quality_details.grid(row=10, column=0, columnspan=4, sticky="w", pady=(2, 0))
 
     tk.Label(app.auto_frame, text="진행 로그", font=app.font_bold, bg=app.color_bg, fg=app.color_text_dark).pack(anchor="w", pady=(25, 5))
     app.log_area = scrolledtext.ScrolledText(app.auto_frame, bg="#020617", fg="#d1d5db", font=("Consolas", 10),
