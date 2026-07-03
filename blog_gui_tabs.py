@@ -130,7 +130,7 @@ def setup_automation_tab(app):
         "Gemini API (유료)",
         "스피닝 텍스트 조합기 (무료)",
     ]
-    app.text_provider_var = tk.StringVar(value=text_provider_values[2])
+    app.text_provider_var = tk.StringVar(value=text_provider_values[3])
     app.text_provider_combo = ttk.Combobox(
         input_card, textvariable=app.text_provider_var, values=text_provider_values,
         state="readonly", width=28, font=app.font_main,
@@ -163,7 +163,7 @@ def setup_automation_tab(app):
         "Pillow 플레이스홀더 (테스트용)",
         "Vertex AI",
     ]
-    app.image_provider_var = tk.StringVar(value=image_provider_values[0])
+    app.image_provider_var = tk.StringVar(value=image_provider_values[2])
     app.image_provider_combo = ttk.Combobox(input_card, textvariable=app.image_provider_var, values=image_provider_values, state="readonly", width=28, font=app.font_main)
     app.image_provider_combo.grid(row=12, column=0, columnspan=2, pady=(5, 15), sticky="w")
 
