@@ -999,6 +999,7 @@ def setup_store_tab(app):
 
 def setup_settings_tab(app):
     app.settings_window = tk.Toplevel(app.root)
+    app.settings_window.protocol("WM_DELETE_WINDOW", lambda: app.settings_window.withdraw())
     app.settings_window.title("설정")
     app.settings_window.configure(bg=app.color_bg)
     app.settings_window.geometry("900x700")
