@@ -172,10 +172,13 @@ def _load_defaults():
         "naver_pw1": data.get("naver_pw1") or _naver_account_field(0, "pw"),
         "naver_id2": data.get("naver_id2") or _naver_account_field(1, "id"),
         "naver_pw2": data.get("naver_pw2") or _naver_account_field(1, "pw"),
+        "naver_id3": data.get("naver_id3") or _naver_account_field(2, "id"),
+        "naver_pw3": data.get("naver_pw3") or _naver_account_field(2, "pw"),
         "tistory_id": data.get("tistory_id") or getattr(cfg, "TISTORY_ID", "") or "",
         "tistory_pw": data.get("tistory_pw") or getattr(cfg, "TISTORY_PW", "") or "",
         "use_naver1": bool(data.get("use_naver1", True)),
         "use_naver2": bool(data.get("use_naver2", True)),
+        "use_naver3": bool(data.get("use_naver3", True)),
         "use_tistory": bool(data.get("use_tistory", True)),
     }
 
@@ -197,12 +200,17 @@ def build_config(payload):
     p1 = (payload.get("naver_pw1") or "").strip()
     n2 = (payload.get("naver_id2") or "").strip()
     p2 = (payload.get("naver_pw2") or "").strip()
+    n3 = (payload.get("naver_id3") or "").strip()
+    p3 = (payload.get("naver_pw3") or "").strip()
     if n1:
         naver_ids.append(n1)
         naver_pws.append(p1)
     if n2:
         naver_ids.append(n2)
         naver_pws.append(p2)
+    if n3:
+        naver_ids.append(n3)
+        naver_pws.append(p3)
 
     return {
         "gemini_key": (payload.get("gemini_key") or "").strip(),
@@ -210,10 +218,13 @@ def build_config(payload):
         "naver_pws": naver_pws,
         "n2_id": n2,
         "n2_pw": p2,
+        "n3_id": n3,
+        "n3_pw": p3,
         "tistory_id": (payload.get("tistory_id") or "").strip(),
         "tistory_pw": (payload.get("tistory_pw") or "").strip(),
         "use_naver1": bool(payload.get("use_naver1", True)),
         "use_naver2": bool(payload.get("use_naver2", False)),
+        "use_naver3": bool(payload.get("use_naver3", False)),
         "use_tistory": bool(payload.get("use_tistory", False)),
         "use_google": bool(payload.get("use_google", False)),
         "manual_confirm": False,
@@ -273,6 +284,10 @@ HTML_PAGE = """<!doctype html>
         <div><label>네이버2 PW (선택)</label><input id="naver_pw2" type="password"/></div>
       </div>
       <div class="row">
+        <div><label>네이버3 ID (선택)</label><input id="naver_id3"/></div>
+        <div><label>네이버3 PW (선택)</label><input id="naver_pw3" type="password"/></div>
+      </div>
+      <div class="row">
         <div><label>티스토리 ID (선택)</label><input id="tistory_id"/></div>
         <div><label>티스토리 PW (선택)</label><input id="tistory_pw" type="password"/></div>
       </div>
@@ -285,8 +300,8 @@ HTML_PAGE = """<!doctype html>
         <div><label><input id="use_naver2" type="checkbox"/> 네이버2 발행</label></div>
       </div>
       <div class="row">
+        <div><label><input id="use_naver3" type="checkbox"/> 네이버3 발행</label></div>
         <div><label><input id="use_tistory" type="checkbox"/> 티스토리 발행</label></div>
-        <div></div>
       </div>
       <label>상품 URL(선택)</label><input id="product_url" placeholder="https://..."/>
       <label>Vercel API URL</label><input id="vercel_api_url" placeholder="https://프로젝트.vercel.app/api/traffic"/>
@@ -326,6 +341,8 @@ HTML_PAGE = """<!doctype html>
         naver_pw1: $("naver_pw1").value,
         naver_id2: $("naver_id2").value,
         naver_pw2: $("naver_pw2").value,
+        naver_id3: $("naver_id3").value,
+        naver_pw3: $("naver_pw3").value,
         tistory_id: $("tistory_id").value,
         tistory_pw: $("tistory_pw").value,
         count: Number($("count").value || 1),
@@ -336,6 +353,7 @@ HTML_PAGE = """<!doctype html>
         vercel_interval_minutes: Number($("vercel_interval_minutes").value || 20),
         use_naver1: $("use_naver1").checked,
         use_naver2: $("use_naver2").checked,
+        use_naver3: $("use_naver3").checked,
         use_tistory: $("use_tistory").checked,
         use_google: false,
         image_provider: "auto",

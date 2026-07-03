@@ -62,6 +62,7 @@ TISTORY_PW = ""
 NAVER_ACCOUNTS = [
     {"id": "", "pw": ""},   # 네이버 1
     {"id": "", "pw": ""},   # 네이버 2
+    {"id": "", "pw": ""},   # 네이버 3
 ]
 
 # Naver Search API (순위 추적 403 우회 — developers.naver.com 앱 등록 후 검색 API 활성화)

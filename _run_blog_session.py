@@ -90,6 +90,8 @@ async def main() -> int:
         "naver_pw1": data.get("naver_pw1", ""),
         "naver_id2": data.get("naver_id2", ""),
         "naver_pw2": data.get("naver_pw2", ""),
+        "naver_id3": data.get("naver_id3", ""),
+        "naver_pw3": data.get("naver_pw3", ""),
         "keywords": keywords,
         "post_type": post_type,
         "product_choice": work.get("product_choice") or "none",
@@ -98,6 +100,7 @@ async def main() -> int:
         "gap": 1,
         "use_naver1": data.get("use_naver1", True),
         "use_naver2": data.get("use_naver2", True),
+        "use_naver3": data.get("use_naver3", True),
         "use_tistory": data.get("use_tistory", True),
         "use_google": data.get("use_google", False),
         "tistory_id": data.get("tistory_id", ""),
@@ -132,6 +135,8 @@ async def main() -> int:
         targets.append(config["naver_ids"][0])
     if config.get("use_naver2") and config.get("n2_id"):
         targets.append(config["n2_id"])
+    if config.get("use_naver3") and config.get("n3_id"):
+        targets.append(config["n3_id"])
     if config.get("use_tistory"):
         targets.append(f"티스토리({config.get('tistory_id') or '?'})")
 

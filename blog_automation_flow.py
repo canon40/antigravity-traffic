@@ -167,6 +167,7 @@ async def _try_launch_persistent(playwright_obj, user_data_dir: str, logger, use
         "timezone_id": "Asia/Seoul",
         "ignore_default_args": IGNORE_AUTOMATION_ARGS,
         "args": BROWSER_LAUNCH_ARGS,
+        "timeout": 20000,
     }
     if use_chrome_channel:
         ctx = await playwright_obj.chromium.launch_persistent_context(
@@ -610,6 +611,11 @@ async def run_main_loop(app, config):
             n2_pw_setup = config.get("n2_pw", "")
             if n2_id_setup and n2_id_setup in config["naver_ids"]:
                 posting_targets.append({"type": "naver", "id": n2_id_setup, "pw": n2_pw_setup})
+        if config.get("use_naver3"):
+            n3_id_setup = config.get("n3_id", "")
+            n3_pw_setup = config.get("n3_pw", "")
+            if n3_id_setup and n3_id_setup in config.get("naver_ids", []):
+                posting_targets.append({"type": "naver", "id": n3_id_setup, "pw": n3_pw_setup})
         if config["use_tistory"]:
             posting_targets.append({"type": "tistory"})
         if config.get("use_google"):

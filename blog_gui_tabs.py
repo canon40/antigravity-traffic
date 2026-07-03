@@ -61,6 +61,10 @@ def setup_automation_tab(app):
     tk.Checkbutton(target_frame, text="네이버2(hymini11)", variable=app.use_naver2_var,
                   bg=app.color_card, activebackground=app.color_card,
                   fg=app.color_text_dark, selectcolor=app.color_bg).pack(side="left", padx=10)
+    app.use_naver3_var = tk.BooleanVar(value=True)
+    tk.Checkbutton(target_frame, text="네이버3(a-easy)", variable=app.use_naver3_var,
+                  bg=app.color_card, activebackground=app.color_card,
+                  fg=app.color_text_dark, selectcolor=app.color_bg).pack(side="left", padx=10)
     app.use_tistory_var = tk.BooleanVar(value=True)
     tk.Checkbutton(target_frame, text="티스토리", variable=app.use_tistory_var,
                   bg=app.color_card, activebackground=app.color_card,
@@ -1044,6 +1048,18 @@ def setup_settings_tab(app):
     app.entry_n_pw2 = app.create_modern_entry(n_frame, "", show="*")
     app.entry_n_pw2.pack(fill="x", pady=(2, 10))
     app.entry_n_pw2.insert(0, n2_pw)
+
+    tk.Label(n_frame, text="네이버 계정 3 (ID)", bg=app.color_card, fg=app.color_text_light).pack(anchor="w")
+    app.entry_n_id3 = app.create_modern_entry(n_frame, "naver_id3")
+    app.entry_n_id3.pack(fill="x", pady=(2, 5))
+    n3_id = cfg.NAVER_ACCOUNTS[2]["id"] if len(cfg.NAVER_ACCOUNTS) > 2 else ""
+    n3_pw = cfg.NAVER_ACCOUNTS[2]["pw"] if len(cfg.NAVER_ACCOUNTS) > 2 else ""
+    app.entry_n_id3.insert(0, n3_id)
+
+    tk.Label(n_frame, text="네이버 계정 3 (PW)", bg=app.color_card, fg=app.color_text_light).pack(anchor="w")
+    app.entry_n_pw3 = app.create_modern_entry(n_frame, "", show="*")
+    app.entry_n_pw3.pack(fill="x", pady=(2, 10))
+    app.entry_n_pw3.insert(0, n3_pw)
 
     g_frame = tk.Frame(acc_frame, bg=app.color_card)
     g_frame.pack(side="left", fill="both", expand=True, padx=(20, 0))

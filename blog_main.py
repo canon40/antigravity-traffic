@@ -358,9 +358,12 @@ class CanonAutoGUI:
         _set("entry_n_pw1", "naver_pw1")
         _set("entry_n_id2", "naver_id2")
         _set("entry_n_pw2", "naver_pw2")
+        _set("entry_n_id3", "naver_id3")
+        _set("entry_n_pw3", "naver_pw3")
         for key, var_name in (
             ("use_naver1", "use_naver1_var"),
             ("use_naver2", "use_naver2_var"),
+            ("use_naver3", "use_naver3_var"),
             ("use_tistory", "use_tistory_var"),
             ("use_google", "use_google_var"),
             ("enable_intent_planner", "enable_intent_planner_var"),
@@ -711,6 +714,8 @@ class CanonAutoGUI:
                 "naver_pw1": self.entry_n_pw1.get().strip(),
                 "naver_id2": self.entry_n_id2.get().strip(),
                 "naver_pw2": self.entry_n_pw2.get().strip(),
+                "naver_id3": self.entry_n_id3.get().strip() if hasattr(self, "entry_n_id3") else "",
+                "naver_pw3": self.entry_n_pw3.get().strip() if hasattr(self, "entry_n_pw3") else "",
                 "vertex_project_id": self.entry_proj_id.get().strip(),
                 "vertex_api_key": self.entry_vx_key.get().strip(),
                 # 구글 계정 메모용 저장 (Blogger OAuth에는 직접 사용되지 않음)
@@ -723,6 +728,7 @@ class CanonAutoGUI:
                 "image_provider": getattr(self, "image_provider_var", None).get() if getattr(self, "image_provider_var", None) else "Gen AI (Gemini 이미지)",
                 "use_naver1": getattr(self, "use_naver1_var", None).get() if getattr(self, "use_naver1_var", None) else True,
                 "use_naver2": getattr(self, "use_naver2_var", None).get() if getattr(self, "use_naver2_var", None) else True,
+                "use_naver3": getattr(self, "use_naver3_var", None).get() if getattr(self, "use_naver3_var", None) else True,
                 "use_tistory": getattr(self, "use_tistory_var", None).get() if getattr(self, "use_tistory_var", None) else True,
                 "use_google": getattr(self, "use_google_var", None).get() if getattr(self, "use_google_var", None) else False,
                 "enable_intent_planner": getattr(self, "enable_intent_planner_var", None).get() if getattr(self, "enable_intent_planner_var", None) else True,
@@ -1362,6 +1368,7 @@ class CanonAutoGUI:
 
         use_n1 = bool(getattr(self, "use_naver1_var", None) and self.use_naver1_var.get())
         use_n2 = bool(getattr(self, "use_naver2_var", None) and self.use_naver2_var.get())
+        use_n3 = bool(getattr(self, "use_naver3_var", None) and self.use_naver3_var.get())
         if use_n1:
             uid = self._get_entry_or_accounts("entry_n_id1", "naver_id1")
             upw = self._get_entry_or_accounts("entry_n_pw1", "naver_pw1")
@@ -1371,6 +1378,12 @@ class CanonAutoGUI:
         if use_n2:
             uid = self._get_entry_or_accounts("entry_n_id2", "naver_id2")
             upw = self._get_entry_or_accounts("entry_n_pw2", "naver_pw2")
+            if uid:
+                naver_ids.append(uid)
+                naver_pws.append(upw)
+        if use_n3:
+            uid = self._get_entry_or_accounts("entry_n_id3", "naver_id3")
+            upw = self._get_entry_or_accounts("entry_n_pw3", "naver_pw3")
             if uid:
                 naver_ids.append(uid)
                 naver_pws.append(upw)
@@ -1762,7 +1775,7 @@ class CanonAutoGUI:
         
         self.switch_tab("automation")
         self.log("=== 자동화 시작 요청 ===")
-        self.log(f"   발행 대상: 네이버1={self.use_naver1_var.get()}, 네이버2={self.use_naver2_var.get()}, 티스토리={self.use_tistory_var.get()}, 구글={self.use_google_var.get()}")
+        self.log(f"   발행 대상: 네이버1={self.use_naver1_var.get()}, 네이버2={self.use_naver2_var.get()}, 네이버3={self.use_naver3_var.get()}, 티스토리={self.use_tistory_var.get()}, 구글={self.use_google_var.get()}")
         self.log(
             f"   최적화 옵션: 의도분석={bool(getattr(self, 'enable_intent_planner_var', None) and self.enable_intent_planner_var.get())}, "
             f"품질검사={bool(getattr(self, 'enable_quality_guard_var', None) and self.enable_quality_guard_var.get())}"
