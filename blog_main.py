@@ -505,6 +505,7 @@ class CanonAutoGUI:
         use_gemini = "Gemini" in tp and "Ollama" not in tp.split("→")[0]
         claude_only = "클로드" in tp or "Claude Code" in tp
         ollama_only = "Ollama" in tp and not use_gemini and not claude_only
+        spinning_only = "스피닝" in tp or "spinning" in tp.lower()
         has_naver = bool(self._get_entry_or_accounts("entry_n_id1", "naver_id1")) or bool(
             self._get_entry_or_accounts("entry_n_id2", "naver_id2")
         )
@@ -517,6 +518,9 @@ class CanonAutoGUI:
         elif ollama_only and has_naver:
             self.is_connected = True
             self.lbl_conn_status.config(text="● Ollama(로컬) 준비", fg="#00C73C")
+        elif spinning_only:
+            self.is_connected = True
+            self.lbl_conn_status.config(text="● 스피닝 준비 완료", fg="#00C73C")
         elif has_key:
             self.is_connected = True
             self.lbl_conn_status.config(text="● 연동 성공", fg="#00C73C")
@@ -1790,13 +1794,16 @@ class CanonAutoGUI:
         import os as _os
 
         tp_engine = config.get("text_provider") or "gemini"
-        if tp_engine == "gemini":
+        s = tp_engine.lower()
+        if "gemini" in s:
             _os.environ["BLOG_API_SPARING"] = "0"
             _os.environ["BLOG_TEXT_PROVIDER"] = "gemini"
-        elif tp_engine == "ollama":
+        elif "ollama" in s:
             _os.environ["BLOG_TEXT_PROVIDER"] = "ollama"
-        elif tp_engine == "claude":
+        elif "claude" in s:
             _os.environ["BLOG_TEXT_PROVIDER"] = "claude"
+        elif "스피닝" in s or "spinning" in s:
+            _os.environ["BLOG_TEXT_PROVIDER"] = "spinning"
         self._flush_accounts_json()
 
         self.is_processing = True

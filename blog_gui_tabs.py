@@ -128,8 +128,9 @@ def setup_automation_tab(app):
         "클로드 코드 (Claude Code)",
         "로컬 Ollama (무료)",
         "Gemini API (유료)",
+        "스피닝 텍스트 조합기 (무료)",
     ]
-    app.text_provider_var = tk.StringVar(value=text_provider_values[1])
+    app.text_provider_var = tk.StringVar(value=text_provider_values[2])
     app.text_provider_combo = ttk.Combobox(
         input_card, textvariable=app.text_provider_var, values=text_provider_values,
         state="readonly", width=28, font=app.font_main,

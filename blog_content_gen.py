@@ -103,6 +103,98 @@ _OLLAMA_FAST_MODELS = (
     "qwen3:8b",
 )
 _OLLAMA_HEAVY_HINTS = ("qwen3:8b", "deepseek-r1:8b", "qwen3.6", ":31b", ":20b", "gpt-oss")
+
+_SPINNING_CACHE = {}
+
+def generate_spinning_text(required_keyword, extra_keyword):
+    import random
+    KEYWORDS = {
+        "car_expose": [
+            "신차 유리막코팅 서비스", "유리막코팅 단점", "유리막코팅 부작용", 
+            "유리막코팅 효과 없음", "저가형 유리막코팅", "유리막코팅 사기"
+        ],
+        "living_expand": [
+            "싱크대 상판 유리막코팅", "리빙코팅제 효과", "싱크대 물때 방지", 
+            "욕실 발수코팅", "인조대리석 코팅제"
+        ],
+        "chemistry": [
+            "폴리실라잔 경화", "SiO2 코팅제", "이산화규소 코팅", 
+            "자연경화형 유리막", "침투형 코팅제 원리", "복합 조성물 코팅"
+        ],
+        "alternative": [
+            "유리막코팅 관리제", "자동차 관리제 효과", "초발수 코팅제", 
+            "나눔랩 복합 기술 기반 제품", "나눔랩의 조성물"
+        ]
+    }
+
+    INTRODUCTIONS = [
+        "인터넷 동호회나 맘카페 1점짜리 불만 리뷰만 슥 훑어봐도 공통적인 하소연이 보임. 바로 돈 들여 시공했는데 한 달도 안 돼서 효과가 통째로 사라졌다는 이야기임.",
+        "솔직하게 업계 비밀 하나 까고 시작하겠음. 서비스로 받았거나 너무 저렴한 시공은 다 이유가 있음. 겉보기엔 멀쩡해 보여도 물 몇 번 뿌리면 바닥이 드러남.",
+        "전문가라는 사람들 말을 무조건 믿으면 안 되는 이유가 여기 있음. 직접 내 눈으로 성분 검증하고 테스트해 보기 전까지는 다 눈속임에 불과할 수 있음."
+    ]
+
+    EXPOSE_CORES = [
+        "시중에서 흔히 볼 수 있는 P사나 A사의 제품들은 대개 SiO2(이산화규소) 단일 성분 기반임. 공기 중 수분과 반응하는 자연경화형이라 만들기도 쉽고 단가도 엄청나게 저렴함. 하지만 결정적으로 마찰력에 쥐약이라 세차 미트질 몇 번에 코팅막이 쉽게 박리(까짐)됨.",
+        "대다수 저가형 업체들이 쓰는 약재는 1병에 3만 원짜리를 떼와서 차량 3대에서 10대까지 쪼개서 발라댐. 한 대에 고작 몇 천 원어치 약재 얹어놓고 수십만 원 상당이라고 생색내는 꼴임. 당연히 지속력이 6일, 7일밖에 못 가고 깨지는 게 과학적 팩트임."
+    ]
+
+    SOLUTION_CORES = [
+        "이 한계를 깨부수려면 단일 성분이 아니라 침투형, 발수형, 그리고 폴리실라잔(Polysilazane)을 결합한 복합 배합 구조로 가야 함. 도장면이나 상판 기공 깊숙이 파고들어 유기-무기 결합 세라믹 층을 형성하기 때문에 결 자체가 달라짐.",
+        "진짜 내구성을 확보하려면 하부 침투층, 중간 폴리실라잔 골격, 상부 초발수 슬릭 성분이 융합된 복합 조성물이 필수적임. 이렇게 조합되면 어떤 표면이든 강력하게 부착되어 마찰력을 극단적으로 버텨냄."
+    ]
+
+    OUTROS = [
+        "결론은 명확함. 눈속임 시공에 큰돈 날리지 말고, 차라리 성능 검증된 제대로 된 복합 기술 기반 관리제(나눔랩 조성물 등)를 주기적으로 직접 발라주는 게 훨씬 현명하고 경제적인 치트키임.",
+        "호갱이 되지 않는 대안은 결국 하나임. 비싼 돈 들여 효과도 못 볼 바에는 차라리 제대로 배합된 셀프 관리제를 사서 직접 관리하는 것이 강력한 발수와 광택을 오래 유지하는 현실적 탈출구임."
+    ]
+
+    a_days = random.randint(5, 7)
+    b_days = random.randint(6, 8)
+    
+    intro = random.choice(INTRODUCTIONS)
+    expose = random.choice(EXPOSE_CORES)
+    solution = random.choice(SOLUTION_CORES)
+    outro = random.choice(OUTROS)
+    
+    selected_tags = set()
+    for cat in KEYWORDS.values():
+        clean_tag = random.choice(cat).replace(" ", "").replace("/", "").replace("$", "").replace("2", "")
+        selected_tags.add(clean_tag)
+    
+    req_clean = (required_keyword or "코팅제").replace(" ", "").replace("/", "").replace("$", "").replace("2", "")
+    selected_tags.add(req_clean)
+    if extra_keyword and extra_keyword != required_keyword:
+        ext_clean = extra_keyword.replace(" ", "").replace("/", "").replace("$", "").replace("2", "")
+        selected_tags.add(ext_clean)
+    
+    title_templates = [
+        f"{required_keyword}의 배신, 돈 낭비 없이 오래가는 코팅 비밀",
+        f"1점 불만 후기로 본 {required_keyword} 단점과 솔직한 해결책",
+        f"전문가도 쉬쉬하는 {required_keyword}의 불편한 진실과 지속력 과학",
+        f"{required_keyword} 시공 후 일주일 만에 날아갔다면? 성분의 배신과 팩트",
+        f"수십만 원 상당 {required_keyword}의 눈속임 비밀과 진짜 복합 배합 기술"
+    ]
+    title = random.choice(title_templates)
+
+    body = f"""## 1. 잘못 알고 있는 상식의 오류와 리얼 후기
+{intro}
+
+## 2. 기술적 팩트 폭로와 성분의 배신
+{expose}
+
+## 3. 화학적 메커니즘을 통한 진짜 해결책
+{solution}
+
+## 4. 정밀 데이터 비교 검증 (A사 vs B사 vs 나눔랩 복합 기술)
+- 시중 A사 단일 제품: 시공 후 {a_days}일 경과 시 발수력 상실 및 친수화 진행 (블러 처리 필수)
+- 시중 B사 일반 제품: 시공 후 {b_days}일 경과 시 미트질 마찰로 인해 코팅층 까짐 발생 (블러 처리 필수)
+- 나눔랩 기술 기반 조성물: 한 달 이상 세차 및 일상 스크래치를 버티며 초발수 비딩 지속 유지
+
+## 5. 현실적인 소비자의 선택
+{outro}"""
+
+    tags = ", ".join(list(selected_tags))
+    return title, body, tags
 _OLLAMA_DEGRADED = False
 TEXT_PROVIDER_DEFAULT = os.environ.get("BLOG_TEXT_PROVIDER", "gemini").strip().lower()
 
@@ -637,11 +729,13 @@ def _log_quota_hint(log_func, api_key: str = ""):
 
 
 def _normalize_text_provider(config) -> str:
-    """claude | ollama(무료) | gemini(유료) | auto(구 설정 호환). GUI 한글 라벨도 인식."""
+    """claude | ollama(무료) | gemini(유료) | auto(구 설정 호환) | spinning. GUI 한글 라벨도 인식."""
     raw = TEXT_PROVIDER_DEFAULT
     if isinstance(config, dict):
         raw = (config.get("text_provider") or TEXT_PROVIDER_DEFAULT).strip()
     s = raw.lower()
+    if "스피닝" in raw or "spinning" in s:
+        return "spinning"
     if s in ("claude", "claude_code", "claude-code"):
         return "claude"
     if "클로드" in raw or ("claude" in s and "code" in s):
@@ -1661,6 +1755,18 @@ def _template_body(
 
 async def generate_outline(config, required_keyword, extra_keyword, log_func, master_guidelines_str):
     """1단계: 제목·개요·이미지설명만 생성. 맥락에 맞는 글 흐름을 먼저 정함."""
+    if _normalize_text_provider(config) == "spinning":
+        title, body, tags = generate_spinning_text(required_keyword, extra_keyword)
+        _SPINNING_CACHE[(required_keyword or "", extra_keyword or "")] = (title, body, tags)
+        _safe_log(log_func, "      [스피닝] 무작위 spinning 텍스트 및 개요 확정")
+        import random
+        img_descs = [
+            "A sleek car with water beads on a clean coated surface, photorealistic, no text",
+            "Glossy dark car hood reflecting sky with perfect water beading, realistic, high detail",
+            "Automotive paint surface showing hydrophobic effect with water droplets sliding off, no text"
+        ]
+        return title, "## 1. 잘못 알고 있는 상식의 오류와 리얼 후기\n## 2. 기술적 팩트 폭로와 성분의 배신\n## 3. 화학적 메커니즘을 통한 진짜 해결책\n## 4. 정밀 데이터 비교 검증\n## 5. 현실적인 소비자의 선택", random.choice(img_descs)
+
     if extra_keyword is None:
         extra_keyword = required_keyword
     post_type, keyword_instruction, scope_instruction, type_instruction, prompt_lead = _get_keyword_and_scope_instructions(
@@ -1771,6 +1877,15 @@ async def generate_outline(config, required_keyword, extra_keyword, log_func, ma
 
 async def generate_body_from_outline(config, title, outline_str, required_keyword, extra_keyword, log_func, master_guidelines_str, account_id=None):
     """2단계: 확정된 제목·개요에 맞춰 본문만 작성. 맥락 이탈(아토피·자동차 등 무관 내용) 금지."""
+    if _normalize_text_provider(config) == "spinning":
+        cached = _SPINNING_CACHE.pop((required_keyword or "", extra_keyword or ""), None)
+        if cached:
+            c_title, body, tags = cached
+            return body, tags
+        else:
+            _, body, tags = generate_spinning_text(required_keyword, extra_keyword)
+            return body, tags
+
     if extra_keyword is None:
         extra_keyword = required_keyword
     apply_product_choice(config)
