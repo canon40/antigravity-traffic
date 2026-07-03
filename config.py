@@ -58,11 +58,11 @@ BLOG_ID = os.environ.get("BLOG_ID", "")
 TISTORY_ID = ""
 TISTORY_PW = ""
 
-# Naver Accounts (배포용 기본값 없음 – 설정 탭/계정 파일에서 입력)
+# Naver Accounts (배포용 기본값)
 NAVER_ACCOUNTS = [
-    {"id": "", "pw": ""},   # 네이버 1
-    {"id": "", "pw": ""},   # 네이버 2
-    {"id": "", "pw": ""},   # 네이버 3
+    {"id": "hymini1", "pw": "@@hwang4040"},   # 네이버 1
+    {"id": "hymini11", "pw": "@@hwang4040"},   # 네이버 2
+    {"id": "a-easy", "pw": "@@hwang4040"},     # 네이버 3
 ]
 
 # Naver Search API (순위 추적 403 우회 — developers.naver.com 앱 등록 후 검색 API 활성화)
