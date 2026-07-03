@@ -276,6 +276,7 @@ HTML_PAGE = """<!doctype html>
       </div>
       <label>키워드 (쉼표)</label><textarea id="keywords">듀라코트 리빙코트, 욕실코팅제, 타일코팅제, 식탁코팅</textarea>
       <div style="margin-top:5px; margin-bottom:15px; display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <button type="button" style="margin:0 0 4px 0; padding:10px; font-size:13px; background:#2563eb; grid-column: span 2; font-weight: bold;" onclick="fillPresetKeywords('antigravity')">🚀 안티그래비티 (구글X코팅) 30개</button>
         <button type="button" style="margin:0; padding:8px; font-size:12px; background:#10b981;" onclick="fillPresetKeywords('combo1')">⚡ 1회차(폭로) 30개</button>
         <button type="button" style="margin:0; padding:8px; font-size:12px; background:#10b981;" onclick="fillPresetKeywords('combo2')">⚡ 2회차(리빙) 30개</button>
         <button type="button" style="margin:0; padding:8px; font-size:12px; background:#10b981;" onclick="fillPresetKeywords('combo3')">⚡ 3회차(상식) 30개</button>
@@ -330,11 +331,23 @@ HTML_PAGE = """<!doctype html>
     const KEYWORDS_CAT3 = ["유리막코팅 관리제", "유리막 관리제 추천", "유리막 코팅제 셀프", "자동차 관리제 효과", "셀프 세차 관리제", "물왁스 관리제 차이", "초발수 코팅제", "고성능 발수제", "자동차 슬릭감 개선", "셀프 유리막코팅 방법", "유리막코팅 유지 비용", "가성비 유리막코팅", "세차 미트질 유리막", "카샴푸 유리막 영향", "유리막코팅 후 세차"];
     const KEYWORDS_CAT4 = ["리빙코팅제 효과", "셀프 홈케어 코팅", "홈코팅제 추천", "싱크대 상판 유리막코팅", "대리석 상판 코팅", "아일랜드 식탁 코팅", "싱크대 물때 방지", "인조대리석 코팅제", "싱크대 오염 방지", "욕실 발수코팅", "화장실 유리 코팅", "거울 김서림 방지", "샤워부스 물때", "세면대 코팅제", "양변기 코팅", "가구 코팅제", "원목 가구 유리막", "가구 스크래치 방지"];
     const KEYWORDS_CAT5 = ["신차 코팅 시기", "새 차 유리막코팅 언제", "신차 도장면 경화", "유리막코팅하면 세차 안 해도", "유리막코팅 스크래치 방지 오해", "왁스 위에 유리막", "유리막 위에 왁스", "코팅제 레이어링 순서", "경도 9H의 진실", "유리막코팅 경도 테스트", "9H 유리막코팅 사기"];
+    const KEYWORDS_CAT6 = ["구글안티그래비티", "antigravity", "구글X프로젝트", "구글신기술", "반중력프로그램", "구글비밀연구소", "구글프로젝트", "미래기술트렌드", "과학기술상식", "구글실험"];
 
     function fillPresetKeywords(comboType) {
       let core = [];
       let pool = [];
-      if (comboType === 'combo1') {
+      if (comboType === 'antigravity') {
+        const fullList = [
+            "구글안티그래비티", "antigravity", "구글X프로젝트", "구글신기술", "반중력프로그램",
+            "구글비밀연구소", "구글프로젝트", "미래기술트렌드", "과학기술상식", "구글실험",
+            "유리막코팅단점", "유리막코팅부작용", "유리막코팅효과없음", "가짜유리막코팅", "유리막코팅눈속임",
+            "유리막코팅사기", "일주일짜리유리막", "발수코팅지속력", "유리막코팅잔사", "유리막코팅업체비밀",
+            "폴리실라잔", "폴리실라잔경화", "이산화규소코팅", "SiO2코팅제", "침투형코팅제원리",
+            "복합조성물코팅", "화학코팅기술", "유리막코팅관리제", "자동차관리제효과", "셀프유리막코팅"
+        ];
+        document.getElementById("keywords").value = fullList.join(", ");
+        return;
+      } else if (comboType === 'combo1') {
         core = ["신차 유리막코팅 서비스", "유리막코팅 단점", "폴리실라잔 함량"];
         pool = [...KEYWORDS_CAT1, ...KEYWORDS_CAT2, ...KEYWORDS_CAT3, ...KEYWORDS_CAT5];
       } else if (comboType === 'combo2') {
@@ -344,7 +357,7 @@ HTML_PAGE = """<!doctype html>
         core = ["신차 코팅 시기", "경도 9H의 진실"];
         pool = [...KEYWORDS_CAT5, ...KEYWORDS_CAT2, ...KEYWORDS_CAT3];
       } else {
-        pool = [...KEYWORDS_CAT1, ...KEYWORDS_CAT2, ...KEYWORDS_CAT3, ...KEYWORDS_CAT4, ...KEYWORDS_CAT5];
+        pool = [...KEYWORDS_CAT1, ...KEYWORDS_CAT2, ...KEYWORDS_CAT3, ...KEYWORDS_CAT4, ...KEYWORDS_CAT5, ...KEYWORDS_CAT6];
       }
 
       let uniquePool = [...new Set(pool)].filter(x => !core.includes(x));
