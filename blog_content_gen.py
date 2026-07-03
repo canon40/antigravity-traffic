@@ -28,6 +28,9 @@ from blog_naeo import (
 )
 from blog_text_utils import strip_strikethrough_markers
 
+def _template_outline(keyword: str = "") -> tuple[str, str, str]:
+    return naeo_template_outline(keyword)
+
 # --- SDK: 필요할 때만 import (GUI 시작 시 Vertex/PIL 로드 방지) ---
 GENAI_CLIENT_AVAILABLE = False
 VERTEX_AVAILABLE = False
@@ -2255,7 +2258,7 @@ async def generate_content(config, required_keyword, extra_keyword, log_func, ma
     return fallback
 
 
-def _build_image_prompt(required_keyword, extra_keyword, post_type=None, title=None, image_desc=None):
+def _build_image_prompt(required_keyword, extra_keyword, post_type=None, title=None, image_desc=None, variant="mid"):
     """이미지 생성용 프롬프트. image_desc가 있으면 우선 사용(제목·개요에 맞는 장면)."""
     shot_styles = [
         "close-up macro shot",
@@ -2282,12 +2285,27 @@ def _build_image_prompt(required_keyword, extra_keyword, post_type=None, title=N
     light_hint = random.choice(lighting_styles)
     mood_hint = random.choice(color_moods)
 
-    if image_desc and image_desc.strip():
+    if variant == "mid":
+        variant_hint = (
+            "Mid-article scene: in-progress application, close-up detail, or before/during work "
+            f"clearly related to '{required_keyword}'. Different angle from a finished result shot."
+        )
+    elif variant == "end":
+        variant_hint = (
+            "End-article scene: finished result with strong water beading and deep gloss "
+            f"clearly related to '{required_keyword}'. Satisfying after-shot, not a duplicate mid scene."
+        )
+    else:
+        variant_hint = ""
+
+    # 만약 기본 템플릿의 범용 블로거 이미지 프롬프트("Modern blogger...")가 들어온 경우, 이를 무시하고 키워드 매칭 이미지를 생성하도록 함
+    if image_desc and image_desc.strip() and "Modern blogger" not in image_desc and "blogger analyzing" not in image_desc:
         desc = image_desc.strip()
         if len(desc) > 500:
             desc = desc[:500]
         return (
             f"{desc}. "
+            f"{variant_hint} "
             f"{style_hint}, {light_hint}, {mood_hint}. "
             "Make this scene clearly different from previous generated images. "
             "No text or letters, no people. Photorealistic."
@@ -2307,21 +2325,66 @@ def _build_image_prompt(required_keyword, extra_keyword, post_type=None, title=N
         extra_keyword = required_keyword
     keyword_for_img = f"{required_keyword} and {extra_keyword}" if extra_keyword != required_keyword else required_keyword
     kw_all = f"{required_keyword} {extra_keyword}".lower()
-    if any(k in kw_all for k in ["욕실", "화장실", "샤워부스"]):
-        scene_hint = "bright bathroom interior with tiles and glass shower booth, water beads visible on surfaces"
-    elif any(k in kw_all for k in ["주방", "싱크", "싱크대", "가스레인지", "인덕션"]):
-        scene_hint = "modern kitchen sink and cooktop area, clean surfaces, traces of water and oil"
-    elif any(k in kw_all for k in ["가구", "원목", "마루", "테이블", "식탁"]):
-        scene_hint = "wooden table and furniture in a living or dining room, warm lighting, clean coated surface"
-    elif any(k in kw_all for k in ["자동차", "카", "vehicle", "car"]):
-        scene_hint = "car hood and body close-up, strong reflection and water beading on coated paint"
-    elif any(k in kw_all for k in ["바이크", "오토바이", "motorcycle", "bike"]):
-        scene_hint = "motorcycle tank and engine area, metallic gloss and water-repellent coating effect"
+    
+    if any(k in kw_all for k in ["욕실", "화장실", "샤워부스", "싱크", "주방", "대리석", "가구", "원목", "마루", "테이블", "식탁", "리빙"]):
+        # 리빙/생활용 코팅 제품군 (듀라코트) - 다양한 장면 무작위 선택
+        if any(k in kw_all for k in ["욕실", "화장실", "샤워부스", "타일"]):
+            bathroom_scenes = [
+                "bright bathroom interior with tiles and glass shower booth, water beads visible on surfaces",
+                "close-up of water beading on a transparent glass shower screen, clean modern bathroom background",
+                "luxury marble bathroom sink with premium metallic faucet, water droplets forming round beads",
+                "modern grey tiled bathroom floor and wall, clean protective coating look, soft diffused light"
+            ]
+            scene_hint = random.choice(bathroom_scenes)
+        elif any(k in kw_all for k in ["주방", "싱크", "싱크대", "대리석"]):
+            kitchen_scenes = [
+                "modern kitchen sink and marble countertop area, clean polished surfaces, trace of water beading",
+                "brushed stainless steel kitchen sink with perfect water beading, clean and neat",
+                "clean white quartz kitchen island countertop reflecting soft daylight, modern home interior",
+                "glossy black induction cooktop reflecting clean lights, pristine kitchen countertop"
+            ]
+            scene_hint = random.choice(kitchen_scenes)
+        else:
+            furniture_scenes = [
+                "wooden table and furniture in a living room, warm lighting, clean glossy coated surface",
+                "rustic solid wood dining table in a sunlit room, clean protective coat highlighting the grain",
+                "modern dark walnut coffee table with glossy protective surface reflecting living room lights",
+                "close-up of a wooden cabinet surface showing clean wood grain and deep glossy protective coat"
+            ]
+            scene_hint = random.choice(furniture_scenes)
+    elif any(k in kw_all for k in ["오토바이", "바이크", "헬멧", "bike", "motorcycle"]):
+        # 바이크 코팅 제품군 - 다양한 장면 무작위 선택
+        bike_scenes = [
+            "motorcycle tank and engine area, metallic gloss and water-repellent coating effect",
+            "a high-end motorcycle parked on a scenic mountain road during golden hour, reflecting warm sun",
+            "close-up of a glossy black motorcycle helmet resting on a seat, showing clean polished reflection",
+            "metallic motorcycle exhaust pipe and wheel rim shining under bright studio lights, deep polish"
+        ]
+        scene_hint = random.choice(bike_scenes)
+    elif any(k in kw_all for k in ["자동차", "카", "차량", "유리막", "퍼마코트", "발수", "세차", "광택", "car", "auto", "vehicle"]):
+        # 자동차 코팅 제품군 (퍼마코트) - 다양한 장면 무작위 선택
+        car_scenes = [
+            "luxury car body and hood close-up, deep gloss reflection, strong water beading on coated paint",
+            "a sleek sports car parked in a modern concrete garage, glossy mirror-like paint reflection",
+            "close-up of a car door mirror and clean window showing beautiful round water beading",
+            "sports car hood reflecting city neon lights at night, deep glossy paint coating showcase",
+            "a glossy black sedan parked on a scenic coastal road during a beautiful sunset, polished paint"
+        ]
+        scene_hint = random.choice(car_scenes)
     else:
-        scene_hint = "home interior surfaces that are often exposed to water and stains, looking very clean"
+        # 기본값: 자동차 관련 다양한 장면 무작위 선택
+        default_scenes = [
+            "car body close-up with deep glossy reflection and perfect water beading on paint",
+            "car hood reflecting blue sky and clouds, pristine glossy coating showcase",
+            "close-up of shiny alloy wheels and clean side profile of a luxury car, glossy finish",
+            "modern car window and side door panel with clear hydrophobic water repellent beads"
+        ]
+        scene_hint = random.choice(default_scenes)
+
     return (
         f"A high-quality product photo for a coating brand about {keyword_for_img}. "
         f"{scene_hint}. "
+        f"{variant_hint} "
         f"{style_hint}, {light_hint}, {mood_hint}. "
         "The composition must be visually different from previous images for the same keyword. "
         "Show strong water beading and deep gloss on the surface. "
@@ -2519,6 +2582,7 @@ def _generate_images_pillow_sync(title, required_keyword, image_desc, image_dir)
 
     font_title = ImageFont.load_default()
     font_sub = ImageFont.load_default()
+    font_brand = ImageFont.load_default()
     for font_path in (
         "C:/Windows/Fonts/malgun.ttf",
         "C:/Windows/Fonts/malgunbd.ttf",
@@ -2527,18 +2591,62 @@ def _generate_images_pillow_sync(title, required_keyword, image_desc, image_dir)
             try:
                 font_title = ImageFont.truetype(font_path, 42)
                 font_sub = ImageFont.truetype(font_path, 22)
+                font_brand = ImageFont.truetype(font_path, 16)
                 break
             except Exception:
                 pass
 
-    draw.rectangle([(48, height - 200), (width - 48, height - 56)], fill=(15, 22, 35))
-    draw.text((64, height - 185), headline, fill=(245, 248, 255), font=font_title)
-    if sub:
-        draw.text((64, height - 120), sub, fill=(200, 210, 225), font=font_sub)
+    # 디자인 레이아웃 그리기 (테두리 및 포인트 요소)
+    draw.rectangle([(30, 30), (width - 30, height - 30)], outline=(71, 85, 105), width=2)
+    
+    # 상단 브랜드 명칭
+    draw.text((60, 60), "NANOLAB COATING SOLUTION", fill=(148, 163, 184), font=font_brand)
+    
+    # 중앙 메인 제목 (키워드/글제목)
+    draw.text((60, 240), headline, fill=(248, 250, 252), font=font_title)
+    
+    # 하단 설명 문구
+    draw.text((60, 480), sub, fill=(56, 189, 248), font=font_sub) # 스카이블루 색상 포인트
 
     fpath = os.path.join(image_dir, f"img_{datetime.now().strftime('%H%M%S')}_local.png")
     img.save(fpath, format="PNG")
     return fpath
+
+
+async def _generate_images_loremflickr(required_keyword, log_func, image_dir):
+    """Pollinations 차단/실패 시 실제 고품질 실사 이미지 검색 및 다운로드 (LoremFlickr)."""
+    import requests
+    
+    kw_all = str(required_keyword or "").lower()
+    if any(k in kw_all for k in ["오토바이", "바이크", "motorcycle", "bike"]):
+        eng = "motorcycle"
+    elif any(k in kw_all for k in ["자동차", "세차", "유리막", "퍼마코트", "car", "auto"]):
+        eng = "car"
+    elif any(k in kw_all for k in ["욕실", "화장실", "샤워부스", "타일"]):
+        eng = "bathroom"
+    elif any(k in kw_all for k in ["주방", "싱크", "싱크대"]):
+        eng = "kitchen"
+    elif any(k in kw_all for k in ["가구", "원목", "테이블", "식탁"]):
+        eng = "furniture"
+    else:
+        eng = "interior"
+
+    random_idx = random.randint(1, 1000)
+    url = f"https://loremflickr.com/1024/576/{eng}?random={random_idx}"
+    log_func(f"         🎨 무료 이미지 검색(LoremFlickr / 카테고리: {eng} / id: {random_idx}) 시도...")
+    try:
+        res = await asyncio.to_thread(requests.get, url, timeout=30)
+        if res.status_code == 200 and res.content and len(res.content) > 1024:
+            fpath = os.path.join(image_dir, f"img_{datetime.now().strftime('%H%M%S')}_flickr.png")
+            with open(fpath, "wb") as f:
+                f.write(res.content)
+            log_func(f"         ✅ 무료 실사 이미지 1개 다운로드 완료 (LoremFlickr)")
+            return [fpath]
+        else:
+            log_func(f"         ⚠️ LoremFlickr 응답 오류 (HTTP {res.status_code})")
+    except Exception as e:
+        log_func(f"         ⚠️ LoremFlickr 다운로드 실패: {str(e)[:80]}")
+    return []
 
 
 async def _generate_images_pillow(title, required_keyword, image_desc, log_func, image_dir):
@@ -2554,31 +2662,127 @@ async def _generate_images_pillow(title, required_keyword, image_desc, log_func,
         return []
 
 
-async def generate_images(config, required_keyword, extra_keyword, log_func, image_dir, title=None, image_desc=None):
-    """AI로 이미지 1장 생성. image_desc가 있으면 제목·개요 기반 설명으로 맥락에 맞는 이미지 생성."""
-    post_type = (config.get("post_type") or "").strip()
-    prompt = _build_image_prompt(required_keyword, extra_keyword, post_type, title=title, image_desc=image_desc)
+async def _generate_images_for_prompt(config, prompt, log_func, image_dir, *, title=None, required_keyword=None, image_desc=None):
+    """단일 프롬프트로 이미지 1장 생성."""
     provider = _normalize_image_provider(config)
-
     paths = []
+
     if provider in ("free", "pollinations"):
         paths = await _generate_images_pollinations(prompt, log_func, image_dir)
+        if not paths:
+            log_func("         ↪ Pollinations 실패 → LoremFlickr 실사 이미지 백업 시도...")
+            paths = await _generate_images_loremflickr(required_keyword, log_func, image_dir)
         if not paths and (config.get("gemini_key") or config.get("vertex_api_key")):
-            log_func("         ↪ Pollinations 실패 → Gen AI(Gemini) 재시도...")
+            log_func("         ↪ 무료 이미지 실패 → Gen AI(Gemini) 재시도...")
             paths = await _generate_images_genai(config, prompt, log_func, image_dir)
+
     elif provider == "pillow":
         paths = await _generate_images_pillow(title, required_keyword, image_desc, log_func, image_dir)
+
     elif provider == "vertex":
         paths = await _generate_images_vertex(config, prompt, log_func, image_dir)
+        if not paths:
+            log_func("         ↪ Vertex AI 이미지 실패 → 무료 이미지(Pollinations) 자동 백업 생성...")
+            paths = await _generate_images_pollinations(prompt, log_func, image_dir)
+        if not paths:
+            log_func("         ↪ Pollinations 실패 → LoremFlickr 실사 이미지 백업 생성...")
+            paths = await _generate_images_loremflickr(required_keyword, log_func, image_dir)
+
     elif provider == "genai":
         paths = await _generate_images_genai(config, prompt, log_func, image_dir)
+        if not paths:
+            log_func("         ↪ Gen AI(Gemini) 이미지 실패 → 무료 이미지(Pollinations) 자동 백업 생성...")
+            paths = await _generate_images_pollinations(prompt, log_func, image_dir)
+        if not paths:
+            log_func("         ↪ Pollinations 실패 → LoremFlickr 실사 이미지 백업 생성...")
+            paths = await _generate_images_loremflickr(required_keyword, log_func, image_dir)
+
     else:
-        # auto: Gemini 이미지 → Vertex → Pollinations (녹색 Pillow 폴백 없음)
         paths = await _generate_images_genai(config, prompt, log_func, image_dir)
         if not paths:
             paths = await _generate_images_vertex(config, prompt, log_func, image_dir)
         if not paths:
             paths = await _generate_images_pollinations(prompt, log_func, image_dir)
+        if not paths:
+            paths = await _generate_images_loremflickr(required_keyword, log_func, image_dir)
+
+    # 모든 AI 방식 실패 시 최종 로컬 Pillow 플레이스홀더 대체 생성 (빈 글 방지)
+    if not paths and provider != "pillow":
+        log_func("         ↪ 최종 이미지 생성 실패 → 로컬 이미지(Pillow)로 대체 생성...")
+        paths = await _generate_images_pillow(title, required_keyword, image_desc, log_func, image_dir)
+
+    return paths
+
+
+async def generate_images(config, required_keyword, extra_keyword, log_func, image_dir, title=None, image_desc=None):
+    """AI로 이미지 2장 생성(본문 중간·끝). 키워드·개요에 맞는 서로 다른 장면."""
+    post_type = (config.get("post_type") or "").strip()
+    provider = _normalize_image_provider(config)
+    image_count = max(1, min(int(config.get("article_image_count") or 2), 2))
+    variants = (["mid", "end"] if image_count >= 2 else ["mid"])[:image_count]
+
+    if provider == "pillow":
+        log_func(f"         🎨 로컬 이미지 생성 ({image_count}장 목표)...")
+        paths: list[str] = []
+        for variant in variants:
+            prompt = _build_image_prompt(
+                required_keyword,
+                extra_keyword,
+                post_type,
+                title=title,
+                image_desc=image_desc,
+                variant=variant,
+            )
+            got = await _generate_images_for_prompt(
+                config,
+                prompt,
+                log_func,
+                image_dir,
+                title=title,
+                required_keyword=required_keyword,
+                image_desc=image_desc,
+            )
+            if got:
+                paths.append(got[0])
+        if not paths:
+            log_func("         ⚠️ 로컬 이미지 생성에 실패했습니다.")
+        elif len(paths) < image_count:
+            log_func(f"         ✅ 로컬 이미지 {len(paths)}개 생성 (목표 {image_count}장)")
+        else:
+            log_func(f"         ✅ 로컬 이미지 {len(paths)}개 생성 완료")
+        return paths
+
+    log_func(f"         🎨 AI 이미지 {image_count}장 생성 (중간·끝, 키워드 맞춤)...")
+
+    async def one(variant: str) -> list[str]:
+        scene_note = "시공·작업 중 장면" if variant == "mid" else "완성 후 물방울·광택 결과"
+        desc = f"{image_desc} | {scene_note}" if image_desc else scene_note
+        prompt = _build_image_prompt(
+            required_keyword,
+            extra_keyword,
+            post_type,
+            title=title,
+            image_desc=desc,
+            variant=variant,
+        )
+        got = await _generate_images_for_prompt(
+            config,
+            prompt,
+            log_func,
+            image_dir,
+            title=title,
+            required_keyword=required_keyword,
+            image_desc=desc,
+        )
+        return got[:1] if got else []
+
+    paths = []
+    for idx, v in enumerate(variants):
+        if idx > 0:
+            await asyncio.sleep(2.5)  # 429 Too Many Requests 방지를 위한 순차 호출 지연
+        got = await one(v)
+        if got:
+            paths.extend(got)
 
     if not paths:
         log_func("         ⚠️ AI 이미지 생성에 실패해, 이번 포스팅은 이미지 없이 진행합니다.")
