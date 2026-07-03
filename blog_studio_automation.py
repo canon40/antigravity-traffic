@@ -78,7 +78,8 @@ def _keywords_list(raw: Any) -> list[str]:
     if isinstance(raw, list):
         parts = [str(x).strip() for x in raw if str(x).strip()]
     else:
-        parts = [k.strip() for k in str(raw or "").replace("\n", ",").split(",") if k.strip()]
+        import re
+        parts = [k.strip() for k in re.split(r'[,/\n]+', str(raw or "")) if k.strip()]
     return list(dict.fromkeys(parts))
 
 

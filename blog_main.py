@@ -1405,8 +1405,9 @@ class CanonAutoGUI:
             except Exception:
                 product_url = ""
 
-        raw_keywords = [k.strip() for k in self.entry_keywords.get().split(",")]
-        keywords = [k for k in raw_keywords if k]
+        import re
+        raw_keywords = re.split(r'[,/\n]+', self.entry_keywords.get())
+        keywords = [k.strip() for k in raw_keywords if k.strip()]
         dedup_keywords = list(dict.fromkeys(keywords))
 
         post_type = "제품 홍보"
@@ -1626,7 +1627,8 @@ class CanonAutoGUI:
         if self.is_processing:
             self.log("      ⚠️ 이미 작업 중입니다.")
             return
-        raw = [k.strip() for k in self.entry_keywords.get().split(",") if k.strip()]
+        import re
+        raw = [k.strip() for k in re.split(r'[,/\n]+', self.entry_keywords.get()) if k.strip()]
         if not raw:
             messagebox.showwarning("오류", "키워드를 입력해 주세요.")
             return
