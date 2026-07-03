@@ -151,6 +151,10 @@ _OLLAMA_TYPE_RULES = {
         "【이 유형만】 듀라코트 리빙코트(주방·욕실·가구). "
         "【절대 금지】 퀵·티탄·레진 %, 자동차/바이크 코팅 스펙."
     ),
+    "통합 코팅 가이드": (
+        "【이 유형만】 리빙코트의 정의/용도/지속력 및 자동차/바이크 유리막코팅의 필요성과 시공 장점. "
+        "【절대 금지】 특정 브랜드 제품에 대한 직접적이고 작위적인 상업 광고 멘트."
+    ),
     "맛집/일상": (
         "【이 유형만】 맛집·일상 에세이. 키워드·제품명 무시. "
         "【절대 금지】 듀라코트·코팅제·퀵·티탄·레진·판매 유도."
@@ -1490,6 +1494,15 @@ def _get_keyword_and_scope_instructions(config, required_keyword, extra_keyword)
         scope_instruction = "제품 홍보(Living)만. 맛집·취미·자동차/바이크 스펙 금지.\n"
         type_instruction = "제품 홍보에 맞는 제목·개요만."
         prompt_lead = f"{keyword_instruction}을 반영해 블로그 포스팅의 제목과 개요를 정해줘."
+    elif post_type == "통합 코팅 가이드":
+        keyword_instruction = f"리빙코트의 정의·지속력·사용처 및 자동차/바이크 유리막코팅 장점. 주제: '{required_keyword}'"
+        scope_instruction = (
+            "【범위】 통합 코팅 가이드. 리빙코트가 무엇인지(정의), 어디에 쓰이는지(주방, 욕실, 가구 등 생활 오염 방지), "
+            "그리고 지속력(내구성)에 대해 상세히 설명할 것. 또한 자동차와 바이크에 유리막코팅제를 시공하면 왜 좋은지 그 이유도 함께 서술할 것. "
+            "상업적인 특정 브랜드의 노골적인 판매나 홍보글이 아니어야 하며, 대중적인 정보/상식 전달 중심의 파격적이고 흡입력 있는 글이어야 함.\n"
+        )
+        type_instruction = "개념 정의와 유리막코팅 장점을 비교/대조하는 강렬한 제목·개요."
+        prompt_lead = f"{keyword_instruction}을 반영해 블로그 포스팅의 제목과 개요를 정해줘."
     elif is_naeo_post_type(post_type):
         kw = (required_keyword or default_keyword()).strip() or default_keyword()
         keyword_instruction = f"NAEO·블로그·AI 검색 주제: '{kw}' (코팅·제품 키워드 무시)"
@@ -2122,6 +2135,14 @@ async def generate_content(config, required_keyword, extra_keyword, log_func, ma
             scope_instruction = (
                 "【범위】 제품 홍보(Living 중심)만. 듀라코트 리빙코트(주방, 욕실, 가구 등 생활 오염 방지) 소개·시공 후기·이벤트만. "
                 "자동차/바이크 코팅제 스펙(퀵·티탄·레진 %) 언급 금지. 맛집·취미 일상 글이 아님.\n"
+            )
+        elif post_type == "통합 코팅 가이드":
+            scope_instruction = (
+                "【범위】 통합 코팅 가이드. 리빙코트의 명확한 정의(세면대, 싱크대, 욕실, 가구 등에 도포하여 오염과 물때를 방지하는 나노 코팅막 기술)와 "
+                "구체적인 실생활 사용처, 그리고 코팅의 지속 기간과 지속력에 대해 상세히 작성할 것. "
+                "이와 함께 자동차와 바이크에 유리막코팅을 입혔을 때 얻는 실질적 이점(도장면 보호, 변색 예방, 극강의 발수성 등)과 그 중요성을 대조하며 설명할 것. "
+                "특정 브랜드를 대놓고 광고하는 글이 아니며, 코팅이라는 기술의 가치와 필요성을 설명하는 정보 가이드여야 함. "
+                "글 전체의 어조는 매우 파격적이고 흡입력 강한 문체(도전적이고 강렬한 톤)로 작성할 것.\n"
             )
         elif post_type == "알림글":
             scope_instruction = (

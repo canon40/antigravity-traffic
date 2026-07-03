@@ -260,7 +260,7 @@ HTML_PAGE = """<!doctype html>
       <div class="row">
         <div><label>Gemini API Key</label><input id="gemini_key" type="password"/></div>
         <div><label>Post Type</label><select id="post_type">
-          <option selected>제품 홍보</option><option>취미글</option><option>알림글</option><option>코팅제 정보</option><option>자동차 정보</option><option>바이크 정보</option><option>맛집/일상</option><option>정보성 팁</option>
+          <option selected>제품 홍보</option><option>취미글</option><option>알림글</option><option>코팅제 정보</option><option>자동차 정보</option><option>바이크 정보</option><option>맛집/일상</option><option>정보성 팁</option><option>통합 코팅 가이드</option>
         </select></div>
       </div>
       <label>키워드 (쉼표)</label><textarea id="keywords">듀라코트 리빙코트, 욕실코팅제, 타일코팅제, 식탁코팅</textarea>
