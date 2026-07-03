@@ -1159,6 +1159,9 @@ class NaverBlogPublisher:
             seen = set()
             for t in tag_list:
                 clean_t = t.strip().replace("#", "")
+                # /, ., $, 2, 9, H 기호 제거
+                for char in ["/", ".", "$", " ", "2", "9", "H"]:
+                    clean_t = clean_t.replace(char, "")
                 if clean_t and clean_t not in seen:
                     unique_tags.append(clean_t)
                     seen.add(clean_t)
