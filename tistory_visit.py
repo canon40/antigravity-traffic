@@ -4,6 +4,15 @@
 - 오늘 이미 방문·댓글한 블로그/글은 건너뛰고, 내일 실행 시 전날 방문한 글에 좋아요+댓글.
 """
 import asyncio
+
+import sys
+import asyncio
+if sys.platform == "win32":
+    try:
+        asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
+    except Exception:
+        pass
+
 import json
 import random
 import os

@@ -172,61 +172,6 @@ _BANNED_BLOG_PHRASES = (
     "도움이 되었으면 합니다",
     "짜증 나시죠",
     "지금 바로 구매",
-    "지금만",
-    "한정 수량",
-    "최저가",
-    "무조건 추천",
-    "강력 추천",
-    "필수템",
-    "압도적",
-    "혁신적인 성능",
-    "최고의 성능",
-    "판매 중",
-    "특가",
-    "카페에서 나와 집으로 향하는",
-    "오래도록 새것처럼",
-    "숨겨진 공간의 코팅",
-    "온몸으로 느낄 수 있습니다",
-    "이 지킴이 결국",
-    "연장선상에는 우리 일상",
-)
-
-_CONVERSION_SOFT_SELL_BLOCK = (
-    "【전환형 글쓰기 — 홍보가 아닌 판매】\n"
-    "- 한 글 = 독자 고민 1개 해결. 제목에 제품명·'최고'·'강력 추천'·'판매' 금지.\n"
-    "- 본문 70%: 증상→원인→체크리스트→실패 사례. 20%: 원리·성분(Truth Table만). "
-    "10%: '이런 조건이면 퀵/티탄/레진 중 ~' 선택 가이드.\n"
-    "- 스펙·가격 나열표 금지. 대신 '선택 기준표'(DIY vs 전문 시공, 왁스 vs 유리막) 1개.\n"
-    "- 솔직한 제외 조건 1문장 필수: '이런 분께는 굳이 필요 없습니다'.\n"
-    "- CTA는 마지막 1문단만: '직접 하기 어렵다면 ~ 함량·시공 난이도 기준으로 비교' 톤. "
-    "'지금 구매'·링크 남발 금지.\n"
-)
-
-# 감성 에세이·주제 이탈 서사 (탐지 시 재생성 또는 삭제)
-_NARRATIVE_ESSAY_PATTERNS = (
-    r"오랫동안\s+타다\s+보면",
-    r"미세한\s+진동",
-    r"노면의\s+작은\s+충격",
-    r"거친\s+주행\s+환경",
-    r"진정한\s*['\"]?\s*보호\s*['\"]?\s*라고",
-    r"카페에서\s+나와",
-    r"집으로\s+향하는\s+길",
-    r"괜스레\s+집안",
-    r"지키는\s+취미",
-    r"우리\s+집을\s+오래도록",
-    r"숨겨진\s+공간",
-    r"리빙\s*코팅의\s+중요성",
-    r"일상\s+공간을",
-    r"한\s+가지\s+장면.*?길게\s+끌고",
-)
-
-_ANTI_ESSAY_WRITING_BLOCK = (
-    "【에세이·서사 금지】\n"
-    "- '바이크를 오랫동안 타다 보면…온몸으로 느낄 수 있습니다' 같은 장문 감성·철학 독백 도입 금지.\n"
-    "- '카페에서 나와 집으로 향하는 길', '지키는 취미'처럼 무관한 일상 장면으로 주제를 넘기는 전개 금지.\n"
-    "- 바이크/자동차/코팅제 글에서 리빙·주방·욕실·가구·'우리 집을 오래도록 새것처럼' 소제목·본문 절대 금지.\n"
-    "- 제품 라인 교차 홍보 금지(바이크 글→리빙코트, 자동차 글→주방 코팅 등).\n"
-    "- 도입은 키워드 관련 질문·체크리스트·팁 1~2문장으로 바로 시작. 스토리텔링 에세이 형식 금지.\n"
 )
 
 # 네이버 검색 공식 가이드(2026.05) + Autoblog 강점(7:2:1·Truth Table·현장 페르소나) 통합
@@ -326,7 +271,7 @@ def _build_experience_brief(
     if account_id == "hymini1":
         lines.append("【말투】 10년 경력 제조 이사, 신뢰감 있는 ~입니다. 현장·수치 중심.")
     elif account_id == "hymini11":
-        lines.append("【말투】 라이더 시선, 친근한 ~해요. 관리·시공·보관 팁 중심. 감성 에세이·철학 독백·카페·집 풍경 묘사 금지.")
+        lines.append("【말투】 라이더 시선, 친근한 ~해요. 주행·보관 경험을 섞을 것.")
     return "\n".join(lines)
 
 
@@ -340,13 +285,12 @@ def _perfect_blog_writing_block(
     for_outline: bool = False,
 ) -> str:
     """네이버 정책 + Autoblog 강점을 한 블록으로 — Ollama/Gemini 공통."""
-    parts = [_NAVER_MATE_FIVE_PRINCIPLES, _CONVERSION_SOFT_SELL_BLOCK]
+    parts = [_NAVER_MATE_FIVE_PRINCIPLES]
     notice = _build_authenticity_notice(config, post_type)
     if notice:
         parts.append(f"【고지 문구】 본문 맨 앞에 다음 문장을 그대로 넣을 것:\n{notice}")
     if not for_outline:
         parts.append(_build_experience_brief(config, post_type, keyword, account_id))
-        parts.append(_ANTI_ESSAY_WRITING_BLOCK)
     if for_outline:
         parts.append(
             "【개요 설계】 제목=검색 의도+경험 신호(판매 문구 금지). "
@@ -357,82 +301,7 @@ def _perfect_blog_writing_block(
             f"【본문 구조】 공감(상황·질문) → 해결(원리·팁·표) → 입증(현장 경험·Before/After). "
             f"최소 {min_body_len}자. 마무리는 독자 질문 1문장."
         )
-        parts.append(
-            "【가독성】 ## 소제목 아래 빈 줄 1개. 문단은 2~3문장(120자 내외)으로 짧게. "
-            "핵심 팁은 - 불릿 또는 1. 2. 3. 번호 목록. 한 문단에 정보를 과하게 몰아넣지 말 것. "
-            "본문 중간(전반부 끝)과 마지막 소제목 직전에 [IMAGE] 마커를 각각 한 줄로 넣을 것."
-        )
     return "\n\n".join(parts)
-
-
-def _improve_body_readability(body: str) -> str:
-    """짧은 문단·소제목 간격으로 읽기 쉽게 정리."""
-    text = (body or "").strip()
-    if not text:
-        return text
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    text = re.sub(r"^(##\s+.+)$", r"\1\n", text, flags=re.M)
-    out_lines: list[str] = []
-    for block in re.split(r"\n\s*\n", text):
-        block = block.strip()
-        if not block:
-            continue
-        if block.startswith("##") or block.startswith("[IMAGE") or block.startswith("|"):
-            out_lines.append(block)
-            continue
-        if block.startswith("- ") or re.match(r"^\d+\.\s", block):
-            out_lines.append(block)
-            continue
-        sentences = re.split(r"(?<=[.!?…])\s+", block)
-        chunk: list[str] = []
-        chunk_len = 0
-        for sent in sentences:
-            sent = sent.strip()
-            if not sent:
-                continue
-            if chunk_len + len(sent) > 130 and chunk:
-                out_lines.append(" ".join(chunk))
-                chunk = [sent]
-                chunk_len = len(sent)
-            else:
-                chunk.append(sent)
-                chunk_len += len(sent)
-        if chunk:
-            out_lines.append(" ".join(chunk))
-    return "\n\n".join(out_lines)
-
-
-def _inject_image_markers_middle_end(body: str) -> str:
-    """이미지 2장: 본문 중간·끝에 [IMAGE] 마커 삽입."""
-    text = (body or "").strip()
-    if not text:
-        return text
-    if text.count("[IMAGE]") >= 2:
-        return text
-    text = re.sub(r"\[IMAGE\d*\]|\[이미지\d*\]", "", text, flags=re.I)
-    text = re.sub(r"\n{3,}", "\n\n", text).strip()
-
-    sections = re.split(r"(?=^##\s+)", text, flags=re.M)
-    sections = [s for s in sections if s.strip()]
-    if len(sections) >= 3:
-        mid_idx = max(1, len(sections) // 2)
-        sections[mid_idx] = sections[mid_idx].rstrip() + "\n\n[IMAGE]\n"
-        sections[-1] = sections[-1].rstrip() + "\n\n[IMAGE]\n"
-        return "".join(sections)
-
-    paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
-    if len(paras) >= 4:
-        mid = len(paras) // 2
-        paras.insert(mid, "[IMAGE]")
-        if paras[-1] != "[IMAGE]":
-            paras.append("[IMAGE]")
-        return "\n\n".join(paras)
-
-    half = max(1, len(text) // 2)
-    split_at = text.find("\n\n", half)
-    if split_at < 0:
-        split_at = half
-    return text[:split_at].rstrip() + "\n\n[IMAGE]\n\n" + text[split_at:].lstrip() + "\n\n[IMAGE]\n"
 
 
 def _finalize_blog_article(
@@ -450,9 +319,15 @@ def _finalize_blog_article(
     notice = _build_authenticity_notice(config, post_type)
     if notice and notice not in text:
         text = f"{notice}\n\n{text}"
-    text = _improve_body_readability(text)
-    text = _scrub_cross_topic_content(text, post_type)
-    text = _inject_image_markers_middle_end(text)
+    kw = (keyword or title or "주제").strip()
+    if "[IMAGE]" in text and "대표 이미지" not in text:
+        text = text.replace(
+            "[IMAGE]",
+            "[IMAGE]\n\n"
+            f"(이미지 설명) {kw} 관련 현장·Before/After 장면. "
+            "핵심 수치·요약은 이미지뿐 아니라 본문 텍스트·표에도 반드시 적을 것.\n",
+            1,
+        )
     tail = text[-280:] if len(text) > 280 else text
     if "?" not in tail and "？" not in tail:
         if account_id == "hymini11":
@@ -528,7 +403,7 @@ def _resolve_min_body_len(
     )
     if wiki_min:
         parsed = max(parsed or 0, wiki_min)
-    floor = 900 if ollama_mode else 1200
+    floor = 900 if ollama_mode else 1500
     candidates = [n for n in (explicit, parsed, floor) if isinstance(n, int) and n > 0]
     return max(candidates) if candidates else floor
 
@@ -876,7 +751,7 @@ async def _resolve_ollama_models(log_func) -> list:
                     ordered.append(name)
             if routed:
                 log_func(
-                    f"      [모델 라우팅] 글쓰기 모델 순서: {', '.join(ordered[:4])}"
+                    f"      [JARVIS 라우팅] 글쓰기 모델 순서: {', '.join(ordered[:4])}"
                 )
     except Exception:
         pass
@@ -1157,24 +1032,6 @@ async def verify_gemini_api_key(api_key: str) -> tuple:
         return False, str(e)
 
 
-async def verify_gemini_api_keys(api_keys: list[str]) -> tuple[bool, str]:
-    """여러 키를 순서대로 검증. 하나라도 성공하면 연동 OK."""
-    keys: list[str] = []
-    for raw in api_keys or []:
-        key = (raw or "").strip()
-        if key and key not in keys:
-            keys.append(key)
-    if not keys:
-        return False, "API 키가 비어 있습니다."
-    errors: list[str] = []
-    for key in keys:
-        ok, msg = await verify_gemini_api_key(key)
-        if ok:
-            return True, msg
-        errors.append(f"{_api_key_suffix(key)}: {msg[:80]}")
-    return False, errors[0] if len(errors) == 1 else " / ".join(errors[:2])
-
-
 async def _claude_code_ping(log_func=None) -> bool:
     """Claude Code CLI 로그인·실행 가능 여부."""
     try:
@@ -1356,16 +1213,11 @@ def apply_product_choice(config: dict) -> dict:
         return config
 
     raw_post = (config.get("post_type") or "자동(매번 랜덤)").strip()
-    # 사용자가 GUI에서 수동으로 선택한 글 유형(제품 홍보, 취미글 등)은 보존하고, "자동(매번 랜덤)"이거나 비어있을 때만 기본값 부여
-    if raw_post == "자동(매번 랜덤)" or not raw_post:
+    if raw_post not in _PRESERVE_POST_TYPES:
         config["post_type"] = PRODUCT_POST_TYPE[choice]
 
     default_kws = PRODUCT_KEYWORDS.get(choice, [])
-    raw_kw = config.get("keywords") or []
-    if isinstance(raw_kw, str):
-        existing = [k.strip() for k in raw_kw.split(",") if k.strip()]
-    else:
-        existing = [str(k).strip() for k in raw_kw if str(k).strip()]
+    existing = [k.strip() for k in (config.get("keywords") or []) if k.strip()]
     matched = [k for k in existing if _keyword_matches_product(k, choice)]
     config["keywords"] = matched if matched else default_kws
     return config
@@ -1392,7 +1244,7 @@ DEFAULT_MASTER_GUIDELINES = """
 
 [말투와 표현 지침]
 - 전문 용어보다 쉬운 말: "폴리실라잔 함유량"보다 "유리막이 얼마나 단단하게 형성되는지"처럼 풀어서 설명한다.
-- '나'의 이야기: 주제와 직접 관련된 현장 경험 1~2문장만. "바이크를 오랫동안 타다 보면…" 같은 장문 감성 독백·카페·집 풍경 묘사는 금지.
+- '나'의 이야기: "저도 어제 바이크 타다가 느낀 건데..."처럼 실제 경험담으로 시작하면 광고 거부감이 줄어든다.
 - 솔직함: 장점만 늘어놓지 말고, "이런 분들에게는 굳이 필요 없습니다"라고 말할 때 독자 신뢰가 커진다.
 
 [콘텐츠 테마 구조]
@@ -1488,7 +1340,7 @@ DEFAULT_MASTER_GUIDELINES = """
 # 채널별 톤 (매 요청 시 랜덤 2개 조합)
 CHANNEL_STYLES = [
     "Style A (hymini1): 10년 경력 제조 이사의 신뢰감 있는 톤 (~입니다).",
-    "Style B (hymini11): 라이더 시선의 실용 팁 톤 (~해요). 감성 에세이·철학 독백 금지.",
+    "Style B (hymini11): 할리/두카티 타는 라이더의 거칠고 친근한 톤 (~해요).",
     "Style C (티스토리): 수치(14%, 28%, 60%) 기반 기술 분석 톤 (~다).",
     "Style D (Blogger): 핵심 요약 중심의 미니멀 톤.",
 ]
@@ -1496,12 +1348,12 @@ CHANNEL_STYLES = [
 
 # 매번 다른 구체적 글쓰기 앵글 (형식 단조로움 방지)
 _VIVID_ANGLES = [
-    "10년 넘게 광택기를 잡아온 손끝 감각을 살려, 시공 시 버핑 타이밍·표면 준비 포인트를 구체적으로 써줘.",
-    "10년 경력자만 아는 디테일(약재 반응, 버핑 타이밍, 광택기 운용 시 감각)을 자연스럽게 녹여서 써줘.",
-    "현장에서 자주 받는 질문 1개로 도입하고, 체크리스트·표로 답을 정리해줘.",
-    "장마철 바이크 야외 보관 시 체크리스트를 구체적으로 써줘.",
-    "천연 비누·향수 베이스 10년 관점에서 안전성과 품질 기준을 글에 녹여줘.",
-    "Before/After 수치·관찰 포인트를 표로 정리해줘.",
+    "10년 넘게 광택기를 잡아온 손끝 감각을 살려서, 새로 나온 외제차에 코팅제를 올렸을 때의 슬릭감을 구체적으로 묘사해줘.",
+    "10년 경력자만 알 수 있는 디테일(약재 반응, 버핑 타이밍, 광택기 운용 시 감각)을 자연스럽게 녹여서 써줘.",
+    "10년 동안 아토피 문제 한 건 없었다는 점, 10년 넘게 직접 차를 닦고 코팅해왔다는 사실을 근거로 독자에게 신뢰감을 줘.",
+    "장마철 바이크 야외 보관 시 10년 차가 알려주는 체크리스트를 구체적으로 써줘.",
+    "천연 비누·향수 베이스 10년 장인 관점에서 안전성과 품질에 대한 결벽적인 고집을 글에 녹여줘.",
+    "현대·기아 제외 글로벌 신차, 할리/인디언/두카티 바이크, 전국 맛집·낚시 같은 라이프스타일을 구체적 에피소드로 한두 줄 넣어줘.",
     "듀라코트·퍼마코트, 퀵·티탄·레진·바이크 레진·리빙코팅제가 영국에 수출된 실적을 맥락에 맞게 한두 문장으로 자연스럽게 강조해줘.",
 ]
 
@@ -1526,76 +1378,17 @@ def _contains_banned_phrases(text: str) -> bool:
     return any(p in text for p in _BANNED_BLOG_PHRASES)
 
 
-def _contains_narrative_cliches(text: str) -> bool:
-    if not text:
-        return False
-    return any(re.search(p, text) for p in _NARRATIVE_ESSAY_PATTERNS)
-
-
-def _scrub_cross_topic_content(body: str, post_type: str) -> str:
-    """바이크/자동차 글에 끼어든 리빙·에세이 문단·소제목 제거."""
-    pt = (post_type or "").strip()
-    if pt not in ("자동차 정보", "바이크 정보", "코팅제 정보"):
-        return body
-    text = (body or "").strip()
-    if not text:
-        return text
-    section_markers = (
-        "리빙", "우리 집", "주방", "욕실", "가구", "싱크", "타일", "원목", "샤워부스",
-        "숨겨진 공간", "오래도록 새것처럼", "일상 공간", "리빙 코팅",
-    )
-    para_markers = section_markers + (
-        "카페에서 나와", "집으로 향하는", "지키는 취미", "온몸으로 느낄", "이 지킴이 결국",
-        "연장선상에는", "미세한 진동", "노면의 작은 충격",
-    )
-    sections = re.split(r"(?=^##\s+)", text, flags=re.M)
-    kept: list[str] = []
-    for sec in sections:
-        sec = sec.strip()
-        if not sec:
-            continue
-        if sec.startswith("##"):
-            header = sec.split("\n", 1)[0]
-            if any(m in header for m in section_markers):
-                continue
-            if "\n" in sec:
-                head, rest = sec.split("\n", 1)
-                paras = [p.strip() for p in re.split(r"\n\s*\n", rest) if p.strip()]
-                paras = [
-                    p for p in paras
-                    if p == "[IMAGE]" or not any(m in p for m in para_markers)
-                ]
-                if paras:
-                    kept.append(head + "\n\n" + "\n\n".join(paras))
-            else:
-                kept.append(sec)
-        else:
-            paras = [p.strip() for p in re.split(r"\n\s*\n", sec) if p.strip()]
-            paras = [
-                p for p in paras
-                if p == "[IMAGE]" or not any(m in p for m in para_markers)
-            ]
-            if paras:
-                kept.append("\n\n".join(paras))
-    return "\n\n".join(kept).strip() or text
-
-
 def _violates_post_type_scope(body: str, post_type: str) -> str | None:
     """글 유형과 본문 주제 불일치 시 재생성 사유."""
     if not body:
         return "빈 본문"
     pt = (post_type or "").strip()
-    living = (
-        "리빙코트", "리빙 코팅", "싱크대", "수전", "욕실 타일", "주방 상판", "가구 코팅", "샤워부스",
-        "원목 가구", "주방 싱크", "우리 집", "오래도록 새것처럼", "숨겨진 공간", "일상 공간",
-    )
+    living = ("리빙코트", "싱크대", "수전", "욕실 타일", "주방 상판", "가구 코팅", "샤워부스")
     auto_specs = ("퀵 14", "14% 함유", "티탄 28", "28% 원액", "레진 60", "전용 건식 관리제")
     if pt in ("자동차 정보", "바이크 정보", "코팅제 정보"):
         for term in living:
             if term in body:
                 return f"자동차/바이크 글에 생활용 '{term}' 포함"
-        if _contains_narrative_cliches(body):
-            return "감성 에세이·주제 이탈 서사 포함"
     elif pt == "제품 홍보":
         for term in auto_specs:
             if term in body:
@@ -1624,8 +1417,8 @@ def _default_guidelines():
         "신뢰성 강조: '10년 동안 아토피 문제 한 건 없었다', '10년 넘게 직접 차 닦고 코팅해왔다'는 사실을 근거로 독자에게 강한 신뢰감을 준다.\n"
         "2. 말투: 친절하고 신뢰감 있는 구어체를 사용하며, 전문 용어는 쉽게 풀어서 설명한다. "
         "너무 딱딱한 비즈니스 문체, '사료됨', '함에 있어서'와 같은 표현은 사용하지 않는다.\n"
-        "3. 네이버 블로그 관점: 브랜드 신뢰를 쌓은 뒤 자연스럽게 구매를 고민하게 한다. "
-        "본문은 고객 사례·시공 과정·관리 팁 중심(7:2:1). 결론 1문단에만 스마트스토어 참고·댓글 질문을 넣는다. '지금 구매'류 문구 금지.\n"
+        "3. 네이버 블로그 관점: 판매 및 브랜딩을 염두에 두고, 시공 전/후(Before & After) 스토리텔링을 강조한다. "
+        "본문에서는 실제 고객 사례, 시공 과정, 관리 팁을 풀어 쓰고, 결론 부분에는 스마트스토어 방문 및 문의/댓글 유도를 자연스럽게 넣는다.\n"
         "4. 티스토리·구글 관점: 정보성과 전문성을 높여 구글 SEO와 애드센스를 고려한다. "
         "H2, H3 소제목을 활용해 정보의 위계를 분명히 나누고, 최소 1,500자 이상 분량으로 원리 설명(코팅의 과학, 성분 비교, 내구성 등)을 포함한다.\n"
         "5. 본문은 항상 3단계 구조를 따른다. "
@@ -1675,73 +1468,866 @@ def _get_keyword_and_scope_instructions(config, required_keyword, extra_keyword)
     """글 유형·키워드에 따른 keyword_instruction, scope_instruction, type_instruction, prompt_lead 반환. outline/body 공통."""
     if extra_keyword is None:
         extra_keyword = required_keyword
+    apply_product_choice(config)
+    post_type = (config.get("post_type") or "").strip() or "자동(매번 랜덤)"
+    if post_type in ("맛집/일상", "취미글"):
+        keyword_instruction = (
+            "【키워드 100% 무시】 맛집·취미 에세이만. 제품·코팅 키워드 사용 금지."
+        )
+        scope_instruction = ""
+        type_instruction = "맛집/취미 에세이에 맞는 제목·개요만 제시."
+        prompt_lead = "맛집 또는 취미 에세이용 블로그 포스팅의 제목과 개요를 정해줘."
+    elif post_type in ("자동차 정보", "바이크 정보", "코팅제 정보"):
+        keyword_instruction = f"퀵·티탄·레진·전용 건식 관리제만. 리빙코트·욕실·가구 금지. 주제: '{required_keyword}'"
+        scope_instruction = "자동차/바이크/코팅제 정보만. 생활용(욕실·싱크대 등) 한 줄도 금지.\n"
+        type_instruction = f"글 유형 [{post_type}]에 맞는 제목·개요만."
+        prompt_lead = f"{keyword_instruction}을 반영해 블로그 포스팅의 제목과 개요를 정해줘."
+    elif post_type == "제품 홍보":
+        keyword_instruction = "듀라코트 리빙코트(주방·욕실·가구)만. 자동차/바이크 코팅 스펙 금지."
+        scope_instruction = "제품 홍보(Living)만. 맛집·취미·자동차/바이크 스펙 금지.\n"
+        type_instruction = "제품 홍보에 맞는 제목·개요만."
+        prompt_lead = f"{keyword_instruction}을 반영해 블로그 포스팅의 제목과 개요를 정해줘."
+    elif is_naeo_post_type(post_type):
+        kw = (required_keyword or default_keyword()).strip() or default_keyword()
+        keyword_instruction = f"NAEO·블로그·AI 검색 주제: '{kw}' (코팅·제품 키워드 무시)"
+        scope_instruction = (
+            "【범위】 NAEO·SEO·AEO·GEO·네이버 AI·블로그 유입만. "
+            "코팅제·듀라코트·스마트스토어 판매 금지.\n"
+            + outline_for_prompt()
+            + "\n"
+        )
+        type_instruction = "위 고정 H2 순서·제목을 유지한 개요만. 제목은 NAEO·블로그 유입 관련."
+        prompt_lead = "NAEO·블로그 AI 시대 트렌드 글의 제목과 개요를 정해줘."
+    else:
+        keyword_instruction = f"필수 주제: '{required_keyword}'" + (f", 추가 주제: '{extra_keyword}'" if extra_keyword != required_keyword else "")
+        scope_instruction = "선택한 글 유형에 맞는 내용만.\n"
+        type_instruction = "7:2:1 비율과 카테고리 가이드에 맞게 유형을 정한 뒤, 그에 맞는 제목·개요만 제시해."
+        prompt_lead = f"{keyword_instruction}을 중심으로 블로그 포스팅의 제목과 개요를 정해줘."
+    return post_type, keyword_instruction, scope_instruction, type_instruction, prompt_lead
+
+
+def _template_outline(keyword: str, post_type: str = ""):
+    """Ollama 실패·지연 시에도 포스팅이 이어지도록 키워드 기반 개요."""
+    if is_naeo_post_type(post_type):
+        return naeo_template_outline(keyword)
+    kw = (keyword or "코팅").strip() or "코팅"
+    title = f"{kw} 직접 해본 셀프 코팅 후기"
+    outline = (
+        f"## {kw}이 필요한 이유\n"
+        f"## 준비물과 작업 전 체크\n"
+        f"## 단계별 시공 방법\n"
+        f"## 결과 확인과 유지 관리"
+    )
+    img = f"Close-up of {kw} coated surface with water beads, photorealistic, no text"
+    return title, outline, img
+
+
+def _template_body(
+    title: str,
+    outline_str: str,
+    keyword: str,
+    post_type: str = "",
+    min_chars: int = 900,
+    *,
+    config: dict | None = None,
+    account_id: str | None = None,
+) -> tuple:
+    """Ollama 본문 생성 실패 시 네이버 에디터에 넣을 수 있는 원고(최소 분량 보장)."""
+    kw = (keyword or "코팅").strip() or "코팅"
+    pt = (post_type or "").strip()
+    sections = []
+    for line in (outline_str or "").splitlines():
+        line = line.strip()
+        if line.startswith("##"):
+            sections.append(line.lstrip("#").strip())
+    if not sections:
+        if pt in ("맛집/일상", "취미글"):
+            sections = ["이번에 간 곳", "기억에 남는 메뉴", "다시 가고 싶은 이유", "한 줄 정리"]
+        else:
+            sections = ["왜 이 주제가 중요한가", "현장에서 자주 묻는 점", "직접 해본 팁", "마무리"]
+
+    if pt in ("맛집/일상", "취미글"):
+        opener = f"영업·시공 일정 사이에 들른 곳이라 기록해 둡니다. 제목 '{title}' 기준으로 짧게 정리했습니다.\n\n"
+        section_fill = "분위기와 주차·동선 위주로 적어 두었습니다. 음식은 솔직한 인상만 남깁니다.\n\n"
+        tags = "맛집,일상,후기"
+    elif is_naeo_post_type(pt):
+        opener = (
+            "요즘 블로그 유입 숫자와 체감이 예전과 달라서, "
+            f"'{title}' 주제로 정리해 봤습니다.\n\n"
+        )
+        section_fill = (
+            "검색·홈피드·AI 답변 노출까지 한 번에 보기 어렵다는 점부터 짚고, "
+            "SEO만으로는 부족한 이유를 짧게 풀어 씁니다.\n\n"
+        )
+        tags = naeo_template_tags()
+    elif pt == "제품 홍보":
+        opener = (
+            f"주방·욕실·가구 오염 때문에 '{kw}'를 찾는 분이 많아, "
+            "리빙코트 관점에서 정리했습니다.\n\n"
+        )
+        section_fill = (
+            "생활 오염은 닦기 전 준비가 절반입니다. "
+            "표면을 말린 뒤 얇게 반복 도포하면 관리 부담이 줄어듭니다.\n\n"
+        )
+        tags = f"{kw},리빙코트,주방관리"
+    else:
+        opener = (
+            f"현장에서 '{kw}' 관련 문의가 잦아, 10년 넘게 시공해 본 기준으로 정리했습니다.\n\n"
+        )
+        section_fill = (
+            "먼지·기름막 제거 후 얇게 여러 번 나눠 작업하면 마감이 균일해집니다. "
+            "완공 후에는 전용 건식 관리제로 발수를 유지하는 편이 낫습니다.\n\n"
+        )
+        tags = f"{kw},유리막코팅,관리팁"
+
+    cfg = config if isinstance(config, dict) else {}
+    exp_line = _build_experience_brief(cfg, pt, kw, account_id).split("\n")
+    for line in exp_line:
+        if line.startswith("【도입 참고】") or line.startswith("【이번 앵글】"):
+            opener = line.replace("【도입 참고】 ", "").replace("【이번 앵글】 ", "") + "\n\n" + opener
+            break
+
+    fillers = [
+        section_fill,
+        "표면 상태를 먼저 확인한 뒤, 제품 설명서에 맞는 도포 간격을 지키는 편이 낫습니다.\n\n",
+        "완공 직후에는 직사광선 아래서 물을 뿌려 발수와 잔여물을 함께 점검해 보세요.\n\n",
+        "주기적으로 전용 관리제로 발수를 복원하면 초기 마감을 오래 유지할 수 있습니다.\n\n",
+    ]
+    parts = [f"## {sections[0]}\n\n", opener]
+    for i, sec in enumerate(sections[1:]):
+        parts.append(f"## {sec}\n\n")
+        parts.append(fillers[i % len(fillers)])
+    parts.append("[IMAGE]\n\n")
+    body = _pad_body_to_min_length("".join(parts), max(min_chars, 900))
+    return _finalize_blog_article(
+        body,
+        tags,
+        config=cfg,
+        post_type=pt,
+        title=title,
+        keyword=kw,
+        account_id=account_id,
+    )
+
+
+async def generate_outline(config, required_keyword, extra_keyword, log_func, master_guidelines_str):
+    """1단계: 제목·개요·이미지설명만 생성. 맥락에 맞는 글 흐름을 먼저 정함."""
+    if extra_keyword is None:
+        extra_keyword = required_keyword
+    post_type, keyword_instruction, scope_instruction, type_instruction, prompt_lead = _get_keyword_and_scope_instructions(
+        config, required_keyword, extra_keyword
+    )
+    master_guidelines = (master_guidelines_str or config.get("master_guidelines") or DEFAULT_MASTER_GUIDELINES).strip()
+
+    if is_naeo_post_type(post_type):
+        if not (required_keyword or "").strip():
+            required_keyword = default_keyword()
+        title, outline_str, image_desc = naeo_template_outline(required_keyword)
+        _safe_log(log_func, "      [NAEO] 영상 챕터 고정 개요 적용")
+        _safe_log(log_func, "      [개요] 제목·개요 확정 → 본문 작성 단계로 진행")
+        if image_desc:
+            preview = image_desc.strip().replace("\n", " ")[:100]
+            _safe_log(log_func, f"      [이미지 장면] {preview}{'…' if len(image_desc) > 100 else ''}")
+        return title, outline_str, image_desc
+
+    ollama_mode = _normalize_text_provider(config) == "ollama"
+    if ollama_mode:
+        guidelines_block = _build_ollama_guidelines_block(
+            master_guidelines,
+            post_type,
+            scope_instruction,
+            keyword_instruction,
+            config=config,
+            keyword=required_keyword,
+            max_chars=900,
+            for_outline=True,
+        )
+        outline_prompt = (
+            f"{guidelines_block}\n\n"
+            f"{type_instruction}\n"
+            f"키워드 '{required_keyword}' 주제의 네이버 블로그 글 제목·개요만 작성. 본문은 쓰지 마라.\n"
+            "제목 예: '장마철 체인 녹, 미리 막는 3가지' (판매 문구·브랜드 나열 금지).\n"
+            "개요는 ## 소제목 4~6개, 각 줄에 한 줄 설명.\n"
+            "=== 아래 형식만 출력 ===\n"
+            "[TITLE]\n제목 한 줄\n"
+            "[OUTLINE]\n## 소제목 → 한 줄 설명\n"
+            "[IMAGE_DESC]\n영어 이미지 설명 한 문장\n"
+        )
+    else:
+        outline_prompt = (
+            f"{prompt_lead} "
+            "자동차 코팅제·바이크 코팅제·리빙코팅제를 개발하는 10년 경력 제조 이사의 시선으로, 네이버/티스토리용 블로그 포스팅 하나를 기획해줘.\n"
+            f"{type_instruction}\n{scope_instruction}\n"
+            "아래 형식으로만 출력해. 본문은 쓰지 마라.\n"
+            "[TITLE]\n(제목 한 줄, 50자 이내, 호기심·정보성)\n"
+            "[OUTLINE]\n"
+            "(H2 소제목과 해당 섹션에서 다룰 내용을 한 줄씩 4~6개. 예: '## 왜 타일 코팅이 필요한가 → 오염·습도 문제와 코팅의 역할')\n"
+            "[IMAGE_DESC]\n"
+            "(이 포스팅 대표 이미지로 쓸 장면을 영어로 한 문장. 예: Bright bathroom tiles with water beads after coating, no text, photorealistic)\n"
+        )
+    fallback_title = f"{required_keyword} 셀프 코팅 후기" if required_keyword else "코팅 후기"
+    fallback_outline = "## 도입 (공감)\n## 원리 설명\n## 시공 방법\n## 마무리"
+    fallback_img = "Clean coated surface with water beads, photorealistic, no text"
+
+    outline_predict = 550 if ollama_mode else 1200
+    try:
+        if ollama_mode:
+            if not await _ollama_ping_with_retry(log_func, attempts=3):
+                _safe_log(log_func, "      Ollama 사용 불가 → 템플릿 개요로 진행합니다.")
+                return _template_outline(required_keyword, post_type)
+            deadline = _ollama_async_deadline(outline_predict)
+            text = await asyncio.wait_for(
+                _generate_text_with_fallback(config, outline_prompt, log_func, num_predict=outline_predict),
+                timeout=deadline,
+            )
+        else:
+            text = await _generate_text_with_fallback(config, outline_prompt, log_func, num_predict=outline_predict)
+    except asyncio.TimeoutError:
+        _safe_log(log_func, "      Ollama 개요 생성 지연 → 템플릿 개요로 진행합니다.")
+        return _template_outline(required_keyword, post_type)
+    except Exception as e:
+        if _is_quota_error(str(e)):
+            _log_quota_hint(log_func)
+        _safe_log(log_func, f"      개요 생성 오류: {e}")
+        if ollama_mode:
+            _safe_log(log_func, "      템플릿 개요로 에디터 진입을 계속합니다.")
+            return _template_outline(required_keyword, post_type)
+        return fallback_title, fallback_outline, fallback_img
+
+    text = _trim_to_format_markers(text)
+    title_match = re.search(r"\[TITLE\](.*?)(?:\[OUTLINE\]|\[IMAGE)", text, re.S)
+    title = _normalize_generated_title(
+        title_match.group(1) if title_match else "",
+        required_keyword,
+        fallback_title,
+    )
+
+    outline_match = re.search(r"\[OUTLINE\](.*?)(?:\[IMAGE_DESC\]|$)", text, re.S)
+    outline_str = strip_strikethrough_markers(
+        outline_match.group(1).strip() if outline_match else fallback_outline
+    )
+    if len(outline_str.strip()) < 30 or _looks_like_reasoning_leak(outline_str):
+        outline_str = fallback_outline
+
+    img_match = re.search(r"\[IMAGE_DESC\](.*?)(?:\n\n|\Z)", text, re.S)
+    image_desc = (img_match.group(1).strip() if img_match else fallback_img).strip()
+    if not image_desc or len(image_desc) < 10:
+        image_desc = fallback_img
+    _safe_log(log_func, "      [개요] 제목·개요 확정 → 본문 작성 단계로 진행")
+    if image_desc:
+        preview = image_desc.strip().replace("\n", " ")[:100]
+        _safe_log(log_func, f"      [이미지 장면] {preview}{'…' if len(image_desc) > 100 else ''}")
+    return title, outline_str, image_desc
+
+
+async def generate_body_from_outline(config, title, outline_str, required_keyword, extra_keyword, log_func, master_guidelines_str, account_id=None):
+    """2단계: 확정된 제목·개요에 맞춰 본문만 작성. 맥락 이탈(아토피·자동차 등 무관 내용) 금지."""
+    if extra_keyword is None:
+        extra_keyword = required_keyword
+    apply_product_choice(config)
+    _, keyword_instruction, scope_instruction, _, _ = _get_keyword_and_scope_instructions(
+        config, required_keyword, extra_keyword
+    )
+    post_type = (config.get("post_type") or "").strip() or "자동(매번 랜덤)"
+    ollama_mode = _normalize_text_provider(config) == "ollama"
+    master_guidelines = (master_guidelines_str or config.get("master_guidelines") or "").strip()
+    extra_guidelines = (config.get("writing_guidelines") or "").strip()
+    min_body_len = _resolve_min_body_len(
+        master_guidelines,
+        extra_guidelines,
+        ollama_mode=ollama_mode,
+        config=config,
+    )
+    _safe_log(log_func, f"      본문 최소 분량: {min_body_len}자 (마스터 지침 기준)")
+
+    if ollama_mode:
+        guidelines_block = _build_ollama_guidelines_block(
+            master_guidelines,
+            post_type,
+            scope_instruction,
+            keyword_instruction,
+            account_id=account_id,
+            config=config,
+            keyword=required_keyword,
+            max_chars=900,
+            min_body_len=min_body_len,
+        )
+        naeo_block = f"\n{outline_for_prompt()}\n" if is_naeo_post_type(post_type) else ""
+        body_prompt = (
+            f"{guidelines_block}\n\n"
+            f"{naeo_block}"
+            f"【제목】\n{title}\n\n【개요(반드시 이 순서·내용으로)】\n{outline_str}\n\n"
+            f"키워드 '{required_keyword}' 주제 네이버 블로그 본문을 한국어로 작성.\n"
+            "개요에 없는 주제(글 유형과 무관한 자동차/리빙/맛집 등)를 섞지 마라.\n"
+            f"【구조】 공감(상황) → 해결(원리·팁) → 입증(현장 경험). 본문 최소 {min_body_len}자 이상.\n"
+            f"개요의 각 ## 소제목마다 2~3문단, 표 1개 이상(해당 시).\n"
+            "【금지】 취소선, 안녕하세요, 알아보겠습니다, 도움이 되었으면 합니다, 그래핀 코팅 주성분 단정.\n"
+            "=== 아래 형식만 출력 ===\n"
+            "[BODY]\n(## 소제목 포함 본문)\n[TAGS]\n(태그 쉼표 구분, 3~6개)\n"
+        )
+    else:
+        guidelines_text = _trim_guidelines_for_prompt(_default_guidelines(), 5000)
+        if master_guidelines:
+            guidelines_text += "\n\n[사용자 공통 지침]\n" + _trim_guidelines_for_prompt(master_guidelines, 4000)
+        if extra_guidelines:
+            guidelines_text += "\n\n[이번 작업 추가 지침]\n" + _trim_guidelines_for_prompt(extra_guidelines, 1500)
+
+        if account_id == "hymini1":
+            channel_instruction = "말투·톤: [Style A (hymini1): 10년 경력 제조 이사의 신뢰감 있는 톤 (~입니다).]"
+        elif account_id == "hymini11":
+            channel_instruction = "말투·톤: [Style B (hymini11): 할리/두카티 라이더의 거칠고 친근한 톤 (~해요).]"
+        else:
+            channel_tones = random.sample(CHANNEL_STYLES, min(2, len(CHANNEL_STYLES)))
+            channel_instruction = f"말투·톤: [{channel_tones[0]}] + [{channel_tones[1]}]"
+
+        output_styles = [
+            "Q&A·질문형 도입 + 단계별 해결",
+            "에피소드 한 편 도입 + 원리 설명",
+            "Before/After 대비 + 숫자·표 정리",
+            "꿀팁 리스트형 + 한 줄 결론",
+            "체크리스트형(번호 리스트) + 실제 현장 사례 한 편",
+        ]
+        chosen_styles = random.sample(output_styles, min(2, len(output_styles)))
+        style_instruction = (
+            "이번 글의 본문 구성은 아래 2가지 스타일을 섞어서 써줘. "
+            "이전 글과 최대한 다른 형식이 되도록 구성해.\n"
+            f"- {chosen_styles[0]}\n"
+            f"- {chosen_styles[1]}\n"
+        )
+
+        vivid_angle = random.choice(_VIVID_ANGLES)
+        _FORMAT_AVOID_THIS_TIME = [
+            "이번에는 '서론→본론→결론' 3단 구조를 쓰지 말고, 한 가지 장면이나 사례를 길게 끌고 가는 스토리형으로만 써줘.",
+            "이번에는 '첫째, 둘째, 셋째' 숫자 나열형 본문을 쓰지 말고, Q&A 대화형이나 체크리스트형으로만 풀어줘.",
+            "이번에는 '정리하면~', '요약하면~' 같은 마무리 멘트를 쓰지 말고, 독자에게 질문 한 줄로 끝내줘.",
+            "이번에는 H2 소제목을 일정한 패턴으로 반복하지 말고, 소제목 길이와 리듬을 일부러 다르게 섞어 써줘.",
+            "이번에는 이전 글에서 자주 쓰인 표현(예: 셀프 시공, 꿀팁, 비결)을 피해, 전혀 다른 표현으로 같은 의미를 풀어줘.",
+        ]
+        chosen_avoid = random.choice(_FORMAT_AVOID_THIS_TIME)
+        format_variety_instruction = (
+            "【형식 절대 반복 금지】 같은 형식의 글을 반복해서 쓰지 말 것. "
+            "이전에 썼던 글과 구조·제목 패턴·도입부 스타일이 겹치지 않도록 일부러 다르게 구성해.\n"
+            f"【이번 글만 해당】 {chosen_avoid}\n"
+        )
+
+        perfect_block = _perfect_blog_writing_block(
+            post_type=post_type,
+            account_id=account_id,
+            config=config,
+            keyword=required_keyword,
+            min_body_len=min_body_len,
+        )
+        naeo_block = f"\n{outline_for_prompt()}\n" if is_naeo_post_type(post_type) else ""
+        body_prompt = (
+            f"{perfect_block}\n\n"
+            f"{naeo_block}"
+            "【필수】 아래 제목과 개요에 맞는 본문만 작성해. 개요에 없는 섹션을 추가하거나, 제목·개요와 무관한 내용을 넣지 마라.\n"
+            "예: 제목이 '욕실 타일'이면 자동차 코팅·아토피·바이크 경험 등 다른 주제를 본문에 넣지 말 것. 제목이 '맛집'이면 제품 홍보를 본문 중심으로 넣지 말 것.\n"
+            f"【글 유형】 {post_type}\n{scope_instruction}"
+            "【제목】\n" + title + "\n\n【개요(반드시 이 순서·내용으로)】\n" + outline_str + "\n\n"
+            f"{channel_instruction}\n"
+            f"{style_instruction}"
+            f"이번 글의 흐름을 만들 때는 반드시 다음 구체적인 앵글을 녹여줘: {vivid_angle}\n"
+            f"{format_variety_instruction}"
+            "글쓰기 마스터 지침을 준수해 [BODY]와 [TAGS]만 출력해. [TITLE]은 출력하지 마라(이미 정해짐).\n"
+            "【금지】 취소선(~~, <s>), '안녕하세요', '알아보겠습니다', 제목·개요와 무관한 경험담(10년 아토피 등은 주제가 코팅/리빙일 때만 한 줄 이내). 작성자 별명이나 아이디를 제품명처럼 쓰지 말 것(예: ○○ 발수코팅제, ○○ 제품 등 X). 제품명은 듀라코트·퍼마코트·리빙코트·퀵·티탄·레진만.\n"
+            "【사실성 엄수】 확인되지 않은 화학/성능 사실은 단정하지 말 것. 특히 그래핀을 코팅 작용 주체로 단정하는 문장(그래핀이 코팅한다/피막형성한다/핵심 코팅 성분이다)은 절대 금지.\n"
+            f"【분량】 본문 최소 {min_body_len}자 이상. 개요의 모든 소제목을 빠짐없이 풀어 쓸 것.\n"
+            "글쓰기 마스터 지침:\n" + guidelines_text
+        )
+
+    fallback_tags = naeo_template_tags() if is_naeo_post_type(post_type) else "blog"
+
+    body_predict = _ollama_body_num_predict(min_body_len) if ollama_mode else 8192
+    try:
+        retry_prompt = body_prompt
+        max_attempts = 4 if ollama_mode else 3
+        for attempt in range(max_attempts):
+            if ollama_mode and attempt >= 1:
+                retry_prompt = (
+                    f"{_ollama_type_rules(post_type)}\n"
+                    f"{keyword_instruction}\n{scope_instruction}\n"
+                    f"제목: {title}\n개요:\n{outline_str}\n"
+                    f"한국어 네이버 블로그 본문 최소 {min_body_len}자 이상. 금지어·판매 멘트 없이.\n"
+                    "개요 소제목마다 2~3문단. === 형식만 ===\n"
+                    "[BODY]\n(## 소제목)\n[TAGS]\n(쉼표 구분)\n"
+                )
+                body_predict = _ollama_body_num_predict(min_body_len)
+            if ollama_mode:
+                if not await _ollama_ping_with_retry(log_func, attempts=3):
+                    _safe_log(log_func, "      Ollama 사용 불가 → 템플릿 본문으로 진행합니다.")
+                    return _template_body(
+                        title,
+                        outline_str,
+                        required_keyword,
+                        post_type,
+                        min_chars=min_body_len,
+                        config=config,
+                        account_id=account_id,
+                    )
+                deadline = _ollama_async_deadline(body_predict)
+                text = await asyncio.wait_for(
+                    _generate_text_with_fallback(config, retry_prompt, log_func, num_predict=body_predict),
+                    timeout=deadline,
+                )
+            else:
+                text = await _generate_text_with_fallback(config, retry_prompt, log_func, num_predict=body_predict)
+
+            text = _trim_to_format_markers(text)
+            if ollama_mode:
+                body = _extract_body_from_ollama_text(text)
+            else:
+                body_match = re.search(r"\[BODY\](.*?)(?:\[TAGS\]|$)", text, re.S)
+                body = body_match.group(1).strip() if body_match else ""
+            if (not body or _looks_like_reasoning_leak(body)) and text and not _looks_like_reasoning_leak(text):
+                body = text.strip()
+            if not body or _looks_like_reasoning_leak(body):
+                if attempt < max_attempts - 1:
+                    _safe_log(log_func, "      본문 파싱 실패 → 재생성")
+                    continue
+                _safe_log(log_func, "      본문 파싱 실패 → 템플릿 본문으로 진행합니다.")
+                return _template_body(
+                    title,
+                    outline_str,
+                    required_keyword,
+                    post_type,
+                    min_chars=min_body_len,
+                    config=config,
+                    account_id=account_id,
+                )
+
+            body = strip_strikethrough_markers(body)
+            body = re.sub(r"\*\*([^*]+)\*\*", r"\1", body)
+
+            scope_err = _violates_post_type_scope(body, post_type)
+            if scope_err and attempt < max_attempts - 1:
+                _safe_log(log_func, f"      글 유형 불일치({scope_err}) → 본문 재생성")
+                retry_prompt = (
+                    body_prompt
+                    + f"\n\n[교정] {scope_err}. {_ollama_type_rules(post_type)} 다시 준수해 작성."
+                )
+                continue
+
+            if _contains_banned_phrases(body) and attempt < max_attempts - 1:
+                _safe_log(log_func, "      금지어 포함 → 본문 재생성")
+                retry_prompt = body_prompt + "\n\n[교정] 금지어(안녕하세요·알아보겠습니다 등) 없이 다시 작성."
+                continue
+
+            if _contains_fact_violation(body) and attempt < max_attempts - 1:
+                _safe_log(log_func, "      사실성 검증 실패(그래핀) → 본문 재생성")
+                retry_prompt = (
+                    body_prompt
+                    + "\n\n[교정 지시] 그래핀을 코팅 작용 주체로 단정하는 문장을 모두 제거하고 다시 작성해."
+                )
+                continue
+
+            if len(body) < min_body_len and attempt < max_attempts - 1:
+                _safe_log(
+                    log_func,
+                    f"      본문 길이 미달 ({len(body)}자 < {min_body_len}자) → 재생성",
+                )
+                retry_prompt = (
+                    body_prompt
+                    + f"\n\n[교정] 본문이 {len(body)}자로 너무 짧습니다. 반드시 최소 {min_body_len}자 이상. "
+                    "개요의 모든 ## 소제목을 빠짐없이 풀어 쓰고, 각 절마다 구체적 설명·현장 팁·예시를 추가해 다시 작성."
+                )
+                if ollama_mode:
+                    body_predict = _ollama_body_num_predict(min_body_len)
+                continue
+
+            if len(body) < min_body_len:
+                _safe_log(
+                    log_func,
+                    f"      본문 길이 미달 ({len(body)}자) → 템플릿으로 보강 ({min_body_len}자)",
+                )
+                return _template_body(
+                    title,
+                    outline_str,
+                    required_keyword,
+                    post_type,
+                    min_chars=min_body_len,
+                    config=config,
+                    account_id=account_id,
+                )
+
+            tag_match = re.search(r"\[TAGS\](.*)", text, re.S)
+            tags = _normalize_generated_tags(
+                tag_match.group(1) if tag_match else "",
+                required_keyword,
+                fallback_tags,
+            )
+            body, tags = _finalize_blog_article(
+                body,
+                tags,
+                config=config,
+                post_type=post_type,
+                title=title,
+                keyword=required_keyword,
+                account_id=account_id,
+            )
+            _safe_log(log_func, f"      본문 확정 ({len(body)}자 / 최소 {min_body_len}자)")
+            return body, tags
+
+        _safe_log(log_func, "      본문 품질 미달 → 템플릿 본문으로 진행합니다.")
+        return _template_body(
+            title,
+            outline_str,
+            required_keyword,
+            post_type,
+            min_chars=min_body_len,
+            config=config,
+            account_id=account_id,
+        )
+    except asyncio.TimeoutError:
+        _safe_log(log_func, "      본문 생성 지연 → 템플릿 본문으로 진행합니다.")
+        return _template_body(
+            title,
+            outline_str,
+            required_keyword,
+            post_type,
+            min_chars=min_body_len,
+            config=config,
+            account_id=account_id,
+        )
+    except Exception as e:
+        if _is_quota_error(str(e)):
+            _log_quota_hint(log_func)
+        _safe_log(log_func, f"      본문 생성 오류: {e}")
+        _safe_log(log_func, "      템플릿 본문으로 에디터 진입을 계속합니다.")
+        return _template_body(
+            title,
+            outline_str,
+            required_keyword,
+            post_type,
+            min_chars=min_body_len,
+            config=config,
+            account_id=account_id,
+        )
+
+
+async def generate_content(config, required_keyword, extra_keyword, log_func, master_guidelines_str, account_id=None):
+    """필수/추가 키워드로 블로그 원고 생성. account_id가 hymini1/hymini11이면 해당 계정 톤으로 고정해 hymini1과 hymini11 글이 달라지게 함."""
+    if extra_keyword is None:
+        extra_keyword = required_keyword
+    apply_product_choice(config)
+    post_type = (config.get("post_type") or "").strip() or "자동(매번 랜덤)"
+
+    # 글 유형별 키워드 처리 (Override Rules). 문자열은 POST_TYPES와 동기화 유지. 유형 추가 시 scope_instruction 분기도 함께 수정할 것.
+    if post_type in ("맛집/일상", "취미글"):
+        keyword_instruction = (
+            "【키워드 100% 무시】 입력된 '포스팅 키워드'는 전부 무시한다. "
+            "사장님의 실제 취미(낚시 힐링, 전국 맛집 탐방, 할리/인디언/두카티 바이크 투어, 외제 신차 시승)만 사용하여 에세이 형태로 작성한다. "
+            "제품명·듀라코트·리빙코트·코팅제·퀵·티탄·레진 등 키워드는 사용하지 말 것. 제품 홍보가 섞이면 거짓 정보가 된다."
+        )
+    elif post_type in ("자동차 정보", "바이크 정보", "코팅제 정보"):
+        keyword_instruction = (
+            f"퀵(14%)·티탄(28%)·레진(60% 원액+30% 레진)·전용 건식 관리제 관련만 사용한다. "
+            "리빙코트·수전·싱크대·욕실·가구 등 생활용 키워드는 절대 섞지 않는다. "
+            f"(참고: 이번 주제 '{required_keyword}' 중 자동차/바이크/코팅제 관련만 선별 사용, 나머지는 무시)"
+        )
+    elif post_type == "제품 홍보":
+        keyword_instruction = (
+            "듀라코트 리빙코트(주방, 욕실, 가구 등 생활 오염 방지) 관련만 사용한다. "
+            "자동차/바이크 코팅제 스펙(퀵·티탄·레진 %) 키워드는 사용하지 말 것."
+        )
+    else:
+        keyword_instruction = f"필수 주제: '{required_keyword}'" + (
+            f", 이번 글에 반드시 포함할 추가 주제: '{extra_keyword}'" if extra_keyword != required_keyword else ""
+        )
+
+    master_guidelines = (master_guidelines_str or config.get("master_guidelines") or DEFAULT_MASTER_GUIDELINES).strip()
+    extra_guidelines = (config.get("writing_guidelines") or "").strip()
+    ollama_mode = _normalize_text_provider(config) == "ollama"
+    min_body_len = _resolve_min_body_len(
+        master_guidelines,
+        extra_guidelines,
+        ollama_mode=ollama_mode,
+        config=config,
+    )
+    _safe_log(log_func, f"      본문 최소 분량: {min_body_len}자 (마스터 지침 기준)")
+    guidelines_text = _default_guidelines()
+    if master_guidelines:
+        guidelines_text += "\n\n[사용자 공통 지침]\n" + master_guidelines
+    if extra_guidelines:
+        guidelines_text += "\n\n[이번 작업 추가 지침]\n" + extra_guidelines
+
+    # 채널별 출력 스타일 4가지 중 매번 2개 랜덤 선택 → 형식 단조로움 방지
+    output_styles = [
+        "Q&A·질문형 도입 + 단계별 해결",
+        "에피소드 한 편 도입 + 원리 설명",
+        "Before/After 대비 + 숫자·표 정리",
+        "꿀팁 리스트형 + 한 줄 결론",
+    ]
+    chosen_styles = random.sample(output_styles, min(2, len(output_styles)))
+    style_instruction = f"이번 글의 구성은 아래 2가지 스타일을 조합해서 써줘. (매번 다른 형식이 되도록) [{chosen_styles[0]}] + [{chosen_styles[1]}]"
+    # 계정별 톤: hymini1 → Style A, hymini11 → Style B 고정 (두 계정 글 다르게). 그 외는 랜덤 2개 조합
+    if account_id == "hymini1":
+        channel_instruction = "말투·톤은 반드시 아래만 사용해. [Style A (hymini1): 10년 경력 제조 이사의 신뢰감 있는 톤 (~입니다).]"
+    elif account_id == "hymini11":
+        channel_instruction = "말투·톤은 반드시 아래만 사용해. [Style B (hymini11): 할리/두카티 타는 라이더의 거칠고 친근한 톤 (~해요).]"
+    else:
+        channel_tones = random.sample(CHANNEL_STYLES, min(2, len(CHANNEL_STYLES)))
+        channel_instruction = f"말투·톤은 아래 2가지를 섞어서 써줘. [{channel_tones[0]}] + [{channel_tones[1]}]"
+
+    # scope/keyword 분기 문자열은 POST_TYPES와 동일하게 유지. 유형 추가 시 POST_TYPES + 여기 분기 + keyword_instruction 분기 모두 반영할 것.
+    scope_instruction = ""
+    if post_type == "자동(매번 랜덤)":
+        type_instruction = "이번 글은 사용자 지침의 7:2:1 비율과 카테고리 가이드에 맞게 유형(정보/전문/홍보, 취미, 맛집 등)을 스스로 정해, 그에 맞는 제목·본문·말투로 작성해."
+        tone_choice = random.choice(['정보 전달형', '사용 후기형', '비포애프터 강조형', '감성 블로그 스타일', '전문가 리뷰 스타일'])
+        prompt_lead = (
+            f"{keyword_instruction}을(를) 중심으로, 자동차 코팅제·바이크 코팅제·리빙코팅제를 개발하고 있는 10년 경력 제조 이사의 시선에서 "
+            "네이버/티스토리/구글에 함께 활용 가능한 블로그 포스팅 원고를 작성해줘. "
+        )
+    else:
+        type_instruction = (
+            f"이번 글 유형: [{post_type}]. 반드시 이 유형에 맞는 글만 쓴다. "
+            "맛집을 골랐으면 맛집 글, 취미를 골랐으면 취미 글, 자동차 정보를 골랐으면 자동차만—유형과 다른 주제(예: 맛집 선택했는데 듀라코트 리빙코트 설명)는 절대 쓰지 말 것. "
+            "아래 지침에서 이 유형에 해당하는 작성 가이드와 7:2:1, '판매가 아닌 해결 중심'을 따르고, 유형에 맞는 제목·본문·말투로만 작성할 것."
+        )
+        # 글 유형에 맞는 내용만: 맛집=맛집글, 취미=취미글, … 제품(리빙코트)을 주제로 넣지 말 것.
+        if post_type == "자동차 정보":
+            scope_instruction = (
+                "【범위】 자동차 정보만. 퀵(14%)·티탄(28%)·레진(60%+30%)·전용 건식 관리제만 사용. "
+                "리빙코트 언급 금지. 세면대·싱크대·수전·욕실·가구 등 생활용 맥락은 한 줄도 쓰지 말 것(데이터 꼬임·거짓 방지). 바이크 언급 금지.\n"
+            )
+        elif post_type == "바이크 정보":
+            scope_instruction = (
+                "【범위】 바이크 정보만. 퀵·티탄·레진·바이크 전용 건식 관리제만 사용. "
+                "리빙코트 언급 금지. 세면대·싱크대·수전·욕실·가구 등 생활용 맥락은 한 줄도 쓰지 말 것. 자동차·승용차·차량은 한 줄도 쓰지 말 것.\n"
+            )
+        elif post_type == "맛집/일상":
+            scope_instruction = (
+                "【범위】 맛집이면 맛집에 관한 글만 쓴다. 음식·맛집·방문 후기·일상·카공·맛집 추천이 주제. "
+                "듀라코트 리빙코트·코팅제를 주제로 한 제품 설명을 쓰지 말 것. 본문은 맛집·일상 이야기만. 제품은 맛집 이야기 속 한두 줄만 가능.\n"
+            )
+        elif post_type == "취미글":
+            scope_instruction = (
+                "【범위】 취미면 취미에 관한 글만 쓴다. 낚시·드라이브·바이크 투어·일상 취미·취미 경험이 주제. "
+                "듀라코트·리빙코트·코팅제 홍보나 제품 설명을 본문 중심으로 쓰지 말 것. 본문은 취미·일상 이야기만.\n"
+            )
+        elif post_type == "코팅제 정보":
+            scope_instruction = (
+                "【범위】 코팅제 정보만. 퀵(14%)·티탄(28%)·레진(60%+30%)·전용 건식 관리제·원리·시공만. "
+                "리빙코트 언급 금지. 세면대·싱크대·수전·욕실·가구 등 생활용 맥락은 쓰지 말 것. 맛집·취미 일상은 주제로 쓰지 말 것.\n"
+            )
+        elif post_type == "정보성 팁":
+            scope_instruction = (
+                "【범위】 정보성 팁만. 10년 경력 광택/유리막 시공 노하우, 아토피 안심 천연 비누 제작 팁 등. "
+                "제품 나열형이 아니라 '방법·원리' 위주. 근거 없는 수치 제시 금지.\n"
+            )
+        elif post_type == "제품 홍보":
+            scope_instruction = (
+                "【범위】 제품 홍보(Living 중심)만. 듀라코트 리빙코트(주방, 욕실, 가구 등 생활 오염 방지) 소개·시공 후기·이벤트만. "
+                "자동차/바이크 코팅제 스펙(퀵·티탄·레진 %) 언급 금지. 맛집·취미 일상 글이 아님.\n"
+            )
+        elif post_type == "알림글":
+            scope_instruction = (
+                "【범위】 알림만. 공지·이벤트·안내·업데이트가 주제. 다른 유형으로 쓰지 말 것.\n"
+            )
+        elif is_naeo_post_type(post_type):
+            scope_instruction = (
+                "【범위】 NAEO·SEO·AEO·GEO·네이버 AI·블로그 유입만. "
+                "코팅제·듀라코트·스마트스토어 판매 유도 금지.\n"
+                + outline_for_prompt()
+                + "\n"
+            )
+        else:
+            scope_instruction = "【범위】 선택한 글 유형에 맞는 내용만 쓴다. 유형과 다른 주제를 본문 중심으로 쓰지 말 것.\n"
+        tone_choice = "정보 전달형" if "정보" in post_type or "팁" in post_type else "감성 블로그 스타일" if "취미" in post_type or "맛집" in post_type else "전문가 리뷰 스타일"
+        prompt_lead = (
+            f"선택한 글 유형 [{post_type}]과 아래 사용자 지침을 최우선으로 해서 블로그 포스팅 원고를 작성해줘. "
+            f"참고 키워드: {keyword_instruction}. (키워드는 유형·지침에 맞을 때만 활용하고, 유형과 지침에 맞는 내용을 우선해.) "
+            "자동차 코팅제·바이크 코팅제·리빙코팅제를 개발하고 있는 10년 경력 제조 이사의 시선으로 써줘. "
+        )
+
+    vivid_angle = random.choice(_VIVID_ANGLES)
+    # 절대로 같은 형식 사용 금지: 매 요청마다 하나의 '금지 형식'을 랜덤 지정해 다른 구성을 강제
+    _FORMAT_AVOID_THIS_TIME = [
+        "이번에는 '서론→원리 설명→결론' 3단 구조를 쓰지 말고, 한 편의 짧은 에피소드나 현장 사례로 시작하는 스토리형으로만 써줘.",
+        "이번에는 '1, 2, 3' 숫자 나열형 본문을 쓰지 말고, Q&A 대화형이나 한 가지 포인트를 깊게 파는 단일 테마형으로 써줘.",
+        "이번에는 '~방법', '~비결', '~꿀팁' 같은 제목을 쓰지 말고, 호기심을 자극하는 질문형 제목이나 한 줄 경험담형 제목으로 지어줘.",
+        "이번에는 H2 소제목을 3개 나열하는 방식을 쓰지 말고, H2를 2개만 쓰거나, 하나의 긴 흐름으로 풀어쓰는 형식으로 써줘.",
+        "이번에는 'Before/After' 대비형 도입을 쓰지 말고, 독자 질문 한 줄로 시작하거나 계절·상황 묘사로 시작하는 형식으로 써줘.",
+        "이번에는 마지막을 '정리하면~', '요약하면~'으로 끝내지 말고, 독자에게 던지는 질문이나 다음에 할 일 한 줄로 끝내줘.",
+    ]
+    chosen_avoid = random.choice(_FORMAT_AVOID_THIS_TIME)
+    format_variety_instruction = (
+        "【형식 절대 반복 금지】 같은 형식의 글을 절대로 쓰지 말 것. 이전에 썼던 글과 구조·제목 패턴·서론/결론 스타일이 겹치면 안 된다. "
+        "매번 다른 구성을 사용할 것. 지금까지 자주 쓰인 형식은 쓰지 말고 반드시 다른 형식으로 쓸 것. "
+        f"【이번 글만 해당】 {chosen_avoid}\n"
+    )
+
+    prompt = (
+        prompt_lead
+        + "글에서 '나눔랩 개발자'라고 쓰지 말고, '자동차 코팅제, 바이크 코팅제, 리빙코팅제를 개발하고 있는 제조 이사입니다' 정도로만 소개해. 작성자 별명이나 아이디를 제품명처럼 붙여 쓰지 말 것.\n"
+        f"{type_instruction}\n"
+        f"{scope_instruction}"
+        f"{style_instruction}\n"
+        f"{channel_instruction}\n"
+        f"이번 포스팅의 전체 톤은 '{tone_choice}'에 가깝게 잡되, 전문성과 친근함이 함께 느껴지도록 구성해.\n"
+        f"【이번 글에 반드시 반영】 {vivid_angle}\n"
+        f"{format_variety_instruction}"
+        "【금지】 '안녕하세요', '알아보겠습니다', '도움이 되었으면 합니다', '짜증 나시죠?' 등 AI스러운 상투적 도입부·광고 멘트는 사용하지 마세요.\n"
+        "【사실성 엄수】 확인되지 않은 정보는 단정하지 마세요. 특히 그래핀을 코팅 작용의 주체로 단정하는 문장(그래핀이 코팅한다/피막형성한다/핵심 코팅 성분이다)은 절대 금지.\n"
+        f"【분량】 [BODY] 본문은 반드시 최소 {min_body_len}자 이상. 소제목마다 2~3문단, 표 1개 이상(해당 시).\n"
+        "아래 '글쓰기 마스터 지침(Master Directives)'을 반드시 준수해서 [TITLE], [BODY], [TAGS] 형식으로 출력해.\n"
+        "【필수】 취소선은 절대 사용하지 마세요. ~~, <s>, <strike>, text-decoration:line-through 등 어떤 형태도 쓰지 말고, "
+        "해당 문장은 그냥 일반 텍스트로만 출력하세요. (취소선 사용 시 블로그 발행 오류가 발생합니다.)\n"
+        "글쓰기 마스터 지침:\n"
+        + guidelines_text
+    )
+
+    fallback = (
+        f"{required_keyword} 셀프 코팅 후기",
+        "제품 소개 [IMAGE] 시공 방법 [IMAGE] 사용 후기 [IMAGE]",
+        "듀라코트 리빙코트, 셀프코팅",
+    )
+    max_retries = 4 if ollama_mode else 3
+    last_error = None
+    retry_prompt = prompt
+    num_predict = _ollama_body_num_predict(min_body_len) if ollama_mode else 8192
+
+    for attempt in range(max_retries):
+        try:
+            text = await _generate_text_with_fallback(
+                config, retry_prompt, log_func, num_predict=num_predict
+            )
+
+            title_match = re.search(r"\[TITLE\](.*?)\[BODY\]", text, re.S)
+            title = title_match.group(1).strip() if title_match else fallback[0]
+            title = strip_strikethrough_markers(re.sub(r"\*\*([^*]+)\*\*", r"\1", title))[:100]
+
+            body_match = re.search(r"\[BODY\](.*?)\[TAGS\]", text, re.S)
+            body = body_match.group(1).strip() if body_match else text
+            body = strip_strikethrough_markers(body)
+            body = re.sub(r"\*\*([^*]+)\*\*", r"\1", body)
+
+            # 마무리 문장 랜덤 추가 제거 — 제목·맥락과 어긋나는 한 줄 방지(예: 욕실 글 끝에 '5분 시공 꿀팁' 등)
+
+            tag_match = re.search(r"\[TAGS\](.*)", text, re.S)
+            tags = tag_match.group(1).strip() if tag_match else "blog"
+
+            if _contains_fact_violation(body):
+                log_func("      ⚠️ 사실성 검증 실패(그래핀 관련 표현) → 재시도")
+                if attempt < max_retries - 1:
+                    retry_prompt = prompt + "\n\n[교정] 그래핀을 코팅 주체로 단정하는 문장 제거 후 다시 작성."
+                    await asyncio.sleep(1)
+                    continue
+
+            if len(body) < min_body_len and attempt < max_retries - 1:
+                log_func(
+                    f"      ⚠️ 본문 길이 미달 ({len(body)}자 < {min_body_len}자) → 재생성"
+                )
+                retry_prompt = (
+                    prompt
+                    + f"\n\n[교정] 본문이 {len(body)}자로 너무 짧습니다. "
+                    f"반드시 최소 {min_body_len}자 이상으로, 소제목마다 구체적 설명·팁·예시를 추가해 다시 작성."
+                )
+                if ollama_mode:
+                    num_predict = _ollama_body_num_predict(min_body_len)
+                await asyncio.sleep(1)
+                continue
+
+            if len(body) < min_body_len:
+                log_func(
+                    f"      ⚠️ 본문 길이 미달 ({len(body)}자) → 최소 {min_body_len}자까지 보강"
+                )
+                body = _pad_body_to_min_length(body, min_body_len)
+
+            log_func(f"      본문 확정 ({len(body)}자 / 최소 {min_body_len}자)")
+            return title, body, tags
+        except Exception as e:
+            last_error = e
+            err_msg = str(e)
+            is_429 = "429" in err_msg or "quota" in err_msg.lower()
+            if is_429 and attempt < max_retries - 1:
+                delay = 15
+                match = re.search(r"retry in ([\d.]+)\s*s", err_msg, re.I)
+                if match:
+                    delay = min(60, max(10, int(float(match.group(1)) + 1)))
+                log_func(f"      ⚠️ 원고 생성 쿼터(429) — {delay}초 후 재시도 ({attempt + 1}/{max_retries})...")
+                await asyncio.sleep(delay)
+                continue
+            log_func(f"      ⚠️ 원고 생성 오류: {e}")
+            return fallback
+
+    log_func(f"      ⚠️ 원고 생성 오류(재시도 소진): {last_error}")
+    return fallback
+
+
+def _build_image_prompt(required_keyword, extra_keyword, post_type=None, title=None, image_desc=None):
+    """이미지 생성용 프롬프트. image_desc가 있으면 우선 사용(제목·개요에 맞는 장면)."""
+    shot_styles = [
+        "close-up macro shot",
+        "wide-angle composition",
+        "top-down editorial shot",
+        "eye-level realistic product scene",
+        "cinematic perspective",
+    ]
+    lighting_styles = [
+        "soft morning daylight",
+        "golden hour warm lighting",
+        "neutral studio lighting",
+        "high-contrast dramatic lighting",
+        "diffused indoor natural light",
+    ]
+    color_moods = [
+        "clean minimal color palette",
+        "high-contrast modern palette",
+        "warm natural tones",
+        "cool premium metallic tones",
+        "balanced neutral tones",
+    ]
+    style_hint = random.choice(shot_styles)
+    light_hint = random.choice(lighting_styles)
+    mood_hint = random.choice(color_moods)
+
+    if image_desc and image_desc.strip():
+        desc = image_desc.strip()
+        if len(desc) > 500:
+            desc = desc[:500]
+        return (
+            f"{desc}. "
+            f"{style_hint}, {light_hint}, {mood_hint}. "
+            "Make this scene clearly different from previous generated images. "
+            "No text or letters, no people. Photorealistic."
+        )
+    post_type = (post_type or "").strip()
+    if post_type == "맛집/일상":
+        return (
+            "A warm, appetizing photo of restaurant food or cafe scene, "
+            "dish on table, soft natural lighting, no text or people in frame. Photorealistic, inviting."
+        )
+    if post_type == "취미글":
+        return (
+            "A photo of hobby or lifestyle scene: fishing, motorcycle touring, or outdoor activity, "
+            "natural lighting, no text or people in frame. Photorealistic, atmospheric."
+        )
+    if extra_keyword is None:
+        extra_keyword = required_keyword
     keyword_for_img = f"{required_keyword} and {extra_keyword}" if extra_keyword != required_keyword else required_keyword
     kw_all = f"{required_keyword} {extra_keyword}".lower()
-    
-    if any(k in kw_all for k in ["욕실", "화장실", "샤워부스", "싱크", "주방", "대리석", "가구", "원목", "마루", "테이블", "식탁", "리빙"]):
-        # 리빙/생활용 코팅 제품군 (듀라코트) - 다양한 장면 무작위 선택
-        if any(k in kw_all for k in ["욕실", "화장실", "샤워부스", "타일"]):
-            bathroom_scenes = [
-                "bright bathroom interior with tiles and glass shower booth, water beads visible on surfaces",
-                "close-up of water beading on a transparent glass shower screen, clean modern bathroom background",
-                "luxury marble bathroom sink with premium metallic faucet, water droplets forming round beads",
-                "modern grey tiled bathroom floor and wall, clean protective coating look, soft diffused light"
-            ]
-            scene_hint = random.choice(bathroom_scenes)
-        elif any(k in kw_all for k in ["주방", "싱크", "싱크대", "대리석"]):
-            kitchen_scenes = [
-                "modern kitchen sink and marble countertop area, clean polished surfaces, trace of water beading",
-                "brushed stainless steel kitchen sink with perfect water beading, clean and neat",
-                "clean white quartz kitchen island countertop reflecting soft daylight, modern home interior",
-                "glossy black induction cooktop reflecting clean lights, pristine kitchen countertop"
-            ]
-            scene_hint = random.choice(kitchen_scenes)
-        else:
-            furniture_scenes = [
-                "wooden table and furniture in a living room, warm lighting, clean glossy coated surface",
-                "rustic solid wood dining table in a sunlit room, clean protective coat highlighting the grain",
-                "modern dark walnut coffee table with glossy protective surface reflecting living room lights",
-                "close-up of a wooden cabinet surface showing clean wood grain and deep glossy protective coat"
-            ]
-            scene_hint = random.choice(furniture_scenes)
-    elif any(k in kw_all for k in ["오토바이", "바이크", "헬멧", "bike", "motorcycle"]):
-        # 바이크 코팅 제품군 - 다양한 장면 무작위 선택
-        bike_scenes = [
-            "motorcycle tank and engine area, metallic gloss and water-repellent coating effect",
-            "a high-end motorcycle parked on a scenic mountain road during golden hour, reflecting warm sun",
-            "close-up of a glossy black motorcycle helmet resting on a seat, showing clean polished reflection",
-            "metallic motorcycle exhaust pipe and wheel rim shining under bright studio lights, deep polish"
-        ]
-        scene_hint = random.choice(bike_scenes)
-    elif any(k in kw_all for k in ["자동차", "카", "차량", "유리막", "퍼마코트", "발수", "세차", "광택", "car", "auto", "vehicle"]):
-        # 자동차 코팅 제품군 (퍼마코트) - 다양한 장면 무작위 선택
-        car_scenes = [
-            "luxury car body and hood close-up, deep gloss reflection, strong water beading on coated paint",
-            "a sleek sports car parked in a modern concrete garage, glossy mirror-like paint reflection",
-            "close-up of a car door mirror and clean window showing beautiful round water beading",
-            "sports car hood reflecting city neon lights at night, deep glossy paint coating showcase",
-            "a glossy black sedan parked on a scenic coastal road during a beautiful sunset, polished paint"
-        ]
-        scene_hint = random.choice(car_scenes)
+    if any(k in kw_all for k in ["욕실", "화장실", "샤워부스"]):
+        scene_hint = "bright bathroom interior with tiles and glass shower booth, water beads visible on surfaces"
+    elif any(k in kw_all for k in ["주방", "싱크", "싱크대", "가스레인지", "인덕션"]):
+        scene_hint = "modern kitchen sink and cooktop area, clean surfaces, traces of water and oil"
+    elif any(k in kw_all for k in ["가구", "원목", "마루", "테이블", "식탁"]):
+        scene_hint = "wooden table and furniture in a living or dining room, warm lighting, clean coated surface"
+    elif any(k in kw_all for k in ["자동차", "카", "vehicle", "car"]):
+        scene_hint = "car hood and body close-up, strong reflection and water beading on coated paint"
+    elif any(k in kw_all for k in ["바이크", "오토바이", "motorcycle", "bike"]):
+        scene_hint = "motorcycle tank and engine area, metallic gloss and water-repellent coating effect"
     else:
-        # 기본값: 자동차 관련 다양한 장면 무작위 선택
-        default_scenes = [
-            "car body close-up with deep glossy reflection and perfect water beading on paint",
-            "car hood reflecting blue sky and clouds, pristine glossy coating showcase",
-            "close-up of shiny alloy wheels and clean side profile of a luxury car, glossy finish",
-            "modern car window and side door panel with clear hydrophobic water repellent beads"
-        ]
-        scene_hint = random.choice(default_scenes)
-
+        scene_hint = "home interior surfaces that are often exposed to water and stains, looking very clean"
     return (
         f"A high-quality product photo for a coating brand about {keyword_for_img}. "
         f"{scene_hint}. "
-        f"{variant_hint} "
         f"{style_hint}, {light_hint}, {mood_hint}. "
         "The composition must be visually different from previous images for the same keyword. "
         "Show strong water beading and deep gloss on the surface. "
         "No text or letters, no people. Photorealistic, detailed."
     )
+
 
 async def _generate_images_vertex(config, prompt, log_func, image_dir):
     """Vertex AI(Imagen)로 이미지 생성. 성공 시 경로 리스트, 실패 시 빈 리스트."""
@@ -1874,16 +2460,16 @@ async def _generate_images_genai(config, prompt, log_func, image_dir):
 async def _generate_images_pollinations(prompt, log_func, image_dir):
     """API 키 없이 무료 이미지 생성 (Pollinations)."""
     import urllib.parse
+
     import requests
 
     short = re.sub(r"\s+", " ", (prompt or ""))[:480]
-    seed_val = random.randint(1, 9999999)
     url = (
         "https://image.pollinations.ai/prompt/"
         + urllib.parse.quote(short, safe="")
-        + f"?width=1024&height=576&nologo=true&enhance=false&seed={seed_val}"
+        + "?width=1024&height=576&nologo=true&enhance=false"
     )
-    log_func(f"         🎨 무료 이미지 생성(Pollinations / seed={seed_val}) 시도...")
+    log_func("         🎨 무료 이미지 생성(Pollinations) 시도...")
     try:
         res = await asyncio.to_thread(requests.get, url, timeout=120)
         if res.status_code == 402:
@@ -1907,99 +2493,48 @@ async def _generate_images_pollinations(prompt, log_func, image_dir):
     return []
 
 
-async def _generate_images_loremflickr(required_keyword, log_func, image_dir):
-    """Pollinations 차단/실패 시 실제 고품질 실사 이미지 검색 및 다운로드 (LoremFlickr)."""
-    import requests
-    
-    kw_all = str(required_keyword or "").lower()
-    # 한국어 키워드 매칭 -> 영어 카테고리로 변경
-    if any(k in kw_all for k in ["오토바이", "바이크", "헬멧", "helmet", "motorcycle", "bike"]):
-        eng = "motorcycle"
-    elif any(k in kw_all for k in ["자동차", "카", "차량", "유리막", "퍼마코트", "발수", "세차", "광택", "car", "auto"]):
-        eng = "car"
-    elif any(k in kw_all for k in ["욕실", "화장실", "샤워부스", "타일"]):
-        eng = "bathroom"
-    elif any(k in kw_all for k in ["주방", "싱크", "싱크대"]):
-        eng = "kitchen"
-    elif any(k in kw_all for k in ["가구", "원목", "테이블", "식탁", "리빙"]):
-        eng = "furniture"
-    else:
-        eng = "car"
-
-    random_idx = random.randint(1, 1000)
-    url = f"https://loremflickr.com/1024/576/{eng}?random={random_idx}"
-    log_func(f"         🎨 무료 이미지 검색(LoremFlickr / 카테고리: {eng} / id: {random_idx}) 시도...")
-    try:
-        res = await asyncio.to_thread(requests.get, url, timeout=30)
-        if res.status_code == 200 and res.content and len(res.content) > 1024:
-            fpath = os.path.join(image_dir, f"img_{datetime.now().strftime('%H%M%S')}_flickr.png")
-            with open(fpath, "wb") as f:
-                f.write(res.content)
-            log_func(f"         ✅ 무료 실사 이미지 1개 다운로드 완료 (LoremFlickr)")
-            return [fpath]
-        else:
-            log_func(f"         ⚠️ LoremFlickr 응답 오류 (HTTP {res.status_code})")
-    except Exception as e:
-        log_func(f"         ⚠️ LoremFlickr 다운로드 실패: {str(e)[:80]}")
-    return []
-
-
 def _generate_images_pillow_sync(title, required_keyword, image_desc, image_dir):
     """네트워크 없이 로컬에서 대표 이미지 카드 생성."""
     from PIL import ImageDraw, ImageFont
 
     Image = _pil_image()
     width, height = 1024, 576
-    
-    # 고급스러운 다크 슬레이트 그라데이션 매칭
-    c1 = (15, 23, 42)    # Slate 900
-    c2 = (30, 41, 59)    # Slate 800
+    palettes = [
+        ((24, 48, 78), (52, 96, 140)),
+        ((34, 40, 58), (88, 72, 120)),
+        ((18, 52, 44), (46, 110, 92)),
+    ]
+    c1, c2 = random.choice(palettes)
     img = Image.new("RGB", (width, height), c1)
     draw = ImageDraw.Draw(img)
-    
-    # 백그라운드 그라데이션 채우기
     for y in range(height):
         t = y / max(height - 1, 1)
         color = tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3))
         draw.line([(0, y), (width, y)], fill=color)
 
-    # 텍스트 추출 및 세련되게 정제
-    kw = (required_keyword or "프리미엄 코팅제").strip()
-    headline = (title or f"{kw} 성능 비교 및 완벽 시공 가이드").strip()
-    if len(headline) > 32:
-        headline = headline[:30] + "..."
-        
-    sub = "전문가용 나노 유리막 코팅 솔루션 | Premium Nano Coating"
+    headline = (title or required_keyword or "Blog Post").strip()[:36]
+    sub = (image_desc or required_keyword or "").strip()[:60]
+    if len(sub) > 60:
+        sub = sub[:57] + "..."
 
     font_title = ImageFont.load_default()
     font_sub = ImageFont.load_default()
-    font_brand = ImageFont.load_default()
-    
-    # 맑은 고딕 볼드체 로드 시도
     for font_path in (
-        "C:/Windows/Fonts/malgunbd.ttf",  # 맑은 고딕 Bold
-        "C:/Windows/Fonts/malgun.ttf",    # 맑은 고딕 Regular
+        "C:/Windows/Fonts/malgun.ttf",
+        "C:/Windows/Fonts/malgunbd.ttf",
     ):
         if os.path.isfile(font_path):
             try:
-                font_title = ImageFont.truetype(font_path, 40)
-                font_sub = ImageFont.truetype(font_path, 20)
-                font_brand = ImageFont.truetype(font_path, 16)
+                font_title = ImageFont.truetype(font_path, 42)
+                font_sub = ImageFont.truetype(font_path, 22)
                 break
             except Exception:
                 pass
 
-    # 디자인 레이아웃 그리기 (테두리 및 포인트 요소)
-    draw.rectangle([(30, 30), (width - 30, height - 30)], outline=(71, 85, 105), width=2)
-    
-    # 상단 브랜드 명칭
-    draw.text((60, 60), "NANOLAB COATING SOLUTION", fill=(148, 163, 184), font=font_brand)
-    
-    # 중앙 메인 제목 (키워드/글제목)
-    draw.text((60, 240), headline, fill=(248, 250, 252), font=font_title)
-    
-    # 하단 설명 문구
-    draw.text((60, 480), sub, fill=(56, 189, 248), font=font_sub) # 스카이블루 색상 포인트
+    draw.rectangle([(48, height - 200), (width - 48, height - 56)], fill=(15, 22, 35))
+    draw.text((64, height - 185), headline, fill=(245, 248, 255), font=font_title)
+    if sub:
+        draw.text((64, height - 120), sub, fill=(200, 210, 225), font=font_sub)
 
     fpath = os.path.join(image_dir, f"img_{datetime.now().strftime('%H%M%S')}_local.png")
     img.save(fpath, format="PNG")
@@ -2019,133 +2554,33 @@ async def _generate_images_pillow(title, required_keyword, image_desc, log_func,
         return []
 
 
-async def _generate_images_for_prompt(config, prompt, log_func, image_dir, *, title=None, required_keyword=None, image_desc=None):
-    """단일 프롬프트로 이미지 1장 생성."""
+async def generate_images(config, required_keyword, extra_keyword, log_func, image_dir, title=None, image_desc=None):
+    """AI로 이미지 1장 생성. image_desc가 있으면 제목·개요 기반 설명으로 맥락에 맞는 이미지 생성."""
+    post_type = (config.get("post_type") or "").strip()
+    prompt = _build_image_prompt(required_keyword, extra_keyword, post_type, title=title, image_desc=image_desc)
     provider = _normalize_image_provider(config)
-    paths = []
 
+    paths = []
     if provider in ("free", "pollinations"):
         paths = await _generate_images_pollinations(prompt, log_func, image_dir)
-        if not paths:
-            log_func("         ↪ Pollinations 실패 → LoremFlickr 실사 이미지 백업 시도...")
-            paths = await _generate_images_loremflickr(required_keyword, log_func, image_dir)
         if not paths and (config.get("gemini_key") or config.get("vertex_api_key")):
-            log_func("         ↪ 무료 이미지 실패 → Gen AI(Gemini) 재시도...")
+            log_func("         ↪ Pollinations 실패 → Gen AI(Gemini) 재시도...")
             paths = await _generate_images_genai(config, prompt, log_func, image_dir)
-
     elif provider == "pillow":
         paths = await _generate_images_pillow(title, required_keyword, image_desc, log_func, image_dir)
-
     elif provider == "vertex":
         paths = await _generate_images_vertex(config, prompt, log_func, image_dir)
-        if not paths:
-            log_func("         ↪ Vertex AI 이미지 실패 → 무료 이미지(Pollinations) 자동 백업 생성...")
-            paths = await _generate_images_pollinations(prompt, log_func, image_dir)
-        if not paths:
-            log_func("         ↪ Pollinations 실패 → LoremFlickr 실사 이미지 백업 생성...")
-            paths = await _generate_images_loremflickr(required_keyword, log_func, image_dir)
-
     elif provider == "genai":
         paths = await _generate_images_genai(config, prompt, log_func, image_dir)
-        if not paths:
-            log_func("         ↪ Gen AI(Gemini) 이미지 실패 → 무료 이미지(Pollinations) 자동 백업 생성...")
-            paths = await _generate_images_pollinations(prompt, log_func, image_dir)
-        if not paths:
-            log_func("         ↪ Pollinations 실패 → LoremFlickr 실사 이미지 백업 생성...")
-            paths = await _generate_images_loremflickr(required_keyword, log_func, image_dir)
-
     else:
+        # auto: Gemini 이미지 → Vertex → Pollinations (녹색 Pillow 폴백 없음)
         paths = await _generate_images_genai(config, prompt, log_func, image_dir)
         if not paths:
             paths = await _generate_images_vertex(config, prompt, log_func, image_dir)
         if not paths:
             paths = await _generate_images_pollinations(prompt, log_func, image_dir)
-        if not paths:
-            paths = await _generate_images_loremflickr(required_keyword, log_func, image_dir)
-
-    # 모든 AI 방식 실패 시 최종 로컬 Pillow 플레이스홀더 대체 생성 (빈 글 방지)
-    if not paths and provider != "pillow":
-        log_func("         ↪ 최종 이미지 생성 실패 → 로컬 이미지(Pillow)로 대체 생성...")
-        paths = await _generate_images_pillow(title, required_keyword, image_desc, log_func, image_dir)
-
-    return paths
-
-
-async def generate_images(config, required_keyword, extra_keyword, log_func, image_dir, title=None, image_desc=None):
-    """AI로 이미지 2장 생성(본문 중간·끝). 키워드·개요에 맞는 서로 다른 장면."""
-    post_type = (config.get("post_type") or "").strip()
-    provider = _normalize_image_provider(config)
-    image_count = max(1, min(int(config.get("article_image_count") or 2), 2))
-    variants = (["mid", "end"] if image_count >= 2 else ["mid"])[:image_count]
-
-    if provider == "pillow":
-        log_func(f"         🎨 로컬 이미지 생성 ({image_count}장 목표)...")
-        paths: list[str] = []
-        for variant in variants:
-            prompt = _build_image_prompt(
-                required_keyword,
-                extra_keyword,
-                post_type,
-                title=title,
-                image_desc=image_desc,
-                variant=variant,
-            )
-            got = await _generate_images_for_prompt(
-                config,
-                prompt,
-                log_func,
-                image_dir,
-                title=title,
-                required_keyword=required_keyword,
-                image_desc=image_desc,
-            )
-            if got:
-                paths.append(got[0])
-        if not paths:
-            log_func("         ⚠️ 로컬 이미지 생성에 실패했습니다.")
-        elif len(paths) < image_count:
-            log_func(f"         ✅ 로컬 이미지 {len(paths)}개 생성 (목표 {image_count}장)")
-        else:
-            log_func(f"         ✅ 로컬 이미지 {len(paths)}개 생성 완료")
-        return paths
-
-    log_func(f"         🎨 AI 이미지 {image_count}장 생성 (중간·끝, 키워드 맞춤)...")
-
-    async def one(variant: str) -> list[str]:
-        scene_note = "시공·작업 중 장면" if variant == "mid" else "완성 후 물방울·광택 결과"
-        desc = f"{image_desc} | {scene_note}" if image_desc else scene_note
-        prompt = _build_image_prompt(
-            required_keyword,
-            extra_keyword,
-            post_type,
-            title=title,
-            image_desc=desc,
-            variant=variant,
-        )
-        got = await _generate_images_for_prompt(
-            config,
-            prompt,
-            log_func,
-            image_dir,
-            title=title,
-            required_keyword=required_keyword,
-            image_desc=desc,
-        )
-        return got[:1] if got else []
-
-    paths = []
-    for idx, v in enumerate(variants):
-        if idx > 0:
-            await asyncio.sleep(2.5)  # 429 Too Many Requests 방지를 위한 순차 호출 지연
-        got = await one(v)
-        if got:
-            paths.extend(got)
 
     if not paths:
         log_func("         ⚠️ AI 이미지 생성에 실패해, 이번 포스팅은 이미지 없이 진행합니다.")
         log_func("         💡 GUI에서 'Gen AI (Gemini 이미지)' 선택 + Gemini API 키 확인을 권장합니다.")
-    elif len(paths) < image_count:
-        log_func(f"         ✅ AI 이미지 {len(paths)}개 생성 (목표 {image_count}장)")
-    else:
-        log_func(f"         ✅ AI 이미지 {len(paths)}개 생성 완료 (중간·끝)")
     return paths

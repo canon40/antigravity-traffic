@@ -1791,8 +1791,22 @@ class CanonAutoGUI:
 
         def _automation_worker():
             try:
+                if sys.platform == "win32":
+                    try:
+                        asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
+                    except Exception:
+                        pass
+                self.log("   🚀 [스레드] 자동화 루프 진입 중...")
                 asyncio.run(_run_main_loop()(self, config))
             except Exception as exc:
+                import traceback
+                err_msg = f"❌ 자동화 스레드 오류: {exc}\n{traceback.format_exc()}"
+                print(err_msg, file=sys.stderr, flush=True)
+                try:
+                    with open(os.path.join(self.base_dir, "_automation.log"), "a", encoding="utf-8") as f:
+                        f.write(f"[{datetime.now().strftime('%H:%M:%S')}] {err_msg}\n")
+                except Exception:
+                    pass
                 self.root.after(0, lambda: self.log(f"❌ 자동화 스레드 오류: {exc}"))
             finally:
                 def _reset_ui():

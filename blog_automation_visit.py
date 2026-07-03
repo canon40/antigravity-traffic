@@ -5,6 +5,15 @@
 브라우저는 항상 화면에 보이도록 실행됩니다 (headless=False).
 """
 import asyncio
+
+import sys
+import asyncio
+if sys.platform == "win32":
+    try:
+        asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
+    except Exception:
+        pass
+
 import csv
 import json
 import random

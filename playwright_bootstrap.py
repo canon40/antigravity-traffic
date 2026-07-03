@@ -4,6 +4,15 @@
 from __future__ import annotations
 
 import asyncio
+
+import sys
+import asyncio
+if sys.platform == "win32":
+    try:
+        asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
+    except Exception:
+        pass
+
 import os
 import subprocess
 import sys
@@ -21,20 +30,29 @@ def python_exe() -> str:
     return exe
 
 
-async def _probe_async() -> bool:
+async def _probe_async(log=None) -> bool:
     try:
         from playwright.async_api import async_playwright
 
         async with async_playwright() as p:
-            browser = await p.chromium.launch(headless=True)
+            browser = await p.chromium.launch(headless=True, timeout=25000)
             await browser.close()
         return True
-    except Exception:
+    except Exception as e:
+        if log:
+            log(f"      [자가진단] Playwright 기동 테스트 실패: {e}")
         return False
 
 
 def probe_playwright() -> bool:
     try:
+        import sys
+        if sys.platform == "win32":
+            try:
+                import asyncio
+                asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
+            except Exception:
+                pass
         return asyncio.run(_probe_async())
     except Exception:
         return False
@@ -44,10 +62,11 @@ async def ensure_playwright_ready_async(log=None, *, auto_install: bool = True) 
     """async 컨텍스트에서 Playwright Chromium 준비를 확인한다."""
     log = log or (lambda _m: None)
     try:
-        ok = await _probe_async()
+        ok = await _probe_async(log)
         if ok:
             return True
-    except Exception:
+    except Exception as e:
+        log(f"      [경고] Playwright 1차 점검 중 에러: {e}")
         ok = False
 
     if not auto_install:
@@ -57,10 +76,15 @@ async def ensure_playwright_ready_async(log=None, *, auto_install: bool = True) 
     # install_chromium은 동기 함수이므로 이벤트 루프를 막지 않기 위해 to_thread 사용
     ok = await asyncio.to_thread(install_chromium, log)
     if not ok:
+        log("   ⛔ Playwright Chromium 드라이버 설치 실패")
         return False
     try:
-        return await _probe_async()
-    except Exception:
+        final_ok = await _probe_async(log)
+        if not final_ok:
+            log("   ⛔ Playwright Chromium 최종 기동 테스트에 실패했습니다.")
+        return final_ok
+    except Exception as e:
+        log(f"   ⛔ Playwright 최종 점검 중 치명적 에러: {e}")
         return False
 
 
