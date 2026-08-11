@@ -1,0 +1,73 @@
+name: Weekly APK Build
+
+on:
+  schedule:
+    - cron: '0 0 * * 0' # Every Sunday at 00:00 UTC (9:00 AM KST)
+  push:
+    branches:
+      - main
+    paths:
+      - 'lotte/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libssl-dev libgdbm-dev libreadline-dev libffi-dev libsqlite3-dev tk-dev libgdbm-compat-dev libc6-dev
+          sudo apt-get install -y libffi-dev ssl-cert
+
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install cython virtualenv buildozer
+
+      - name: Build APK with Buildozer
+        run: |
+          cd lotte
+          # Accept licenses and build in debug mode
+          yes | buildozer -v android debug
+
+      - name: Rename APK to lotte.apk
+        run: |
+          cd lotte
+          mv bin/*.apk bin/lotte.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: lotto-apk
+          path: lotte/bin/lotte.apk
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v1
+        if: github.ref == 'refs/heads/main'
+        with:
+          files: lotte/bin/lotte.apk
+          tag_name: latest
+          name: Latest Lotto Release
+          body: "자동 생성된 주간 로또 APK 파일입니다. 매주 일요일 자동 빌드됩니다. 다운로드하여 휴대폰에 설치하세요."
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
