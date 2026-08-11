@@ -12,7 +12,7 @@ android.api = 33
 android.minapi = 21
 android.ndk_api = 21
 android.permissions = INTERNET
-# p4a.branch = master
+p4a.branch = v2024.01.21
 android.archs = armeabi-v7a, arm64-v8a
 android.accept_sdk_license = True
 
