@@ -18,12 +18,18 @@
     "images_per_post": 1,
     "video_enabled": true,
     "auto_create_shorts": true,
+    "video_provider": "seedance",
+    "seedance_models": [
+      "kling-video-v2_5",
+      "kling-video-v2_6"
+    ],
+    "seedance_note_ko": "씨댄스 2.5(kling-video-v2_5) 우선 → 2.0 폴백(kling-video-v2_6). Free 일일/인스피레이션 크레딧 사용.",
     "ai_factory_root": "D:\\@code\\ai factory",
-    "video_max_seconds": 45,
+    "video_max_seconds": 10,
     "naver_tag_count": 30,
     "image_source": "pillow",
     "image_aspect_ratio": "16:9",
-    "image_note_ko": "AI Factory 숏폼 우선 → 블로그·YouTube 자동 연동 (run_shorts_blog_youtube.bat)"
+    "image_note_ko": "씨댄스(Seedance/Kling 2.5→2.0) 숏폼 기본 → 블로그·YouTube 연동 (run_shorts_blog_youtube.bat / scripts/run_seedance_video.py)"
   },
   "youtube": {
     "enabled": true,

@@ -1,42 +1,65 @@
 @echo off
-chcp 65001 >nul
-cd /d "%~dp0"
-set CANON_AUTOBLOG_PORT=8790
-set PY=%~dp0.venv\Scripts\python.exe
-set PYW=%~dp0.venv\Scripts\pythonw.exe
-if not exist "%PY%" set PY=C:\Users\hymin\AppData\Local\Python\bin\python.exe
-if not exist "%PY%" set PY=python
-if not exist "%PYW%" set PYW=%PY%
+setlocal EnableExtensions
+chcp 65001 >nul 2>&1
 
-"%PY%" "%~dp0blog_single_instance.py" --check
-if errorlevel 1 goto launch
+REM === 절대 경로 (공백/@ 경로 대응) ===
+set "ROOT=D:\@code\AUTO BLOG"
+set "LOG=%ROOT%\archive\gui_launch.log"
+set "DESK=%USERPROFILE%\Desktop\autoblog_launch.txt"
+set "PY=%LOCALAPPDATA%\hermes\hermes-agent\venv\Scripts\python.exe"
+set "GUI=%ROOT%\apps\autoblog_gui.py"
 
-echo.
-echo   Autoblog is already running. Use the existing window.
-echo.
-exit /b 0
+if not exist "%ROOT%\archive" mkdir "%ROOT%\archive" 2>nul
 
-:launch
-set BLOG_API_SPARING=0
-set BLOG_TEXT_PROVIDER=gemini
-set BLOG_IMAGE_PROVIDER=genai
-set BLOG_OLLAMA_MODEL=qwen3:4b
-set BLOG_OLLAMA_TIMEOUT=120
-if not defined BLOG_LIGHT_GUI set BLOG_LIGHT_GUI=1
-if not defined BLOG_LAZY_TABS set BLOG_LAZY_TABS=1
-set JARVIS_ROOT=D:\@code\javis
-set BLOG_STANDALONE=0
-set BLOG_JAVIS_BRIDGE=1
-if not defined BLOG_DEFER_BROWSER set BLOG_DEFER_BROWSER=1
-if not defined BLOG_BROWSER_PER_ROUND set BLOG_BROWSER_PER_ROUND=1
-if not defined BLOG_UNLOAD_AFTER_JOB set BLOG_UNLOAD_AFTER_JOB=1
+echo ===== %DATE% %TIME% CLICK =====>> "%LOG%"
+echo ===== %DATE% %TIME% CLICK =====> "%DESK%"
+echo ROOT=%ROOT%>> "%DESK%"
+echo PY=%PY%>> "%DESK%"
 
-echo   Playwright 점검 중...
-"%PY%" -m pip install -r "%~dp0requirements-blog.txt" -q
-"%PY%" -c "from playwright_bootstrap import ensure_playwright_ready; raise SystemExit(0 if ensure_playwright_ready() else 1)"
-if errorlevel 1 (
-  echo   Playwright 점검 실패 — GUI는 계속 실행합니다.
-  echo   (발행 자동화가 필요하면 run_fix_playwright.bat 으로 복구하세요.)
+if not exist "%PY%" (
+  echo [ERR] Python 없음: %PY%>> "%DESK%"
+  echo %DATE% %TIME% ERR_NO_PY>> "%LOG%"
+  mshta "javascript:var s='Python 없음:\n%PY:\=\\%\n\nDesktop\\autoblog_launch.txt 확인';alert(s);close();"
+  pause
+  exit /b 1
 )
 
-start "Canon4040 Autoblog" /D "%~dp0" "%PYW%" "%~dp0blog_main.py"
+if not exist "%GUI%" (
+  echo [ERR] GUI 없음: %GUI%>> "%DESK%"
+  echo %DATE% %TIME% ERR_NO_GUI>> "%LOG%"
+  mshta "javascript:alert('autoblog_gui.py 없음');close();"
+  pause
+  exit /b 1
+)
+
+cd /d "%ROOT%"
+if errorlevel 1 (
+  echo [ERR] cd 실패>> "%DESK%"
+  pause
+  exit /b 1
+)
+
+set GUI_SKIP_PIP=1
+echo [OK] Python 발견, GUI 기동 중...>> "%DESK%"
+echo %DATE% %TIME% BAT_START PY=%PY%>> "%LOG%"
+echo.
+echo ========================================================
+echo   AUTO BLOG GUI 기동 중 — 이 창을 닫지 마세요
+echo   Python: %PY%
+echo ========================================================
+echo.
+
+"%PY%" -u "%GUI%"
+set "EC=%ERRORLEVEL%"
+echo EXIT=%EC%>> "%DESK%"
+echo %DATE% %TIME% EXIT=%EC%>> "%LOG%"
+
+if not "%EC%"=="0" (
+  mshta "javascript:alert('GUI 종료 코드 %EC%\nDesktop\\autoblog_launch.txt 와 archive\\gui_crash.log 확인');close();"
+  pause
+  exit /b %EC%
+)
+
+echo GUI closed normally.
+pause
+exit /b 0

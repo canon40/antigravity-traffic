@@ -87,7 +87,7 @@ def _pil_image():
     return Image
 
 GEMINI_TEXT_MODEL = os.environ.get("BLOG_GEMINI_TEXT_MODEL", "gemini-2.5-flash")
-OLLAMA_TEXT_MODEL = os.environ.get("BLOG_OLLAMA_MODEL", "qwen3:4b")
+OLLAMA_TEXT_MODEL = os.environ.get("BLOG_OLLAMA_MODEL", "qwen3:8b")
 OLLAMA_BASE_URL = os.environ.get("BLOG_OLLAMA_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_READ_TIMEOUT = int(os.environ.get("BLOG_OLLAMA_TIMEOUT", "120"))
 CLAUDE_CODE_CMD = os.environ.get("BLOG_CLAUDE_CMD", "claude").strip() or "claude"
@@ -96,11 +96,10 @@ CLAUDE_CODE_MODEL = (
 )
 CLAUDE_CODE_TIMEOUT = int(os.environ.get("BLOG_CLAUDE_TIMEOUT", "600"))
 _OLLAMA_FAST_MODELS = (
-    "qwen3:4b",
-    "deepseek-r1:1.5b",
+    "qwen3:8b",
     "hermes3:latest",
     "gemma2:2b",
-    "qwen3:8b",
+    "deepseek-r1:1.5b",
 )
 _OLLAMA_HEAVY_HINTS = ("qwen3:8b", "deepseek-r1:8b", "qwen3.6", ":31b", ":20b", "gpt-oss")
 
@@ -439,7 +438,12 @@ def _finalize_blog_article(
     account_id: str | None,
 ) -> tuple[str, str]:
     """발행 직전 후처리: 진정성 고지, 이미지 텍스트 보조, 질문형 마무리."""
-    text = strip_strikethrough_markers((body or "").strip())
+    try:
+        from app.content.product_links import strip_foreign_purchase_links
+    except Exception:
+        strip_foreign_purchase_links = lambda x: x  # type: ignore[misc, assignment]
+
+    text = strip_foreign_purchase_links(strip_strikethrough_markers((body or "").strip()))
     notice = _build_authenticity_notice(config, post_type)
     if notice and notice not in text:
         text = f"{notice}\n\n{text}"
@@ -728,16 +732,29 @@ def _api_key_suffix(api_key: str) -> str:
 
 
 def _collect_text_api_keys(source) -> list:
-    """Gemini 텍스트용 API 키 목록 (중복 제거, gemini_key 우선)."""
+    """Gemini 텍스트용 API 키 목록 (중복 제거, gemini_key 우선 → .env 폴백)."""
+    keys = []
     if isinstance(source, dict):
-        keys = []
-        for field in ("gemini_key", "vertex_api_key"):
+        for field in ("gemini_key", "vertex_api_key", "gemini_key_2"):
             k = (source.get(field) or "").strip()
             if k and k not in keys:
                 keys.append(k)
-        return keys
-    k = (source or "").strip()
-    return [k] if k else []
+    else:
+        k = (source or "").strip()
+        if k:
+            keys.append(k)
+    try:
+        from app.gemini_keys import collect_gemini_keys
+
+        for k in collect_gemini_keys():
+            if k not in keys:
+                keys.append(k)
+    except Exception:
+        for name in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY_2"):
+            k = (os.getenv(name) or "").strip()
+            if k and k not in keys:
+                keys.append(k)
+    return keys
 
 
 def _log_quota_hint(log_func, api_key: str = ""):
@@ -1098,7 +1115,7 @@ async def _ollama_generate_text(prompt: str, log_func, num_predict: int = 4096):
     """지정·가벼운 모델 순으로 시도. 실패 시 상위에서 템플릿 폴백."""
     models = await _resolve_ollama_models(log_func)
     per_model_timeout = _ollama_read_timeout_for(num_predict)
-    max_models = 3 if num_predict <= 450 else 1
+    max_models = 3
     errors = []
 
     for idx, model in enumerate(models[:max_models]):
@@ -1947,6 +1964,8 @@ async def generate_body_from_outline(config, title, outline_str, required_keywor
             f"【구조】 공감(상황) → 해결(원리·팁) → 입증(현장 경험). 본문 최소 {min_body_len}자 이상.\n"
             f"개요의 각 ## 소제목마다 2~3문단, 표 1개 이상(해당 시).\n"
             "【금지】 취소선, 안녕하세요, 알아보겠습니다, 도움이 되었으면 합니다, 그래핀 코팅 주성분 단정.\n"
+            "【링크 금지】 http/https URL, 쿠팡·G마켓·11번가·타사 스마트스토어·경쟁사 구매 링크 절대 금지. "
+            "구매 링크는 발행 시 나눔랩(듀라코트 리빙코트·퍼마코트 자동차·퍼마코트 바이크) 공식 스토어만 시스템이 자동 부착.\n"
             "=== 아래 형식만 출력 ===\n"
             "[BODY]\n(## 소제목 포함 본문)\n[TAGS]\n(태그 쉼표 구분, 3~6개)\n"
         )
@@ -2016,6 +2035,8 @@ async def generate_body_from_outline(config, title, outline_str, required_keywor
             f"{format_variety_instruction}"
             "글쓰기 마스터 지침을 준수해 [BODY]와 [TAGS]만 출력해. [TITLE]은 출력하지 마라(이미 정해짐).\n"
             "【금지】 취소선(~~, <s>), '안녕하세요', '알아보겠습니다', 제목·개요와 무관한 경험담(10년 아토피 등은 주제가 코팅/리빙일 때만 한 줄 이내). 작성자 별명이나 아이디를 제품명처럼 쓰지 말 것(예: ○○ 발수코팅제, ○○ 제품 등 X). 제품명은 듀라코트·퍼마코트·리빙코트·퀵·티탄·레진만.\n"
+            "【링크 금지】 본문에 http/https URL, 쿠팡·G마켓·타사 스마트스토어·경쟁사 코팅제 구매 링크를 절대 넣지 마라. "
+            "구매 링크는 발행 시 나눔랩 공식 스토어(듀라코트 리빙코트·퍼마코트 자동차·퍼마코트 바이크)만 시스템이 자동 부착한다.\n"
             "【사실성 엄수】 확인되지 않은 화학/성능 사실은 단정하지 말 것. 특히 그래핀을 코팅 작용 주체로 단정하는 문장(그래핀이 코팅한다/피막형성한다/핵심 코팅 성분이다)은 절대 금지.\n"
             f"【분량】 본문 최소 {min_body_len}자 이상. 개요의 모든 소제목을 빠짐없이 풀어 쓸 것.\n"
             "글쓰기 마스터 지침:\n" + guidelines_text
@@ -2498,6 +2519,30 @@ def _build_image_prompt(required_keyword, extra_keyword, post_type=None, title=N
         )
     else:
         variant_hint = ""
+
+    # 키워드·제목·개요 기반 장면 추론 (리빙=식탁/유리/가전, 차=후드, 바이크=카울 등)
+    try:
+        from app.content.article_flow_images import infer_visual
+        from app.content.product_links import product_key
+
+        role = "end" if variant == "end" else "mid"
+        pk = product_key("", f"{required_keyword} {extra_keyword or ''} {title or ''}")
+        blob = " ".join(
+            x for x in (required_keyword, extra_keyword, title, image_desc) if x
+        )
+        vis = infer_visual(blob, "", required_keyword, role=role, slot=pk)
+        scene_hint = (vis.get("scene_en") or "").strip()
+        if scene_hint:
+            return (
+                f"A high-quality photorealistic product photo: {scene_hint}. "
+                f"Topic keyword: {required_keyword}. "
+                f"{variant_hint} "
+                f"{style_hint}, {light_hint}, {mood_hint}. "
+                "Make this scene clearly different from previous generated images. "
+                "No text or letters, no people faces. Photorealistic."
+            )
+    except Exception:
+        pass
 
     # 만약 기본 템플릿의 범용 블로거 이미지 프롬프트("Modern blogger...")가 들어온 경우, 이를 무시하고 키워드 매칭 이미지를 생성하도록 함
     if image_desc and image_desc.strip() and "Modern blogger" not in image_desc and "blogger analyzing" not in image_desc:

@@ -1,12 +1,27 @@
 import asyncio
+import importlib.util
 import json
 import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 import blog_content_gen
-import config as cfg
 from blog_automation_flow import run_main_loop
+
+
+def _load_root_config():
+    """javis/config 패키지에 가려지지 않도록 루트 config.py를 직접 로드."""
+    path = Path(__file__).resolve().parent / "config.py"
+    spec = importlib.util.spec_from_file_location("autoblog_root_config", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"config.py 로드 실패: {path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+cfg = _load_root_config()
 
 
 class _DummyVar:
@@ -155,7 +170,14 @@ def _load_defaults():
         except Exception:
             data = {}
 
-    api_key = data.get("gemini_key") or cfg.GOOGLE_API_KEY or cfg.GEMINI_API_KEY or ""
+    api_key = (
+        data.get("gemini_key")
+        or getattr(cfg, "GOOGLE_API_KEY", "")
+        or getattr(cfg, "GEMINI_API_KEY", "")
+        or os.environ.get("GOOGLE_API_KEY", "")
+        or os.environ.get("GEMINI_API_KEY", "")
+        or ""
+    )
     return {
         "gemini_key": api_key,
         "keywords": data.get("keywords", ""),

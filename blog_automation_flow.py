@@ -241,47 +241,34 @@ def _is_playwright_browser_missing_error(err_msg: str) -> bool:
 
 
 def _append_product_url(body: str, config: dict, required_keyword: str = "") -> str:
-    """스마트스토어 URL — 마지막 1문단 부드러운 참고 링크로만."""
+    """나눔랩 공식 스마트스토어 URL만 — 마지막 1문단 부드러운 참고 링크로만."""
     try:
-        # 1. 키워드 기반으로 상품 URL 및 카테고리(auto/bike/living) 자동 감지
+        from app.content.product_links import (
+            official_product_label,
+            product_key,
+            resolve_store_link,
+            strip_foreign_purchase_links,
+        )
+
+        body = strip_foreign_purchase_links(body or "")
         kw = str(required_keyword or "").lower()
-        
-        PRODUCT_URL_MAP = {
-            "auto": "https://smartstore.naver.com/nanumlab/products/12639296730",  # 퍼마코트 자동차 코팅제
-            "bike": "https://smartstore.naver.com/nanumlab/products/12808836901",  # 나눔랩 바이크 코팅제
-            "living": "https://smartstore.naver.com/nanumlab/products/10713170202", # 듀라코트 리빙코트
-        }
-        from blog_constants import PRODUCT_LABELS
-        
-        # 기본값 설정
+        key = product_key("", kw)
         url = (config.get("product_url") or "").strip()
-        choice = (config.get("product_choice") or "none").strip().lower()
-        
-        # 만약 product_choice가 none이거나, url이 없으면 키워드 기반 자동 연동
-        if choice == "none" or not url:
-            if any(x in kw for x in ("바이크", "오토바이", "이륜차", "bike")):
-                choice = "bike"
-            elif any(x in kw for x in ("가구", "원목", "싱크대", "욕실", "타일", "리빙", "식탁", "living", "곰팡이")):
-                choice = "living"
-            else:
-                choice = "auto"
-            url = PRODUCT_URL_MAP[choice]
-            # 실시간 config에 동기화
-            config["product_choice"] = choice
-            config["product_url"] = url
+        if not url or "smartstore.naver.com/nanumlab/" not in url.lower():
+            url = resolve_store_link("", required_keyword)
+        config["product_choice"] = key
+        config["product_url"] = url
+        label = official_product_label(key)
     except Exception:
         url = ""
-        choice = "none"
-        
+        label = "나눔랩 공식 코팅제"
+
     if not url or url in body:
         return body
-        
-    label = PRODUCT_LABELS.get(choice, "관련 제품")
-    particle = "를" if label and (ord(label[-1]) - 0xAC00) % 28 == 0 else "을"
+
     footer = (
-        f"\n\n직접 시공이 부담되시면, 위에서 정리한 기준(성분·함량·시공 난이도)에 맞는 "
-        f"{label}{particle} 먼저 비교해 보시는 것을 권합니다. "
-        f"참고 링크(나눔랩 스마트스토어): {url}"
+        f"\n\n셀프 시공이 부담되시면 나눔랩 공식 {label}를 참고해 주세요. "
+        f"공식 스마트스토어: {url}"
     )
     return body.rstrip() + footer
 

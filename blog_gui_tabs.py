@@ -174,7 +174,7 @@ def setup_automation_tab(app):
 
     app.product_choice_var = tk.StringVar(value="none")
 
-    # 내부 기본 URL 매핑 (필요 시 사용자가 아래 입력창에서 수정 가능)
+    # 제품군 3종 링크만
     app._product_url_map = {
         "auto": "https://smartstore.naver.com/nanumlab/products/12809532969",
         "bike": "https://smartstore.naver.com/nanumlab/products/12639296730",
@@ -464,13 +464,24 @@ def setup_automation_tab(app):
     )
     app.btn_pause.pack(side="left")
 
+    app.run_video_after_publish_var = tk.BooleanVar(value=True)
+    tk.Checkbutton(
+        input_card,
+        text="발행 후 영상 자동 생성(기본: 씨댄스 2.5→2.0)",
+        variable=app.run_video_after_publish_var,
+        bg=app.color_card,
+        activebackground=app.color_card,
+        fg=app.color_text_dark,
+        selectcolor=app.color_bg,
+    ).grid(row=8, column=0, columnspan=4, sticky="w", pady=(4, 0))
+
     tk.Label(
         input_card,
         text="월~금: 글쓰기 → hymini1↔hymini11 서로이웃·답글 → 티스토리",
         font=app.font_subtitle,
         bg=app.color_card,
         fg=app.color_text_light,
-    ).grid(row=8, column=0, columnspan=4, sticky="w", pady=(4, 0))
+    ).grid(row=9, column=0, columnspan=4, sticky="w", pady=(4, 0))
 
     app.lbl_quality_status = tk.Label(
         input_card,
@@ -479,7 +490,7 @@ def setup_automation_tab(app):
         bg=app.color_card,
         fg=app.color_text_light,
     )
-    app.lbl_quality_status.grid(row=9, column=0, columnspan=4, sticky="w", pady=(6, 0))
+    app.lbl_quality_status.grid(row=10, column=0, columnspan=4, sticky="w", pady=(6, 0))
     app.lbl_quality_details = tk.Label(
         input_card,
         text="세부 항목: 아직 없음",
@@ -487,7 +498,7 @@ def setup_automation_tab(app):
         bg=app.color_card,
         fg=app.color_text_light,
     )
-    app.lbl_quality_details.grid(row=10, column=0, columnspan=4, sticky="w", pady=(2, 0))
+    app.lbl_quality_details.grid(row=11, column=0, columnspan=4, sticky="w", pady=(2, 0))
 
     tk.Label(app.auto_frame, text="진행 로그", font=app.font_bold, bg=app.color_bg, fg=app.color_text_dark).pack(anchor="w", pady=(25, 5))
     app.log_area = scrolledtext.ScrolledText(app.auto_frame, bg="#020617", fg="#d1d5db", font=("Consolas", 10),
@@ -577,7 +588,17 @@ def setup_neighbor_tab(app):
         bg=app.color_card,
         fg=app.color_text_dark,
     ).pack(side="left")
-    app.neighbor_account_var = tk.StringVar(value="naver1")
+    app.neighbor_account_var = tk.StringVar(value="all")
+    tk.Radiobutton(
+        acc_frame,
+        text="전체 (네이버1→2→3)",
+        variable=app.neighbor_account_var,
+        value="all",
+        bg=app.color_card,
+        activebackground=app.color_card,
+        fg=app.color_text_dark,
+        selectcolor=app.color_bg,
+    ).pack(side="left", padx=10)
     tk.Radiobutton(
         acc_frame,
         text="네이버1 (ID1)",
@@ -593,6 +614,16 @@ def setup_neighbor_tab(app):
         text="네이버2 (ID2)",
         variable=app.neighbor_account_var,
         value="naver2",
+        bg=app.color_card,
+        activebackground=app.color_card,
+        fg=app.color_text_dark,
+        selectcolor=app.color_bg,
+    ).pack(side="left", padx=10)
+    tk.Radiobutton(
+        acc_frame,
+        text="네이버3 (ID3)",
+        variable=app.neighbor_account_var,
+        value="naver3",
         bg=app.color_card,
         activebackground=app.color_card,
         fg=app.color_text_dark,

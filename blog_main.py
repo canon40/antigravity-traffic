@@ -3,6 +3,7 @@ import os
 import re
 import sys
 import threading
+import subprocess
 import json
 import csv
 import tkinter as tk
@@ -1027,16 +1028,26 @@ class CanonAutoGUI:
             self.switch_tab("settings")
             return
 
-        # 계정 선택
-        acc_key = self.neighbor_account_var.get()
-        if acc_key == "naver1":
-            nid = self.entry_n_id1.get().strip()
-            npw = self.entry_n_pw1.get().strip()
-        else:
-            nid = self.entry_n_id2.get().strip()
-            npw = self.entry_n_pw2.get().strip()
+        # 계정 선택 (단일/전체 순차)
+        acc_key = self.neighbor_account_var.get().strip()
+        targets = []
+        if acc_key in ("all", "naver1"):
+            nid1 = self.entry_n_id1.get().strip()
+            npw1 = self.entry_n_pw1.get().strip()
+            if nid1 and npw1:
+                targets.append(("naver1", nid1, npw1))
+        if acc_key in ("all", "naver2"):
+            nid2 = self.entry_n_id2.get().strip()
+            npw2 = self.entry_n_pw2.get().strip()
+            if nid2 and npw2:
+                targets.append(("naver2", nid2, npw2))
+        if acc_key in ("all", "naver3"):
+            nid3 = self.entry_n_id3.get().strip() if hasattr(self, "entry_n_id3") else ""
+            npw3 = self.entry_n_pw3.get().strip() if hasattr(self, "entry_n_pw3") else ""
+            if nid3 and npw3:
+                targets.append(("naver3", nid3, npw3))
 
-        if not nid or not npw:
+        if not targets:
             messagebox.showwarning("오류", "선택한 네이버 계정의 ID / PW가 비어 있습니다.")
             return
 
@@ -1064,9 +1075,9 @@ class CanonAutoGUI:
             self.log(msg)
             self.log_neighbor(msg)
 
-        self.log(f"🤝 [서이추 댓글] 계정 '{nid}'으로 이웃 새글 공감/댓글 자동화를 시작합니다.")
+        self.log(f"🤝 [서이추 댓글] {len(targets)}개 계정 순차 실행을 시작합니다.")
         self.log_neighbor("브라우저를 시작합니다. Chrome 창이 곧 나타납니다. 진행 로그는 아래에 실시간으로 표시됩니다.")
-        self.log_neighbor(f"🤝 [서이추 댓글] 계정 '{nid}'으로 이웃 새글 공감/댓글 자동화를 시작합니다.")
+        self.log_neighbor(f"🤝 [서이추 댓글] {len(targets)}개 계정 순차 실행을 시작합니다.")
         self.btn_neighbor_run.config(state="disabled", text="실행 중...")
         self.neighbor_status_label.config(text="브라우저 실행 중...", fg="#38bdf8")
         self._set_neighbor_running(True, "크롬 실행 중…")
@@ -1079,18 +1090,21 @@ class CanonAutoGUI:
             status_color = "#22c55e"
             try:
                 from blog_automation_visit import run_blog_automation_for_account
-                asyncio.run(
-                    run_blog_automation_for_account(
-                        naver_id=nid,
-                        naver_pw=npw,
-                        logger=neighbor_logger,
-                        max_actions=max_actions,
-                        min_delay=min_delay,
-                        max_delay=max_delay,
-                        messages=msgs,
-                        status_callback=status_cb,
+                for idx, (acc_name, nid, npw) in enumerate(targets, start=1):
+                    neighbor_logger(f"▶ [{idx}/{len(targets)}] {acc_name} ({nid}) 실행 시작")
+                    asyncio.run(
+                        run_blog_automation_for_account(
+                            naver_id=nid,
+                            naver_pw=npw,
+                            logger=neighbor_logger,
+                            max_actions=max_actions,
+                            min_delay=min_delay,
+                            max_delay=max_delay,
+                            messages=msgs,
+                            status_callback=status_cb,
+                        )
                     )
-                )
+                    neighbor_logger(f"✅ [{idx}/{len(targets)}] {acc_name} 완료")
             except Exception as e:
                 err = str(e)
                 self.log(f"❌ [서이추 댓글] 오류 발생: {err}")
@@ -1480,6 +1494,7 @@ class CanonAutoGUI:
             "gap": int(self.spin_gap.get()),
             "writing_guidelines": "",
             "master_guidelines": master,
+            "run_video_after_publish": bool(getattr(self, "run_video_after_publish_var", None) and self.run_video_after_publish_var.get()),
         }
 
     def _get_vercel_config_from_ui(self) -> dict:
@@ -1619,6 +1634,50 @@ class CanonAutoGUI:
                     self.log(f"   ⚠️ 발행 연동 Vercel 트래픽 실패: {outcome}")
             except Exception as exc:
                 self.log(f"   ❌ 발행 연동 Vercel 트래픽 오류: {exc}")
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _run_video_pipeline_after_publish(self, config: dict) -> None:
+        if not bool(config.get("run_video_after_publish")):
+            return
+        keywords = [str(k).strip() for k in (config.get("keywords") or []) if str(k).strip()]
+        if not keywords:
+            return
+        script_path = os.path.join(self.base_dir, "scripts", "run_shorts_blog_youtube.py")
+        if not os.path.exists(script_path):
+            self.log("   ⚠️ 영상 파이프라인 스크립트를 찾지 못해 생략합니다.")
+            return
+
+        def _worker():
+            self.log("   🎬 발행 후 영상 자동 생성 시작")
+            for idx, kw in enumerate(keywords, start=1):
+                cmd = [
+                    sys.executable,
+                    script_path,
+                    kw,
+                    "--no-blog",
+                    "--no-traffic",
+                ]
+                self.log(f"   🎞 [{idx}/{len(keywords)}] 영상 생성: {kw}")
+                try:
+                    proc = subprocess.run(
+                        cmd,
+                        cwd=self.base_dir,
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                        errors="replace",
+                    )
+                    if proc.returncode == 0:
+                        self.log(f"   ✅ 영상 완료: {kw}")
+                    else:
+                        err_line = (proc.stderr or proc.stdout or "").strip()
+                        if len(err_line) > 180:
+                            err_line = err_line[:180] + "..."
+                        self.log(f"   ⚠️ 영상 실패({kw}): {err_line or f'코드 {proc.returncode}'}")
+                except Exception as exc:
+                    self.log(f"   ❌ 영상 실행 오류({kw}): {exc}")
+            self.log("   🎬 발행 후 영상 자동 생성 종료")
 
         threading.Thread(target=_worker, daemon=True).start()
 
@@ -1823,6 +1882,7 @@ class CanonAutoGUI:
                         pass
                 self.log("   🚀 [스레드] 자동화 루프 진입 중...")
                 asyncio.run(_run_main_loop()(self, config))
+                self.root.after(0, lambda c=config: self._run_video_pipeline_after_publish(c))
             except Exception as exc:
                 import traceback
                 err_msg = f"❌ 자동화 스레드 오류: {exc}\n{traceback.format_exc()}"

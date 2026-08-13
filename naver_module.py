@@ -113,13 +113,15 @@ class NaverBlogWriter:
             await asyncio.sleep(seconds)
 
     async def _recover_from_login_redirect(self, naver_id, naver_pw):
-        """글쓰기 URL 접속 시 로그인 페이지로 튕긴 경우 자동 로그인."""
+        """글쓰기 URL 접속 시 로그인 페이지로 튕긴 경우 자동/수동 로그인."""
         if "nid.naver.com" not in (self.page.url or ""):
             return True
-        self.log("      🔑 로그인 페이지로 이동됨 — 자동 로그인을 시도합니다...")
+        self.log("      🔑 로그인 페이지로 이동됨 — 로그인을 시도합니다...")
         if not naver_pw:
-            self.log(f"      ❌ [{naver_id}] 로그인이 필요하지만 패스워드가 없습니다.")
-            return False
+            self.log(
+                f"      [주의] [{naver_id}] 비밀번호 없음 — 브라우저에서 직접 로그인해 주세요."
+            )
+            return await self._wait_manual_login_completion(naver_id, max_sec=240)
         if not await self._handle_login(naver_id, naver_pw):
             return False
         if "nid.naver.com" in (self.page.url or ""):
@@ -382,8 +384,10 @@ class NaverBlogWriter:
 
     async def _handle_login(self, naver_id, naver_pw):
         if not naver_pw:
-            self.log(f"      ❌ [{naver_id}] 로그인이 필요하지만 패스워드가 없습니다.")
-            return False
+            self.log(
+                f"      [주의] [{naver_id}] 비밀번호 없음 — 브라우저에서 직접 로그인해 주세요."
+            )
+            return await self._wait_manual_login_completion(naver_id, max_sec=240)
 
         self.log(f"      🔑 [{naver_id}] 자동 로그인 프로세스 시작...")
         try:
