@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "workflow": "blog_review",
+  "workflow_label": "블로그 체험 후기",
+  "keyword": "테스트키워드",
+  "product_name": "퍼마코트",
+  "brand": "나눔랩",
+  "product_id": "10713170202",
+  "store_url": "https://smartstore.naver.com/nanumlab/products/10713170202",
+  "listing_title": "테스트키워드",
+  "generated_at": "2026-08-15 07:56",
+  "content": {
+    "workflow": "blog_review",
+    "title": "[직접 써봤어요] 테스트키워드 후기 — 퍼마코트",
+    "body": "## 왜 테스트키워드를 알아보게 됐나요\n세차 후 금방 다시 흐려지는 게 스트레스였습니다.\n\n## 나눔랩 퍼마코트 사용 과정\n1. 세차 후 물기 제거\n2. 균일 도포\n3. 24시간 경화\n\n## 한 달 사용 소감\n발수감과 광택 유지가 눈에 띄었습니다. 상세페이지 링크는 글 하단에 배치하세요.\n\n## 총평\n테스트키워드 검색하시는 분들에게 과장 없이 경험을 공유하는 톤이 효과적입니다.\n\n---\n\n👇 **테스트키워드** 제품 정보 및 구매 링크 👇\n\nhttps://smartstore.naver.com/nanumlab/products/10713170202\n\n*영상과 함께 보시면 도포·효과 이해에 도움이 됩니다.*\n",
+    "store_url": "https://smartstore.naver.com/nanumlab/products/10713170202",
+    "store_footer_markdown": "---\n\n👇 **테스트키워드** 제품 정보 및 구매 링크 👇\n\nhttps://smartstore.naver.com/nanumlab/products/10713170202\n\n*영상과 함께 보시면 도포·효과 이해에 도움이 됩니다.*",
+    "store_footer_html": "<br><div style=\"text-align:center;margin:28px 0;padding:20px;background:#f8faf8;border-radius:12px;\"><p style=\"font-size:1.05em;margin:0 0 12px;font-weight:bold;\">👇 테스트키워드 공식 구매 링크 👇</p><a href=\"https://smartstore.naver.com/nanumlab/products/10713170202\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:linear-gradient(135deg,#03c75a,#00a060);color:#fff;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;\">스마트스토어에서 보기</a><p style=\"font-size:0.85em;color:#666;margin:12px 0 0;\">https://smartstore.naver.com/nanumlab/products/10713170202</p></div>"
+  }
+}
