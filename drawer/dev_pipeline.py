@@ -49,7 +49,12 @@ def _fable_ok() -> bool:
     ).strip()
     if "fable" in model.lower():
         return True
-    javis = os.environ.get("JARVIS_ROOT", r"D:\@code\javis")
+    try:
+        from local_paths import resolve_jarvis_root
+
+        javis = str(resolve_jarvis_root())
+    except Exception:
+        javis = os.environ.get("JARVIS_ROOT", "")
     return os.path.isfile(os.path.join(javis, "integrations", "claude_fable_bridge.py"))
 
 

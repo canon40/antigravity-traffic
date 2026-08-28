@@ -25,8 +25,10 @@ _ROOT = Path(__file__).resolve().parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from local_paths import apply_jarvis_root_env
+
 PORT = int(os.environ.get("CANON_AUTOBLOG_PORT", "8790"))
-JARVIS_ROOT = Path(os.environ.get("JARVIS_ROOT", r"D:\@code\javis")).resolve()
+JARVIS_ROOT = apply_jarvis_root_env()
 
 from hub_llm_env import apply_blog_llm_env
 

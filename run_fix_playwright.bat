@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-set PY=%~dp0.venv\Scripts\python.exe
-if not exist "%PY%" set PY=python
+call "%~dp0_pc_env.cmd"
+if errorlevel 1 exit /b 1
 
 echo.
 echo   Playwright 브라우저 복구 (글 발행 / 서이추 / 티스토리에 필요)

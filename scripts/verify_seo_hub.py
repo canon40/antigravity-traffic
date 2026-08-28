@@ -166,12 +166,16 @@ def _probe_url(base: str) -> list[dict]:
 
 
 def _print_report(results: list[dict]) -> None:
+    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
     for r in results:
         mark = "OK" if r["ok"] else "FAIL"
         line = f"  [{mark}] {r['name']}"
         if r.get("detail"):
-            line += f" — {r['detail']}"
-        print(line)
+            line += f" - {r['detail']}"
+        try:
+            print(line)
+        except UnicodeEncodeError:
+            print(line.encode(encoding, errors="replace").decode(encoding, errors="replace"))
 
 
 def main(argv=None) -> int:

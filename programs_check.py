@@ -86,6 +86,28 @@ def check_config_defaults() -> dict:
     return _step("config.defaults.json", ok, path if ok else "없음")
 
 
+def check_jarvis_root() -> dict:
+    try:
+        from local_paths import resolve_jarvis_root
+
+        root = resolve_jarvis_root()
+        ok = root.is_dir()
+        return _step("JARVIS 경로", ok, str(root), "폴더 안 javis/ 또는 JARVIS_ROOT")
+    except Exception as e:
+        return _step("JARVIS 경로", False, str(e)[:120])
+
+
+def check_dotenv() -> dict:
+    path = os.path.join(_ROOT, ".env")
+    ok = os.path.isfile(path)
+    return _step(
+        ".env",
+        True if ok else True,
+        path if ok else "없음 (.env.example 복사 후 API 키 입력)",
+        "" if ok else "copy .env.example .env",
+    )
+
+
 def check_traffic_session() -> dict:
     try:
         vt = os.path.join(_ROOT, "vercel_traffic")
@@ -131,6 +153,8 @@ def run_checks() -> list[dict]:
         check_venv(),
         check_hub_imports(),
         check_config_defaults(),
+        check_jarvis_root(),
+        check_dotenv(),
         check_traffic_session(),
         check_seo_hub(),
     ]

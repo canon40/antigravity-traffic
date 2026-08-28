@@ -22,7 +22,9 @@ echo ---------------------------------------------------------------------
 echo  분석 대상 파일: %~1
 echo.
 
-.venv\Scripts\python.exe rank_ocr_reporter.py "%~1"
+call "%~dp0_pc_env.cmd"
+if errorlevel 1 exit /b 1
+"%PY%" "%~dp0rank_ocr_reporter.py" "%~1"
 
 echo.
 echo ---------------------------------------------------------------------

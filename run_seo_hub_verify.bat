@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-set "PY=%~dp0.venv\Scripts\python.exe"
-if not exist "%PY%" set "PY=python"
+call "%~dp0_pc_env.cmd"
+if errorlevel 1 exit /b 1
 set "PYTHONIOENCODING=utf-8"
 
 echo === SEO 허브 파이프라인 검증 (로컬) ===

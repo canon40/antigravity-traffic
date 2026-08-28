@@ -10,13 +10,15 @@ echo   웹: https://permacoat.shop
 echo =============================================================
 echo.
 
-if not exist ".venv\Scripts\python.exe" (
+call "%~dp0_pc_env.cmd"
+if errorlevel 1 exit /b 1
+
+if not exist "%~dp0.venv\Scripts\python.exe" (
   echo  [설치] 가상환경이 없습니다. run_install.bat 을 실행합니다...
   call "%~dp0run_install.bat"
   if errorlevel 1 exit /b 1
+  call "%~dp0_pc_env.cmd"
 )
-
-set "PY=.venv\Scripts\python.exe"
 
 echo [1] 의존성 확인...
 "%PY%" -m pip install -r requirements.txt -q

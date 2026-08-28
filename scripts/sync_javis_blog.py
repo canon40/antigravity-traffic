@@ -9,7 +9,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SRC = Path(r"D:\@code\javis")
+sys.path.insert(0, str(ROOT))
+from local_paths import resolve_jarvis_root
+
+DEFAULT_SRC = resolve_jarvis_root()
 DEST = ROOT / "javis"
 
 INTEGRATION_GLOBS = (

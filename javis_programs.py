@@ -36,19 +36,9 @@ _LOCAL_BAT_FALLBACKS: dict[str, str] = {
 
 
 def _resolve_jarvis_root() -> Path:
-    bundled = _ROOT / "javis"
-    external = Path(os.environ.get("JARVIS_ROOT", r"D:\@code\javis"))
-    bundled_count = len(list(bundled.glob("run_*.bat"))) if bundled.is_dir() else 0
-    external_count = len(list(external.glob("run_*.bat"))) if external.is_dir() else 0
-    if external_count > 0 or bundled_count > 0:
-        # run_*.bat이 더 많은 경로를 우선 사용 (카탈로그 누락 방지)
-        return (external if external_count >= bundled_count else bundled).resolve()
-    for path in (external, bundled):
-        if path.is_dir() and any(path.glob("run_*.bat")):
-            return path.resolve()
-    if external.is_dir() and not str(external).startswith("/app"):
-        return external.resolve()
-    return _ROOT.resolve()
+    from local_paths import resolve_jarvis_root
+
+    return resolve_jarvis_root()
 
 
 JARVIS_ROOT = _resolve_jarvis_root()

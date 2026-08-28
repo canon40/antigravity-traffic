@@ -569,64 +569,79 @@ class CanonAutoGUI:
             self.lbl_img_count.config(text="선택된 이미지: 0개", fg="#666666")
 
     def sync_traffic_unranked_keywords(self):
-        """D:/@code/traffic/traffic_config.json 파일에서 현재 미노출 키워드를 가져와서 GUI 입력창에 넣어줍니다."""
+        """허브 순위 요약·로컬 traffic_config 에서 미노출 키워드를 GUI에 넣습니다."""
         import json
+        import os
         from pathlib import Path
-        
+
         product_choice = self.product_choice_var.get()
-        traffic_path = Path("D:/@code/traffic/traffic_config.json")
-        if not traffic_path.exists():
-            # 상대 경로로 시도 (D:/@code/antigravity/blogauto/login2 기준 2단계 상위 -> D:/@code/traffic)
-            traffic_path = Path(self.base_dir).resolve().parents[2] / "traffic" / "traffic_config.json"
+        base = Path(self.base_dir).resolve()
+        candidates = []
+        env_cfg = (os.environ.get("TRAFFIC_CONFIG") or "").strip()
+        if env_cfg:
+            candidates.append(Path(env_cfg))
+        candidates.extend([
+            base / "traffic_config.json",
+            base / "data" / "rank_latest_summary.json",
+        ])
 
-        if not traffic_path.exists():
-            messagebox.showerror("오류", f"트래픽 프로그램 설정 파일을 찾을 수 없습니다.\n경로: {traffic_path}")
-            return
+        data = None
+        used = None
+        for traffic_path in candidates:
+            if traffic_path.is_file():
+                try:
+                    data = json.loads(traffic_path.read_text(encoding="utf-8"))
+                    used = traffic_path
+                    break
+                except Exception:
+                    continue
 
+        unranked = []
         try:
-            with open(traffic_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-
-            tasks = data.get("keyword_tasks") or []
-            unranked = []
-
-            for t in tasks:
-                pkey = t.get("product_key", "")
-                rank = t.get("last_rank")
-                kw = t.get("keyword", "")
-
-                # 상품군 분류 매칭
-                is_match = False
-                if product_choice == "none":
-                    # 자동 감지 모드일 때는 모든 카테고리의 키워드를 불러옵니다.
-                    is_match = True
-                elif product_choice == "auto":
-                    if pkey in ("permacoat", "coating_a", "coating_b", "coating_c", "coating_d", "coating_general"):
+            if data and isinstance(data.get("keyword_tasks"), list):
+                tasks = data.get("keyword_tasks") or []
+                for t in tasks:
+                    pkey = t.get("product_key", "")
+                    rank = t.get("last_rank")
+                    kw = t.get("keyword", "")
+                    is_match = False
+                    if product_choice == "none":
                         is_match = True
-                elif product_choice == "bike":
-                    if pkey == "bike_coating":
-                        is_match = True
-                elif product_choice == "living":
-                    if pkey in ("living", "cleaner") or "리빙" in kw or "가구" in kw or "싱크" in kw or "욕실" in kw:
-                        is_match = True
-
-                if is_match:
-                    # 미노출/520위 밖 조건
-                    if rank is None or rank == 0 or rank > 500 or str(rank).strip() in ("", "None"):
+                    elif product_choice == "auto":
+                        if pkey in ("permacoat", "coating_a", "coating_b", "coating_c", "coating_d", "coating_general"):
+                            is_match = True
+                    elif product_choice == "bike":
+                        if pkey == "bike_coating":
+                            is_match = True
+                    elif product_choice == "living":
+                        if pkey in ("living", "cleaner") or "리빙" in kw or "가구" in kw or "싱크" in kw or "욕실" in kw:
+                            is_match = True
+                    if is_match:
+                        if rank is None or rank == 0 or rank > 500 or str(rank).strip() in ("", "None"):
+                            unranked.append(kw)
+            elif data and isinstance(data.get("work_queue"), list):
+                for row in data["work_queue"]:
+                    kw = (row.get("keyword") or "").strip()
+                    if kw:
                         unranked.append(kw)
+            else:
+                from rank_tracker import get_keyword_rank_summary, load_config
 
-            # 중복 제거
+                for item in get_keyword_rank_summary(load_config()):
+                    if item.get("bucket") == "unranked" and item.get("keyword"):
+                        unranked.append(item["keyword"])
+
             unranked = sorted(list(set(unranked)))
 
             if unranked:
                 self.entry_keywords.delete(0, tk.END)
                 self.entry_keywords.insert(0, ", ".join(unranked))
-                self.log(f"      🔄 트래픽 미노출 키워드 {len(unranked)}개 동기화 완료: {', '.join(unranked)}")
-                messagebox.showinfo("성공", f"현재 트래픽 프로그램에서 '미노출' 상태인 키워드 {len(unranked)}개를 자동으로 불러와서 본문에 설정했습니다.\n\n불러온 키워드: {', '.join(unranked)}")
+                src = used.name if used else "순위 요약"
+                self.log(f"      🔄 미노출 키워드 {len(unranked)}개 동기화 ({src})")
+                messagebox.showinfo("성공", f"미노출 키워드 {len(unranked)}개를 불러왔습니다.\n\n{', '.join(unranked)}")
             else:
-                self.log(f"      ⚠️ 트래픽 미노출 키워드를 찾지 못했습니다. (선택된 상품: {product_choice})")
-                messagebox.showinfo("알림", "트래픽 프로그램에서 해당 상품의 '미노출' 상태 키워드를 찾지 못했습니다. 모든 키워드가 순위권에 진입해 있거나 아직 1회 이상 탐색(check)이 실행되지 않았을 수 있습니다.")
-
+                self.log(f"      ⚠️ 미노출 키워드를 찾지 못했습니다. (선택된 상품: {product_choice})")
+                messagebox.showinfo("알림", "미노출 키워드가 없습니다. 순위 조회를 먼저 실행하세요.")
         except Exception as e:
             self.log(f"❌ 트래픽 키워드 동기화 실패: {e}")
             messagebox.showerror("오류", f"동기화 도중 오류가 발생했습니다: {e}")

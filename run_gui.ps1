@@ -2,10 +2,17 @@
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
-$py = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
-$pyw = Join-Path $PSScriptRoot ".venv\Scripts\pythonw.exe"
-if (-not (Test-Path $py)) { $py = "python" }
-if (-not (Test-Path $pyw)) { $pyw = $py }
+# _pc_env.cmd 와 동일한 PY / PYW / JARVIS_ROOT 사용 (py 런처 없는 PC 대응)
+$envLines = cmd /v:on /c "cd /d `"$PSScriptRoot`" && call `"$PSScriptRoot\_pc_env.cmd`" >nul && echo !PY!& echo !PYW!& echo !JARVIS_ROOT!"
+if ($LASTEXITCODE -ne 0 -or -not $envLines) {
+    throw "Python 3.10+ 가 필요합니다. run_install.bat 을 먼저 실행하세요."
+}
+$py, $pyw, $jarvisRoot = @($envLines | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne $null })
+if (-not $py -or -not (Test-Path $py)) {
+    throw "Python 실행 파일을 찾지 못했습니다. run_install.bat 을 먼저 실행하세요."
+}
+if (-not $pyw -or -not (Test-Path $pyw)) { $pyw = $py }
+if ($jarvisRoot) { $env:JARVIS_ROOT = $jarvisRoot }
 
 $check = & $py (Join-Path $PSScriptRoot "blog_single_instance.py") --check 2>$null
 if ($LASTEXITCODE -eq 0) {

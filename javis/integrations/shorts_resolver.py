@@ -25,11 +25,14 @@ def _ai_factory_root() -> Path:
         if cfg_path.is_file():
             media = json.loads(cfg_path.read_text(encoding="utf-8")).get("media") or {}
             p = (media.get("ai_factory_root") or "").strip()
-            if p:
+            if p and Path(p).is_dir():
                 return Path(p)
     except Exception:
         pass
-    return Path(r"D:\@code\ai factory")
+    sibling = _ROOT.parent.parent / "ai factory"
+    if sibling.is_dir():
+        return sibling
+    return Path()
 
 
 def _slug(keyword: str) -> str:

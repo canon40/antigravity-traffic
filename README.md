@@ -27,12 +27,33 @@ login2/
 
 ---
 
-## 실행 방법 (PC 로컬)
+### Windows 설치파일 (다른 PC · Python 불필요)
+
+이 PC에서 한 번 빌드한 뒤 설치 EXE만 복사합니다.
 
 ```bat
-run_install.bat   :: 최초 1회
+build_exe.bat
+```
+
+- `dist\PermacoatSEOHub_설치.exe` — 다른 PC에서 실행하면 `%LOCALAPPDATA%\PermacoatSEOHub`에 풀리고 바로 브라우저가 열립니다.
+- 바탕화면·시작 메뉴에 바로가기가 생깁니다.
+- 설정은 `%LOCALAPPDATA%\PermacoatSEOHub\.env` 에 넣습니다.
+
+### 소스 폴더로 실행할 때
+
+```bat
+run_install.bat   :: 최초 1회 (타 PC 포함)
 run.bat           :: http://127.0.0.1:5000
 ```
+
+### 다른 PC에 복사할 때
+
+1. 이 폴더를 복사합니다. **`.venv` 는 복사하지 마세요.** (다른 PC의 Python과 맞지 않습니다. `run_install.bat`이 새로 만듭니다.)
+2. Python **3.10+** 를 설치하고 **Add python.exe to PATH** 를 켭니다.
+3. `.env.example` 을 `.env` 로 복사한 뒤 API 키를 넣습니다. (`run_install.bat`이 `.env`가 없으면 복사해 줍니다.)
+4. `run_install.bat` → `run.bat`
+
+이 저장소에 `javis/` 가 있으면 그걸 씁니다. 외부 JARVIS만 쓸 때는 `.env`에 `JARVIS_ROOT=` 를 지정하세요.
 
 | BAT | 용도 |
 |-----|------|
@@ -55,4 +76,4 @@ run.bat           :: http://127.0.0.1:5000
 ## 삭제된 것 (레거시)
 
 Autoblog GUI, 숏츠 팩토리, Playwright 블로그 발행, 모바일 앱, 영상 스튜디오 등은 이 저장소에서 제거했습니다.  
-JARVIS 전체 기능은 `D:\@code\javis` 저장소를 사용하세요.
+JARVIS 전체 기능은 이 폴더의 `javis/` 또는 `JARVIS_ROOT` 경로를 사용하세요.

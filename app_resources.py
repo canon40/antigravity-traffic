@@ -3,6 +3,7 @@ import json
 import os
 
 from hub_runtime import uses_ephemeral_disk
+from hub_paths import writable_root
 
 EMBEDDED = {
     "store_name": "나눔랩",
@@ -21,16 +22,18 @@ EMBEDDED = {
 
 
 def get_storage_dir():
-    """쓰기 가능한 앱 저장소 (클라우드: /tmp, Android: FLET_APP_STORAGE_DATA)."""
+    """쓰기 가능한 앱 저장소 (클라우드: /tmp, EXE: %LOCALAPPDATA%, 소스: 프로젝트 폴더)."""
     if uses_ephemeral_disk():
         data = "/tmp/anty-traffic"
         os.makedirs(data, exist_ok=True)
         return data
-    data = os.environ.get("FLET_APP_STORAGE_DATA")
+    data = os.environ.get("FLET_APP_STORAGE_DATA") or os.environ.get("HUB_HOME")
     if data:
         os.makedirs(data, exist_ok=True)
         return data
-    return os.getcwd()
+    path = str(writable_root())
+    os.makedirs(path, exist_ok=True)
+    return path
 
 
 def _read_json(path):

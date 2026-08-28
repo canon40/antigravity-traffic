@@ -8,7 +8,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-_JARVIS_ROOT = Path(os.environ.get("JARVIS_ROOT", r"D:\@code\javis"))
+from local_paths import resolve_jarvis_root
+
+_JARVIS_ROOT = resolve_jarvis_root()
 
 
 def _import_jarvis_supabase():

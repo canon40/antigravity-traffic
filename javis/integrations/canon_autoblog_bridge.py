@@ -12,7 +12,7 @@ from typing import Any, Callable
 from urllib import error, request
 
 _ROOT = Path(__file__).resolve().parent.parent
-_DEFAULT_PROJECT = Path(r"D:\@code\antigravity\blogauto\login2")
+_DEFAULT_PROJECT = _ROOT.parent
 _CFG = _ROOT / "config" / "blog_automation.json"
 
 
@@ -29,6 +29,11 @@ def _load_canon_cfg() -> dict[str, Any]:
     env_path = os.environ.get("CANON_AUTOBLOG_PATH", "").strip()
     if env_path:
         base["project_path"] = env_path
+    project = Path(str(base.get("project_path") or "").strip() or _DEFAULT_PROJECT)
+    if not (project / "blog_main.py").is_file() and not (project / "app.py").is_file():
+        base["project_path"] = str(_DEFAULT_PROJECT)
+    else:
+        base["project_path"] = str(project.resolve())
     env_url = os.environ.get("CANON_AUTOBLOG_URL", "").strip()
     if env_url:
         base["gui_url"] = env_url
@@ -80,13 +85,12 @@ def _launch_gui(project_path: Path, on_status: Callable[[str], None] | None = No
     emit = on_status or (lambda _m: None)
     venv_py = project_path / ".venv" / "Scripts" / "python.exe"
     env_py = (os.environ.get("CANON_AUTOBLOG_PY") or "").strip()
-    fallback_py = r"C:\Users\hymin\AppData\Local\Python\bin\python.exe"
     py_candidates = [
         str(venv_py),
         env_py,
-        fallback_py,
         sys.executable,
         "python",
+        "py",
     ]
     # 일부 Windows venv는 pythonw.exe 런처가 깨져 팝업 오류를 띄울 수 있어
     # GUI 자동 실행도 python.exe 기준으로만 실행한다.

@@ -15,16 +15,15 @@ _ROOT = Path(__file__).resolve().parent
 
 
 def resolve_jarvis_root() -> Path:
+    from local_paths import resolve_jarvis_root as _base
+
+    root = _base()
+    if (root / "integrations" / "blog_auto_pipeline.py").is_file():
+        return root
     bundled = _ROOT / "javis"
-    external = Path(os.environ.get("JARVIS_ROOT", r"D:\@code\javis"))
-    for candidate in (external, bundled):
-        if (candidate / "integrations" / "blog_auto_pipeline.py").is_file():
-            return candidate.resolve()
-    if external.is_dir():
-        return external.resolve()
-    if bundled.is_dir():
+    if (bundled / "integrations" / "blog_auto_pipeline.py").is_file():
         return bundled.resolve()
-    return external
+    return root
 
 
 def jarvis_pipeline_available() -> bool:
@@ -37,8 +36,14 @@ def _ensure_jarvis_on_path() -> bool:
     if not jarvis_pipeline_available():
         return False
     root_s = str(root)
-    if root_s not in sys.path:
-        sys.path.insert(0, root_s)
+    proj = str(_ROOT)
+    if proj not in sys.path:
+        sys.path.insert(0, proj)
+    if root_s == proj:
+        return True
+    if root_s in sys.path:
+        sys.path.remove(root_s)
+    sys.path.insert(sys.path.index(proj) + 1, root_s)
     return True
 
 
@@ -129,7 +134,7 @@ def run_jarvis_pipeline(
 
         import integrations.blog_auto_pipeline as blog_auto_pipeline
 
-        # Streamlit 패널과 동일 — 장시간 실행 중에도 D:\@code\javis 수정분 반영.
+        # Streamlit 패널과 동일 — 장시간 실행 중에도 JARVIS 수정분 반영.
         blog_auto_pipeline = importlib.reload(blog_auto_pipeline)
         format_failure_summary_ko = blog_auto_pipeline.format_failure_summary_ko
         run_blog_auto = blog_auto_pipeline.run_blog_auto

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "jarvis_root_hint": "D:\\@code\\javis",
+  "jarvis_root_hint": "javis",
   "jarvis_remote": "https://github.com/FatihMakes/Mark-XXXIX.git",
-  "traffic_count": 13,
+  "traffic_count": 14,
   "javis_count": 101,
   "programs": [
     {
@@ -14,6 +14,17 @@
       "category": "traffic",
       "description": "순위 추적·SEO·블로그 PWA 대시보드",
       "icon": "fa-gauge-high"
+    },
+    {
+      "id": "traffic_javis_connect",
+      "name": "JARVIS 클라우드 연동",
+      "workspace": "traffic",
+      "source": "local",
+      "launcher": "run_javis_connect.bat",
+      "category": "ops",
+      "description": "Vercel·JARVIS 연동 점검 (cloud_connect)",
+      "icon": "fa-cloud",
+      "cloud_action": "cloud_connect"
     },
     {
       "id": "traffic_blog_post",

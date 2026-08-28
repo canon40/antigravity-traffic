@@ -10,11 +10,19 @@ except ImportError:
         return False
 
 # .env에서 환경변수 로드 (개인 PC용). Vercel·Cloudtype은 대시보드 env만 사용.
+# cwd가 프로젝트 루트가 아니어도 동작하도록 파일 위치 기준 경로를 쓴다.
 if not is_cloud_hub():
-    load_dotenv()
-    _javis_env = os.environ.get("JARVIS_ROOT", r"D:\@code\javis")
-    _javis_dotenv = os.path.join(_javis_env, ".env")
-    if os.path.isfile(_javis_dotenv):
+    try:
+        from local_paths import resolve_jarvis_root
+        from hub_paths import writable_root
+
+        load_dotenv(writable_root() / ".env")
+        _javis_env = str(resolve_jarvis_root())
+    except Exception:
+        load_dotenv()
+        _javis_env = os.environ.get("JARVIS_ROOT", "")
+    _javis_dotenv = os.path.join(_javis_env, ".env") if _javis_env else ""
+    if _javis_dotenv and os.path.isfile(_javis_dotenv):
         load_dotenv(_javis_dotenv, override=False)
 else:
     _javis_env = os.environ.get("JARVIS_ROOT", "")
@@ -26,8 +34,12 @@ def _apply_jarvis_claude_fable() -> None:
         return
     import sys
 
-    if _javis_env not in sys.path:
-        sys.path.insert(0, _javis_env)
+    hub_root = os.path.dirname(os.path.abspath(__file__))
+    if hub_root not in sys.path:
+        sys.path.insert(0, hub_root)
+    if _javis_env in sys.path:
+        sys.path.remove(_javis_env)
+    sys.path.insert(sys.path.index(hub_root) + 1, _javis_env)
     try:
         from pathlib import Path
 

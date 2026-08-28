@@ -13,6 +13,12 @@ from hub_runtime import is_cloud_hub, is_cron_mode, uses_ephemeral_disk
 HISTORY_HEADERS = ["날짜", "키워드", "스토어명", "순위", "이전순위", "변동", "작업유형", "상세"]
 
 _BUNDLE_DIR = os.path.dirname(os.path.abspath(__file__))
+try:
+    from hub_paths import resource_root
+
+    _BUNDLE_DIR = str(resource_root())
+except Exception:
+    pass
 _DEFAULT_CONFIG_PATH = os.path.join(_BUNDLE_DIR, "config.defaults.json")
 
 # Android Chrome UA — 모바일 앱·실기기에서 네이버 응답 안정화
@@ -21,11 +27,21 @@ MOBILE_UA = (
     "(KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36"
 )
 
+RANKS_PER_PAGE = 40
+NAVER_API_MAX_START = 1000
+MAX_SCAN_DEPTH = 10000
+NOT_FOUND_RANK = 10001
+_OVERVIEW_PATH = os.path.join(_BUNDLE_DIR, "data", "rank_latest_summary.json")
+
 _NAVER_OPENAPI_URL = "https://openapi.naver.com/v1/search/shop.json"
 _SHOPPING_SESSION: requests.Session | None = None
 
 
 def _naver_api_credentials() -> tuple[str | None, str | None]:
+    try:
+        import config as _hub_config  # noqa: F401 — .env 로드
+    except Exception:
+        pass
     cid = (
         os.environ.get("NAVER_CLIENT_ID", "").strip()
         or os.environ.get("NAVER_SEARCH_CLIENT_ID", "").strip()
@@ -353,6 +369,326 @@ def get_last_rank(keyword, store_name):
     return None
 
 
+def normalize_rank(rank):
+    if rank is None or rank == "" or rank == "-":
+        return None
+    try:
+        value = int(rank)
+    except (TypeError, ValueError):
+        return None
+    if value >= NOT_FOUND_RANK or value == 999:
+        return None
+    if value < 1:
+        return None
+    return value
+
+
+def is_not_found_rank(rank) -> bool:
+    if rank is None:
+        return True
+    try:
+        value = int(rank)
+    except (TypeError, ValueError):
+        return True
+    return value >= NOT_FOUND_RANK or value == 999
+
+
+def is_ranked(rank, threshold: int = 100) -> bool:
+    real = normalize_rank(rank)
+    return real is not None and real <= int(threshold or 100)
+
+
+def format_rank_label(rank, threshold: int = 100, scan_depth: int | None = None) -> str:
+    real = normalize_rank(rank)
+    depth = int(scan_depth or NAVER_API_MAX_START)
+    if real is None:
+        if scan_depth and depth > NAVER_API_MAX_START:
+            return f"{depth}위까지 탐색·미노출"
+        return f"{depth}위까지 탐색·미노출 (API 한계)" if depth >= NAVER_API_MAX_START else "미노출"
+    if 1 <= real <= int(threshold or 100):
+        return f"{real}위"
+    return f"{real}위 (100위 밖)"
+
+
+def api_scan_max_pages(config=None) -> int:
+    config = config or {}
+    return max(1, int(config.get("rank_scan_max_pages") or config.get("serverless_max_pages") or 25))
+
+
+def rank_scan_max_pages(config=None) -> int:
+    return api_scan_max_pages(config)
+
+
+def deep_scan_max_pages(config=None) -> int:
+    config = config or {}
+    return max(api_scan_max_pages(config), int(config.get("deep_scan_max_pages") or 250))
+
+
+def rank_depth_limit(max_pages, config=None, *, api_only: bool = False) -> int:
+    pages = int(max_pages or 0) or api_scan_max_pages(config if isinstance(config, dict) else {})
+    cap = NAVER_API_MAX_START if api_only else MAX_SCAN_DEPTH
+    return min(max(pages, 1) * RANKS_PER_PAGE, cap)
+
+
+def rank_scan_limits(config=None) -> dict:
+    config = config or {}
+    on_cloud = is_cloud_hub()
+    deep_on = bool(config.get("deep_scan_enabled", True)) and not on_cloud
+    api_depth = NAVER_API_MAX_START
+    return {
+        "api_max_rank": api_depth,
+        "deep_max_rank": MAX_SCAN_DEPTH,
+        "api_depth": api_depth,
+        "on_cloud": on_cloud,
+        "deep_available": deep_on,
+    }
+
+
+def auto_deep_after_api(config=None, *, unlimited: bool = False) -> bool:
+    config = config or {}
+    if not config.get("auto_deep_after_api", True):
+        return False
+    if unlimited:
+        return True
+    return not is_cloud_hub() and bool(config.get("deep_scan_enabled", True))
+
+
+def _keyword_entries(config) -> list[dict]:
+    store = (config or {}).get("store_name") or "나눔랩"
+    seen: set[str] = set()
+    out: list[dict] = []
+    for src in list((config or {}).get("priority_keywords") or []) + list((config or {}).get("keywords") or []):
+        if isinstance(src, str):
+            kw, pid, st = src.strip(), "", store
+        else:
+            kw = str(src.get("keyword") or "").strip()
+            pid = str(src.get("product_id") or "").strip()
+            st = src.get("store_name") or store
+        if not kw or kw in seen:
+            continue
+        seen.add(kw)
+        out.append({"keyword": kw, "store_name": st, "product_id": pid})
+    return out
+
+
+def _product_name_for(config, product_id) -> str:
+    pid = str(product_id or "").strip()
+    for product in (config or {}).get("products") or []:
+        if str(product.get("id") or "") == pid:
+            return product.get("name") or pid
+    return pid
+
+
+def get_keyword_rank_summary(config=None) -> list[dict]:
+    config = config or load_config()
+    threshold = int(config.get("traffic_rank_threshold") or 100)
+    items = []
+    for entry in _keyword_entries(config):
+        last = get_last_rank(entry["keyword"], entry["store_name"])
+        ranked = is_ranked(last, threshold)
+        real = normalize_rank(last)
+        if real is None:
+            bucket, label = "unranked", "미진입"
+        elif ranked:
+            bucket, label = "ranked", f"{real}위"
+        else:
+            bucket, label = "unranked", f"{real}위 (100위 밖)"
+        items.append({
+            "keyword": entry["keyword"],
+            "store_name": entry["store_name"],
+            "product_id": entry.get("product_id"),
+            "product_name": _product_name_for(config, entry.get("product_id")),
+            "last_rank": last,
+            "bucket": bucket,
+            "status_label": label,
+        })
+    return items
+
+
+def split_keywords_by_rank(config=None) -> tuple[list[dict], list[dict]]:
+    """미진입(boost) / 100위 이내(maintain) 키워드 분리."""
+    config = config or load_config()
+    summary = get_keyword_rank_summary(config)
+    unranked = [s for s in summary if s.get("bucket") != "ranked"]
+    ranked = [s for s in summary if s.get("bucket") == "ranked"]
+    return unranked, ranked
+
+
+def _product_url_for(config, product_id) -> str:
+    pid = str(product_id or "").strip()
+    if not pid:
+        return ""
+    for product in (config or {}).get("products") or []:
+        if not isinstance(product, dict):
+            continue
+        if str(product.get("id") or "").strip() == pid:
+            return str(product.get("url") or "").strip()
+    for row in (config or {}).get("product_listings") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("id") or row.get("product_id") or "").strip() == pid:
+            url = str(row.get("url") or "").strip()
+            if url:
+                return url
+    for item in (config or {}).get("priority_keywords") or []:
+        if isinstance(item, dict) and str(item.get("product_id") or "").strip() == pid:
+            url = str(item.get("url") or "").strip()
+            if url:
+                return url
+    return ""
+
+
+def pick_traffic_target(config=None, state=None) -> dict:
+    """미진입 키워드 상품 URL 우선, 없으면 순위 유지. referer는 쇼핑 검색."""
+    config = config or load_config()
+    state = state or {}
+    unranked, ranked = split_keywords_by_rank(config)
+    pool = unranked or ranked
+    mode = "boost" if unranked else "maintain"
+    n = len(pool)
+    idx = int(state.get("traffic_target_index") or 0) % n if n else 0
+    item = pool[idx] if n else {}
+    url = _product_url_for(config, item.get("product_id"))
+    if not url:
+        for product in config.get("products") or []:
+            if isinstance(product, dict) and (product.get("url") or "").strip():
+                url = str(product.get("url")).strip()
+                break
+    if not url:
+        store = str(config.get("store_name") or "nanumlab").replace(" ", "")
+        url = f"https://smartstore.naver.com/{store}"
+    keyword = str(item.get("keyword") or "").strip()
+    referer = _shopping_search_url(keyword) if keyword else "https://m.naver.com/"
+    return {
+        "url": url,
+        "keyword": keyword,
+        "product_name": item.get("product_name") or _product_name_for(config, item.get("product_id")),
+        "product_id": item.get("product_id"),
+        "mode": mode,
+        "referer_url": referer,
+        "unranked_count": len(unranked),
+        "ranked_count": len(ranked),
+        "next_index": (idx + 1) % n if n else 0,
+    }
+
+
+def build_rank_overview(results: list[dict] | None, *, threshold: int = 100) -> dict:
+    rows = results or []
+    total = len(rows)
+    ranked_top100 = ranked_top50 = ranked_top10 = outside = not_found = api_errors = 0
+    top100_keywords = []
+    work_queue = []
+    scan_depth = NAVER_API_MAX_START
+    for row in rows:
+        scan_depth = max(scan_depth, int(row.get("scan_depth") or NAVER_API_MAX_START))
+        status = row.get("status") or ""
+        real = normalize_rank(row.get("rank"))
+        if status in ("error", "timeout", "connection", "api_error"):
+            api_errors += 1
+        if real is None:
+            not_found += 1
+            work_queue.append({**row, "bucket": "boost"})
+            continue
+        if real <= 10:
+            ranked_top10 += 1
+        if real <= 50:
+            ranked_top50 += 1
+        if real <= threshold:
+            ranked_top100 += 1
+            top100_keywords.append({
+                "keyword": row.get("keyword"),
+                "rank": real,
+                "product_name": row.get("product_name"),
+                "product_id": row.get("product_id"),
+            })
+        else:
+            outside += 1
+            work_queue.append({**row, "bucket": "boost"})
+    unranked = total - ranked_top100
+    return {
+        "total": total,
+        "scanned": total,
+        "ranked_top100": ranked_top100,
+        "ranked_top50": ranked_top50,
+        "ranked_top10": ranked_top10,
+        "outside_top100": outside,
+        "not_found": not_found,
+        "api_errors": api_errors,
+        "unranked": unranked,
+        "progress_pct": round(100 * ranked_top100 / total, 1) if total else 0,
+        "threshold": threshold,
+        "scan_depth": scan_depth,
+        "scanned_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "top100_keywords": sorted(top100_keywords, key=lambda x: x["rank"] or 9999),
+        "work_queue": work_queue,
+    }
+
+
+def save_rank_overview(results: list[dict], report_paths: dict | None = None) -> dict:
+    overview = build_rank_overview(results)
+    if report_paths:
+        overview["report_csv"] = str(report_paths.get("csv") or "")
+        overview["report_txt"] = str(report_paths.get("txt") or "")
+    parent = os.path.dirname(_OVERVIEW_PATH)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(_OVERVIEW_PATH, "w", encoding="utf-8") as f:
+        json.dump(overview, f, ensure_ascii=False, indent=2)
+    return overview
+
+
+def load_rank_overview() -> dict:
+    if not os.path.isfile(_OVERVIEW_PATH):
+        return {}
+    try:
+        with open(_OVERVIEW_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def build_workflow_status(config=None, hub_state=None, kw_summary=None, rank_overview=None) -> dict:
+    config = config or load_config()
+    limits = rank_scan_limits(config)
+    summary = kw_summary if kw_summary is not None else get_keyword_rank_summary(config)
+    overview = rank_overview if rank_overview is not None else load_rank_overview()
+    ranked = sum(1 for s in summary if s.get("bucket") == "ranked")
+    unranked = max(0, len(summary) - ranked)
+    scanned = bool(overview.get("scanned_at"))
+    steps = [
+        {
+            "title": "순위 조회",
+            "detail": f"네이버 API 최대 {limits['api_max_rank']}위",
+            "status": "done" if scanned else "idle",
+        },
+        {
+            "title": "분류",
+            "detail": f"진입 {ranked} · 미진입 {unranked}",
+            "status": "done" if summary else "idle",
+        },
+        {
+            "title": "미진입 boost",
+            "detail": "24h 트래픽·SEO 집중" if unranked else "대상 없음",
+            "status": "active" if unranked else "done",
+        },
+        {
+            "title": "진입 maintain",
+            "detail": f"{ranked}개 키워드 유지" if ranked else "아직 진입 키워드 없음",
+            "status": "active" if ranked else "idle",
+        },
+    ]
+    hint = ""
+    if unranked:
+        hint = f"미진입 {unranked}개 — 로컬은 run_rank_boost.bat, 클라우드는 24h 트래픽"
+    return {
+        "steps": steps,
+        "scan_depth": overview.get("scan_depth") or limits["api_max_rank"],
+        "boost_hint": hint,
+        "rank_limits": limits,
+    }
+
+
 def append_history(keyword, store_name, rank, prev_rank, task_type, detail):
     if prev_rank is None:
         change = "-"
@@ -477,7 +813,7 @@ def get_all_product_rankings(keyword, product_map, logger=None, max_pages=13):
         return results, str(e)
 
 
-def check_product_rank(keyword, product_id, logger=None, max_pages=13):
+def check_product_rank(keyword, product_id, logger=None, max_pages=13, config=None, use_deep=False):
     """
     특정 스마트스토어 상품 ID의 쇼핑 검색 노출 순위.
     반환: (순위 또는 None, 상태) — 상태는 None|blocked|not_found|error
@@ -517,6 +853,23 @@ def check_product_rank(keyword, product_id, logger=None, max_pages=13):
             time.sleep(1.0 if is_cloud_hub() else 0.5)
 
         log(f"⚠️ 상품 {product_id} {cumulative_rank}위 이후에도 미발견")
+        if use_deep and not is_cloud_hub():
+            try:
+                from rank_scan_deep import check_product_rank_deep
+
+                api_pages = api_scan_max_pages(config or {})
+                deep_rank = check_product_rank_deep(
+                    keyword,
+                    product_id,
+                    max_pages=max_pages,
+                    start_page=api_pages + 1,
+                    rank_offset=api_pages * RANKS_PER_PAGE,
+                    logger=logger,
+                )
+                if deep_rank:
+                    return deep_rank, None
+            except Exception as exc:
+                log(f"   ⚠️ 딥스캔 생략: {exc}")
         return None, "not_found"
     except Exception as e:
         log(f"❌ 상품 순위 조회 실패: {e}")

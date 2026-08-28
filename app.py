@@ -47,7 +47,9 @@ from hub_accounts import (
     sync_accounts_keywords_to_config,
 )
 
-_VT_ROOT = Path(__file__).resolve().parent / "vercel_traffic"
+from hub_paths import resource_root
+
+_VT_ROOT = resource_root() / "vercel_traffic"
 if _VT_ROOT.is_dir() and str(_VT_ROOT) not in sys.path:
     sys.path.insert(0, str(_VT_ROOT))
 try:
@@ -62,8 +64,12 @@ except ImportError:
     pick_traffic_url = None
     traffic_pool_summary = None
 
-_ROOT = Path(__file__).resolve().parent
-app = Flask(__name__)
+_ROOT = resource_root()
+app = Flask(
+    __name__,
+    template_folder=str(_ROOT / "templates"),
+    static_folder=str(_ROOT / "static"),
+)
 
 try:
     from blog_studio_web import _drain_file_triggers, register_blog_routes

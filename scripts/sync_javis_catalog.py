@@ -11,7 +11,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-JARVIS_ROOT = Path(os.environ.get("JARVIS_ROOT", r"D:\@code\javis"))
+sys.path.insert(0, str(ROOT))
+from local_paths import resolve_jarvis_root as _resolve_jarvis_root
+
+JARVIS_ROOT = _resolve_jarvis_root()
 OUT = ROOT / "data" / "programs_catalog.json"
 
 ICON_BY_CAT = {
@@ -178,7 +181,7 @@ def _pick_jarvis_root(*, bundled_only: bool = False) -> Path:
     bundled = ROOT / "javis"
     if bundled_only:
         return bundled
-    external = Path(os.environ.get("JARVIS_ROOT", r"D:\@code\javis"))
+    external = _resolve_jarvis_root()
     bundled_count = len(list(bundled.glob("run_*.bat"))) if bundled.is_dir() else 0
     external_count = len(list(external.glob("run_*.bat"))) if external.is_dir() else 0
     if bundled_count > 0:
@@ -209,7 +212,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument(
         "--bundled-only",
         action="store_true",
-        help="javis/ 서브모듈만 스캔 (Git·배포용 — 외부 D:\\ 경로 제외)",
+        help="javis/ 서브모듈만 스캔 (Git·배포용 — 외부 JARVIS_ROOT 제외)",
     )
     args = p.parse_args(argv)
 
