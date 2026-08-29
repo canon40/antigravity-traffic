@@ -1,34 +1,21 @@
 {
   "target": 5,
-  "built_at": "2026-08-29 14:21:46",
+  "built_at": "2026-08-29 22:35:21",
   "total": 145,
   "counts": {
-    "strike": 3,
+    "strike": 2,
     "near": 1,
-    "mid": 5,
-    "long": 129,
-    "locked": 7
+    "mid": 1,
+    "long": 135,
+    "locked": 6
   },
-  "in_target": 7,
+  "in_target": 6,
   "queue": [
     {
       "keyword": "리빙코트 처음 사용법",
       "store_name": "나눔랩",
       "product_id": "10713170202",
       "product_name": "듀라코트 리빙코트",
-      "rank": 7,
-      "rank_label": "7위",
-      "gap": 2,
-      "tier": "strike",
-      "tier_label": "즉시 공략",
-      "action": "집중 트래픽 + 상품명·태그 정밀 교정",
-      "priority": 2.0
-    },
-    {
-      "keyword": "워터스팟방지",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
       "rank": 7,
       "rank_label": "7위",
       "gap": 2,
@@ -55,78 +42,26 @@
       "store_name": "나눔랩",
       "product_id": "10713170202",
       "product_name": "듀라코트 리빙코트",
-      "rank": 29,
-      "rank_label": "29위",
-      "gap": 24,
+      "rank": 18,
+      "rank_label": "18위",
+      "gap": 13,
       "tier": "near",
       "tier_label": "단기 공략",
       "action": "트래픽 + 블로그 백링크 2~3건",
-      "priority": 24.0
-    },
-    {
-      "keyword": "9H 바이크코팅",
-      "store_name": "나눔랩",
-      "product_id": "12639296730",
-      "product_name": "퍼마코트 바이크",
-      "rank": 39,
-      "rank_label": "39위",
-      "gap": 34,
-      "tier": "mid",
-      "tier_label": "중기 공략",
-      "action": "블로그 시리즈 + 리뷰 유입",
-      "priority": 34.0
-    },
-    {
-      "keyword": "욕실나노코팅",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": 50,
-      "rank_label": "50위",
-      "gap": 45,
-      "tier": "mid",
-      "tier_label": "중기 공략",
-      "action": "블로그 시리즈 + 리뷰 유입",
-      "priority": 45.0
+      "priority": 13.0
     },
     {
       "keyword": "주방코팅",
       "store_name": "나눔랩",
       "product_id": "10713170202",
       "product_name": "듀라코트 리빙코트",
-      "rank": 54,
-      "rank_label": "54위",
-      "gap": 49,
+      "rank": 31,
+      "rank_label": "31위",
+      "gap": 26,
       "tier": "mid",
       "tier_label": "중기 공략",
       "action": "블로그 시리즈 + 리뷰 유입",
-      "priority": 49.0
-    },
-    {
-      "keyword": "비딩코팅",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": 60,
-      "rank_label": "60위",
-      "gap": 55,
-      "tier": "mid",
-      "tier_label": "중기 공략",
-      "action": "블로그 시리즈 + 리뷰 유입",
-      "priority": 55.0
-    },
-    {
-      "keyword": "욕실코팅",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": 78,
-      "rank_label": "78위",
-      "gap": 73,
-      "tier": "mid",
-      "tier_label": "중기 공략",
-      "action": "블로그 시리즈 + 리뷰 유입",
-      "priority": 73.0
+      "priority": 26.0
     },
     {
       "keyword": "나노코팅",
@@ -166,6 +101,19 @@
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
       "priority": 437.0
+    },
+    {
+      "keyword": "9H 바이크코팅",
+      "store_name": "나눔랩",
+      "product_id": "12639296730",
+      "product_name": "퍼마코트 바이크",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
     },
     {
       "keyword": "9H유리막",
@@ -766,6 +714,19 @@
       "priority": 9999.0
     },
     {
+      "keyword": "비딩코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
+    },
+    {
       "keyword": "샤워부스코팅",
       "store_name": "나눔랩",
       "product_id": "10713170202",
@@ -1143,10 +1104,49 @@
       "priority": 9999.0
     },
     {
+      "keyword": "욕실나노코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202",
+      "product_name": "듀라코트 리빙코트",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
+    },
+    {
+      "keyword": "욕실코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202",
+      "product_name": "듀라코트 리빙코트",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
+    },
+    {
       "keyword": "욕실코팅제",
       "store_name": "나눔랩",
       "product_id": "10713170202",
       "product_name": "듀라코트 리빙코트",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
+    },
+    {
+      "keyword": "워터스팟방지",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
       "rank": null,
       "rank_label": "1000위까지 탐색·미노출 (API 한계)",
       "gap": null,
@@ -1716,6 +1716,19 @@
     },
     {
       "keyword": "퍼마코트 직접 해봤어요",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
+    },
+    {
+      "keyword": "퍼마코트 퀵",
       "store_name": "나눔랩",
       "product_id": "12809532969",
       "product_name": "퍼마코트 자동차",
@@ -1821,19 +1834,6 @@
       "priority": 2.0
     },
     {
-      "keyword": "워터스팟방지",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": 7,
-      "rank_label": "7위",
-      "gap": 2,
-      "tier": "strike",
-      "tier_label": "즉시 공략",
-      "action": "집중 트래픽 + 상품명·태그 정밀 교정",
-      "priority": 2.0
-    },
-    {
       "keyword": "리빙코트",
       "store_name": "나눔랩",
       "product_id": "10713170202",
@@ -1851,78 +1851,26 @@
       "store_name": "나눔랩",
       "product_id": "10713170202",
       "product_name": "듀라코트 리빙코트",
-      "rank": 29,
-      "rank_label": "29위",
-      "gap": 24,
+      "rank": 18,
+      "rank_label": "18위",
+      "gap": 13,
       "tier": "near",
       "tier_label": "단기 공략",
       "action": "트래픽 + 블로그 백링크 2~3건",
-      "priority": 24.0
-    },
-    {
-      "keyword": "9H 바이크코팅",
-      "store_name": "나눔랩",
-      "product_id": "12639296730",
-      "product_name": "퍼마코트 바이크",
-      "rank": 39,
-      "rank_label": "39위",
-      "gap": 34,
-      "tier": "mid",
-      "tier_label": "중기 공략",
-      "action": "블로그 시리즈 + 리뷰 유입",
-      "priority": 34.0
-    },
-    {
-      "keyword": "욕실나노코팅",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": 50,
-      "rank_label": "50위",
-      "gap": 45,
-      "tier": "mid",
-      "tier_label": "중기 공략",
-      "action": "블로그 시리즈 + 리뷰 유입",
-      "priority": 45.0
+      "priority": 13.0
     },
     {
       "keyword": "주방코팅",
       "store_name": "나눔랩",
       "product_id": "10713170202",
       "product_name": "듀라코트 리빙코트",
-      "rank": 54,
-      "rank_label": "54위",
-      "gap": 49,
+      "rank": 31,
+      "rank_label": "31위",
+      "gap": 26,
       "tier": "mid",
       "tier_label": "중기 공략",
       "action": "블로그 시리즈 + 리뷰 유입",
-      "priority": 49.0
-    },
-    {
-      "keyword": "비딩코팅",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": 60,
-      "rank_label": "60위",
-      "gap": 55,
-      "tier": "mid",
-      "tier_label": "중기 공략",
-      "action": "블로그 시리즈 + 리뷰 유입",
-      "priority": 55.0
-    },
-    {
-      "keyword": "욕실코팅",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": 78,
-      "rank_label": "78위",
-      "gap": 73,
-      "tier": "mid",
-      "tier_label": "중기 공략",
-      "action": "블로그 시리즈 + 리뷰 유입",
-      "priority": 73.0
+      "priority": 26.0
     },
     {
       "keyword": "나노코팅",
@@ -1962,6 +1910,19 @@
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
       "priority": 437.0
+    },
+    {
+      "keyword": "9H 바이크코팅",
+      "store_name": "나눔랩",
+      "product_id": "12639296730",
+      "product_name": "퍼마코트 바이크",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
     },
     {
       "keyword": "9H유리막",
@@ -2562,6 +2523,19 @@
       "priority": 9999.0
     },
     {
+      "keyword": "비딩코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
+    },
+    {
       "keyword": "샤워부스코팅",
       "store_name": "나눔랩",
       "product_id": "10713170202",
@@ -2939,10 +2913,49 @@
       "priority": 9999.0
     },
     {
+      "keyword": "욕실나노코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202",
+      "product_name": "듀라코트 리빙코트",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
+    },
+    {
+      "keyword": "욕실코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202",
+      "product_name": "듀라코트 리빙코트",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
+    },
+    {
       "keyword": "욕실코팅제",
       "store_name": "나눔랩",
       "product_id": "10713170202",
       "product_name": "듀라코트 리빙코트",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
+    },
+    {
+      "keyword": "워터스팟방지",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
       "rank": null,
       "rank_label": "1000위까지 탐색·미노출 (API 한계)",
       "gap": null,
@@ -3512,6 +3525,19 @@
     },
     {
       "keyword": "퍼마코트 직접 해봤어요",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "priority": 9999.0
+    },
+    {
+      "keyword": "퍼마코트 퀵",
       "store_name": "나눔랩",
       "product_id": "12809532969",
       "product_name": "퍼마코트 자동차",
@@ -3645,19 +3671,6 @@
       "store_name": "나눔랩",
       "product_id": "12809532969",
       "product_name": "퍼마코트 자동차",
-      "rank": 1,
-      "rank_label": "1위",
-      "gap": 0,
-      "tier": "locked",
-      "tier_label": "목표 달성",
-      "action": "유지 트래픽만",
-      "priority": -1.0
-    },
-    {
-      "keyword": "퍼마코트 자동차 코팅제",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
       "rank": 4,
       "rank_label": "4위",
       "gap": 0,
@@ -3667,7 +3680,7 @@
       "priority": -1.0
     },
     {
-      "keyword": "퍼마코트 퀵",
+      "keyword": "퍼마코트 자동차 코팅제",
       "store_name": "나눔랩",
       "product_id": "12809532969",
       "product_name": "퍼마코트 자동차",
