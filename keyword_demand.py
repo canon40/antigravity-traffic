@@ -140,6 +140,12 @@ def discover(
     """시드 검색어를 자동완성으로 확장해 수요순 후보를 만든다."""
     config = config or load_config()
     tokens = brand_tokens_from_config(config)
+    # 검색 의도가 다르다고 판정해 제외한 검색어는 다시 후보로 올리지 않는다.
+    blocked = {
+        str(k).strip().replace(" ", "")
+        for k in (config.get("keyword_blocklist") or [])
+        if str(k).strip()
+    }
 
     def log(message):
         if logger:
@@ -155,6 +161,8 @@ def discover(
                 log(f"   ⚠️ '{seed}' 제안 없음 (차단 또는 결과 없음)")
             for position, text in enumerate(suggestions):
                 if is_brand_keyword(text, tokens):
+                    continue
+                if text.replace(" ", "") in blocked:
                     continue
                 entry = found.get(text)
                 if entry is None:
