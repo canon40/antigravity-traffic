@@ -4,62 +4,26 @@
   "track_interval_minutes": 60,
   "serverless_max_pages": 5,
   "cron_batch_size": 4,
-  "priority_track_limit": 10,
+  "priority_track_limit": 104,
   "traffic_rank_threshold": 100,
-  "seo_auto_apply": true,
+  "rank_scan_max_pages": 25,
+  "deep_scan_max_pages": 250,
+  "deep_scan_enabled": true,
+  "auto_deep_after_api": true,
+  "auto_deep_max_per_run": 8,
   "priority_keywords": [
     {
-      "keyword": "나눔랩 관련 상품 E",
-      "store_name": "나눔랩",
-      "product_id": "12639326305"
-    },
-    {
-      "keyword": "광택",
+      "keyword": "듀라코트 리빙코트",
       "store_name": "나눔랩",
       "product_id": "10713170202"
     },
     {
-      "keyword": "차량관리",
+      "keyword": "가구코팅",
       "store_name": "나눔랩",
       "product_id": "10713170202"
     },
     {
-      "keyword": "자동차코팅",
-      "store_name": "나눔랩",
-      "product_id": "10713170202"
-    },
-    {
-      "keyword": "유리막",
-      "store_name": "나눔랩",
-      "product_id": "10713170202"
-    },
-    {
-      "keyword": "셀프코팅",
-      "store_name": "나눔랩",
-      "product_id": "10713170202"
-    },
-    {
-      "keyword": "나눔랩",
-      "store_name": "나눔랩",
-      "product_id": "10713170202"
-    },
-    {
-      "keyword": "곰팡이억제",
-      "store_name": "나눔랩",
-      "product_id": "10713170202"
-    },
-    {
-      "keyword": "발수코팅",
-      "store_name": "나눔랩",
-      "product_id": "10713170202"
-    },
-    {
-      "keyword": "가구 코팅",
-      "store_name": "나눔랩",
-      "product_id": "10713170202"
-    },
-    {
-      "keyword": "싱크대코팅",
+      "keyword": "욕실코팅",
       "store_name": "나눔랩",
       "product_id": "10713170202"
     },
@@ -69,109 +33,484 @@
       "product_id": "10713170202"
     },
     {
+      "keyword": "곰팡이억제",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "싱크대코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "인조대리석",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "주방코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "아일랜드식탁",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "나노코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "욕실나노코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "샤워부스코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "세면대코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "물때방지",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
       "keyword": "욕실코팅제",
       "store_name": "나눔랩",
       "product_id": "10713170202"
     },
     {
+      "keyword": "입주청소코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "포세린타일",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "주방욕실코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "나노코팅패키지",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "코팅패키지",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "김치국물얼룩",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "기름때제거",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "식탁얼룩방지",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "주방청소",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "연말청소",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "엔지니어드스톤",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "천연대리석코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "가죽소파코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "식탁상판코팅",
+      "store_name": "나눔랩",
+      "product_id": "10713170202"
+    },
+    {
+      "keyword": "퍼마코트 자동차",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "차량용 유리막코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "자동차 디테일링",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "딥글로스",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "시즌오프",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "퍼마코트 퀵",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "자동차 티탄레진",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "건식코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "차량 초발수",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "셀프 유리막 코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "퀵디테일러",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "자동차 유리발수",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "차량 발수코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "물왁스",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "자동차 광택제",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "자동차 초발수",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "비딩코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "쉬팅코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "워터스팟방지",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "자동차 티탄코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "9H유리막",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "경도보호막",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "차량 유리막코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "폴리실라잔",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "자동차 9H코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "도장면보호",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "차량 광택",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "고함량 유리막",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "퍼마코트 바이크",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "바이크 코팅제",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "오토바이 전용 코팅",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "헬멧광택",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
       "keyword": "바이크 디테일링",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "바이크 초발수",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "퍼마코트 퀵 바이크",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "오토바이 셀프세차",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "워터스팟방지",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "비딩코팅",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "바이크 티탄",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "9H 바이크코팅",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "거울광택",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "바이크 유리막",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "오토바이 도장보호",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "바이크 레진",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "세라믹코팅",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "플라스틱코팅",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "백화방지",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "무광코팅",
+      "store_name": "나눔랩",
+      "product_id": "12639296730"
+    },
+    {
+      "keyword": "광택",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "차량관리",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "자동차코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "유리막",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "셀프코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "나눔랩",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "발수코팅",
+      "store_name": "나눔랩",
+      "product_id": "12809532969"
+    },
+    {
+      "keyword": "가구 코팅",
       "store_name": "나눔랩",
       "product_id": "10713170202"
     },
     {
       "keyword": "Permacoat 바이크",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "바이크 발수",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "배기 열 코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "머플러 크롬 코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
-    },
-    {
-      "keyword": "바이크 레진",
-      "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "오토바이 유리막 코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
-    },
-    {
-      "keyword": "바이크 코팅제",
-      "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "셀프 차량 코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "차량 광택 유지",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "전용 건식 관리제",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "발수 복원",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "자동차 유리막 코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "Permacoat 레진",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "Permacoat 티탄",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "Permacoat 퀵",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "퍼마코트 자동차 코팅제",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
-    },
-    {
-      "keyword": "셀프 유리막 코팅",
-      "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "퍼마코트 사용 후기",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
-    },
-    {
-      "keyword": "듀라코트 리빙코트",
-      "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "가구코팅 추천",
@@ -181,17 +520,17 @@
     {
       "keyword": "나눔랩 코팅제",
       "store_name": "나눔랩",
-      "product_id": "12808820913"
+      "product_id": "12809532969"
     },
     {
       "keyword": "유리막코팅제",
       "store_name": "나눔랩",
-      "product_id": "12808820913"
+      "product_id": "12809532969"
     },
     {
       "keyword": "나눔랩 세정제",
       "store_name": "나눔랩",
-      "product_id": "12808787263"
+      "product_id": "12809532969"
     }
   ],
   "products": [
@@ -211,17 +550,17 @@
         "광택",
         "발수코팅"
       ],
-      "seo_updated_at": "2026-06-18 19:50",
+      "seo_updated_at": "2026-08-29 14:02",
       "seo_source": "auto_fix"
     },
     {
       "id": "12639296730",
-      "name": "퍼마코트 자동차 코팅제",
+      "name": "퍼마코트 바이크",
       "url": "https://smartstore.naver.com/nanumlab/products/12639296730",
-      "meta_title": "나눔랩 퍼마코트 자동차 코팅제 퍼마코트 자동차 코팅제",
-      "meta_description": "나눔랩 퍼마코트 자동차 코팅제 — 퍼마코트 자동차 코팅제 추천. 셀프 유리막 코팅으로 광택·발수·오염 방지를 한 번에. 사용법·후기·구매 안내.",
+      "meta_title": "나눔랩 퍼마코트 바이크 바이크 디테일링",
+      "meta_description": "나눔랩 퍼마코트 바이크 — 바이크 디테일링 추천. 셀프 유리막 코팅으로 광택·발수·오염 방지를 한 번에. 사용법·후기·구매 안내.",
       "tags": [
-        "퍼마코트 자동차 코팅제",
+        "바이크 디테일링",
         "나눔랩",
         "셀프코팅",
         "유리막",
@@ -230,140 +569,25 @@
         "광택",
         "발수코팅"
       ],
-      "seo_updated_at": "2026-06-18 19:50",
-      "seo_source": "auto_fix"
-    },
-    {
-      "id": "12634187514",
-      "name": "나눔랩 코팅 상품",
-      "url": "https://smartstore.naver.com/nanumlab/products/12634187514",
-      "meta_title": "나눔랩 나눔랩 코팅 상품 나눔랩 코팅제",
-      "meta_description": "나눔랩 나눔랩 코팅 상품 — 나눔랩 코팅제 추천. 셀프 유리막 코팅으로 광택·발수·오염 방지를 한 번에. 사용법·후기·구매 안내.",
-      "tags": [
-        "나눔랩 코팅제",
-        "나눔랩",
-        "셀프코팅",
-        "유리막",
-        "자동차코팅",
-        "차량관리",
-        "광택",
-        "발수코팅"
-      ],
-      "seo_updated_at": "2026-06-18 19:50",
-      "seo_source": "auto_fix"
-    },
-    {
-      "id": "12808787263",
-      "name": "나눔랩 세정·관리제",
-      "url": "https://smartstore.naver.com/nanumlab/products/12808787263",
-      "meta_title": "나눔랩 나눔랩 세정·관리제 나눔랩 세정제",
-      "meta_description": "나눔랩 나눔랩 세정·관리제 — 나눔랩 세정제 추천. 셀프 유리막 코팅으로 광택·발수·오염 방지를 한 번에. 사용법·후기·구매 안내.",
-      "tags": [
-        "나눔랩 세정제",
-        "나눔랩",
-        "셀프코팅",
-        "유리막",
-        "자동차코팅",
-        "차량관리",
-        "광택",
-        "발수코팅"
-      ],
-      "seo_updated_at": "2026-06-19 18:21",
-      "seo_source": "auto_fix"
-    },
-    {
-      "id": "12808820913",
-      "name": "나눔랩 코팅제 A",
-      "url": "https://smartstore.naver.com/nanumlab/products/12808820913",
-      "meta_title": "나눔랩 나눔랩 코팅제 A 나눔랩 코팅제",
-      "meta_description": "나눔랩 나눔랩 코팅제 A — 나눔랩 코팅제 추천. 셀프 유리막 코팅으로 광택·발수·오염 방지를 한 번에. 사용법·후기·구매 안내.",
-      "tags": [
-        "나눔랩 코팅제",
-        "나눔랩",
-        "셀프코팅",
-        "유리막",
-        "자동차코팅",
-        "차량관리",
-        "광택",
-        "발수코팅"
-      ],
-      "seo_updated_at": "2026-06-19 18:21",
-      "seo_source": "auto_fix"
-    },
-    {
-      "id": "12809519826",
-      "name": "나눔랩 코팅제 B",
-      "url": "https://smartstore.naver.com/nanumlab/products/12809519826",
-      "meta_title": "나눔랩 나눔랩 코팅제 B 나눔랩 코팅제",
-      "meta_description": "나눔랩 나눔랩 코팅제 B — 나눔랩 코팅제 추천. 셀프 유리막 코팅으로 광택·발수·오염 방지를 한 번에. 사용법·후기·구매 안내.",
-      "tags": [
-        "나눔랩 코팅제",
-        "나눔랩",
-        "셀프코팅",
-        "유리막",
-        "자동차코팅",
-        "차량관리",
-        "광택",
-        "발수코팅"
-      ],
-      "seo_updated_at": "2026-06-19 18:21",
+      "seo_updated_at": "2026-08-29 14:02",
       "seo_source": "auto_fix"
     },
     {
       "id": "12809532969",
-      "name": "나눔랩 코팅제 C",
+      "name": "퍼마코트 자동차",
       "url": "https://smartstore.naver.com/nanumlab/products/12809532969",
-      "meta_title": "나눔랩 나눔랩 코팅제 C 나눔랩 코팅제",
-      "meta_description": "나눔랩 나눔랩 코팅제 C — 나눔랩 코팅제 추천. 셀프 유리막 코팅으로 광택·발수·오염 방지를 한 번에. 사용법·후기·구매 안내.",
+      "meta_title": "나눔랩 퍼마코트 자동차 광택",
+      "meta_description": "나눔랩 퍼마코트 자동차 — 광택 추천. 셀프 유리막 코팅으로 광택·발수·오염 방지를 한 번에. 사용법·후기·구매 안내.",
       "tags": [
-        "나눔랩 코팅제",
+        "광택",
         "나눔랩",
         "셀프코팅",
         "유리막",
         "자동차코팅",
         "차량관리",
-        "광택",
         "발수코팅"
       ],
-      "seo_updated_at": "2026-06-19 18:21",
-      "seo_source": "auto_fix"
-    },
-    {
-      "id": "12809541448",
-      "name": "나눔랩 코팅제 D",
-      "url": "https://smartstore.naver.com/nanumlab/products/12809541448",
-      "meta_title": "나눔랩 나눔랩 코팅제 D 나눔랩 코팅제",
-      "meta_description": "나눔랩 나눔랩 코팅제 D — 나눔랩 코팅제 추천. 셀프 유리막 코팅으로 광택·발수·오염 방지를 한 번에. 사용법·후기·구매 안내.",
-      "tags": [
-        "나눔랩 코팅제",
-        "나눔랩",
-        "셀프코팅",
-        "유리막",
-        "자동차코팅",
-        "차량관리",
-        "광택",
-        "발수코팅"
-      ],
-      "seo_updated_at": "2026-06-19 18:21",
-      "seo_source": "auto_fix"
-    },
-    {
-      "id": "12639326305",
-      "name": "나눔랩 관련 상품 E",
-      "url": "https://smartstore.naver.com/nanumlab/products/12639326305",
-      "meta_title": "나눔랩 나눔랩 관련 상품 E 나눔랩 관련 상품 E",
-      "meta_description": "나눔랩 나눔랩 관련 상품 E — 나눔랩 관련 상품 E 추천. 셀프 유리막 코팅으로 광택·발수·오염 방지를 한 번에. 사용법·후기·구매 안내.",
-      "tags": [
-        "나눔랩 관련 상품 E",
-        "나눔랩",
-        "셀프코팅",
-        "유리막",
-        "자동차코팅",
-        "차량관리",
-        "광택",
-        "발수코팅"
-      ],
-      "seo_updated_at": "2026-06-19 18:21",
+      "seo_updated_at": "2026-08-29 14:02",
       "seo_source": "auto_fix"
     }
   ],
@@ -371,12 +595,12 @@
     {
       "keyword": "자동차코팅제",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "셀프 유리막 코팅",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "듀라코트 리빙코트",
@@ -391,25 +615,20 @@
     {
       "keyword": "나눔랩 코팅제",
       "store_name": "나눔랩",
-      "product_id": "12808820913"
+      "product_id": "12809532969"
     },
     {
       "keyword": "유리막코팅제",
       "store_name": "나눔랩",
-      "product_id": "12808820913"
+      "product_id": "12809532969"
     },
     {
       "keyword": "나눔랩 세정제",
       "store_name": "나눔랩",
-      "product_id": "12808787263"
+      "product_id": "12809532969"
     },
     {
       "keyword": "세차 관리제",
-      "store_name": "나눔랩",
-      "product_id": "12808787263"
-    },
-    {
-      "keyword": "나눔랩 코팅제",
       "store_name": "나눔랩",
       "product_id": "12809532969"
     },
@@ -419,34 +638,14 @@
       "product_id": "12809532969"
     },
     {
-      "keyword": "나눔랩 코팅제",
-      "store_name": "나눔랩",
-      "product_id": "12809541448"
-    },
-    {
       "keyword": "셀프 유리막코팅제",
       "store_name": "나눔랩",
-      "product_id": "12809541448"
-    },
-    {
-      "keyword": "나눔랩 코팅제",
-      "store_name": "나눔랩",
-      "product_id": "12809519826"
-    },
-    {
-      "keyword": "유리막코팅제",
-      "store_name": "나눔랩",
-      "product_id": "12809519826"
-    },
-    {
-      "keyword": "나눔랩 코팅제",
-      "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "차량용 유리막코팅",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "리빙코트 처음 사용법",
@@ -526,232 +725,212 @@
     {
       "keyword": "셀프 퍼마코트 순서",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "신차 자동차코팅제",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "유리막코팅 지속 기간",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "퍼마코트 가격 비교",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "퍼마코트 직접 해봤어요",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "자동차코팅제 직접",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "중고차 퍼마코트",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "퍼마코트 사용 후기",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "쉬운 자동차코팅제",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "쉬운 자동차 코팅제 추천",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "유리막코팅 가격 비교",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "효과 자동차 코팅제 추천",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "자동차코팅제 직접 해봤어요",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "유리막코팅 가성비",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
+      "product_id": "12809532969"
     },
     {
       "keyword": "자동차코팅제 가성비",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
-    },
-    {
-      "keyword": "신차 자동차코팅제",
-      "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "중고차 차량코팅제",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "셀프 차 코팅",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "쉬운 차량코팅제",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "유리막코팅제 가격 비교",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
-    },
-    {
-      "keyword": "자동차코팅제 직접",
-      "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "차량코팅제 직접",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
-    },
-    {
-      "keyword": "쉬운 자동차코팅제",
-      "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "신차 차 코팅",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "후기 유리막코팅제",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "차량코팅제 어떤게 좋아요",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "유리막코팅제 브랜드 비교",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
-    },
-    {
-      "keyword": "자동차코팅제 직접 해봤어요",
-      "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "자동차코팅제 효과 좋은",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "유리막코팅제 장마철",
       "store_name": "나눔랩",
-      "product_id": "12634187514"
+      "product_id": "12809532969"
     },
     {
       "keyword": "Permacoat 퀵",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "Permacoat 티탄",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "Permacoat 레진",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "자동차 유리막 코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "발수 복원",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "전용 건식 관리제",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "차량 광택 유지",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "셀프 차량 코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "바이크 코팅제",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "오토바이 유리막 코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "바이크 레진",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "머플러 크롬 코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "배기 열 코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "바이크 발수",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "Permacoat 바이크",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "바이크 디테일링",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12639296730"
     },
     {
       "keyword": "욕실코팅제",
@@ -776,7 +955,7 @@
     {
       "keyword": "발수코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "곰팡이억제",
@@ -786,60 +965,51 @@
     {
       "keyword": "나눔랩",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "셀프코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "유리막",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "자동차코팅",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "차량관리",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "광택",
       "store_name": "나눔랩",
-      "product_id": "10713170202"
+      "product_id": "12809532969"
     },
     {
       "keyword": "퍼마코트 자동차 코팅제",
       "store_name": "나눔랩",
-      "product_id": "12639296730"
-    },
-    {
-      "keyword": "나눔랩 관련 상품 E",
-      "store_name": "나눔랩",
-      "product_id": "12639326305"
+      "product_id": "12809532969"
     }
   ],
-  "product_urls": [
-    "https://smartstore.naver.com/nanumlab/products/10713170202",
-    "https://smartstore.naver.com/nanumlab/products/12639296730",
-    "https://smartstore.naver.com/nanumlab/products/12634187514",
-    "https://smartstore.naver.com/nanumlab/products/12808787263",
-    "https://smartstore.naver.com/nanumlab/products/12808820913",
-    "https://smartstore.naver.com/nanumlab/products/12809519826",
-    "https://smartstore.naver.com/nanumlab/products/12809532969",
-    "https://smartstore.naver.com/nanumlab/products/12809541448",
-    "https://smartstore.naver.com/nanumlab/products/12639326305"
-  ],
+  "product_urls": {
+    "10713170202": "https://smartstore.naver.com/nanumlab/products/10713170202",
+    "12639296730": "https://smartstore.naver.com/nanumlab/products/12639296730",
+    "12809532969": "https://smartstore.naver.com/nanumlab/products/12809532969"
+  },
   "blog_urls": [
     "https://blog.naver.com/hymini1",
     "https://blog.naver.com/selfcoat",
     "https://hymini1.tistory.com/"
   ],
+  "product_mapping_fixed_at": "2026-08-29 10:11:45",
+  "seo_auto_apply": true,
   "blog_seo": {
     "https://blog.naver.com/hymini1": {
       "meta_title": "[직접 써봤어요] 광택 후기 — 네이버 블로그",
@@ -883,5 +1053,130 @@
       "seo_source": "auto_fix",
       "apply_hint": "블로그 관리 → 기본 설정 → 검색·메타 설명에 붙여넣기"
     }
-  }
+  },
+  "focus_keywords": [
+    "리빙코트 처음 사용법",
+    "리빙코트",
+    "퍼마코트 가격 비교",
+    "싱크대코팅",
+    "욕실코팅제"
+  ],
+  "focus_target_rank": 5,
+  "focus_updated_at": "2026-08-29 11:45:02",
+  "product_listings": [
+    {
+      "seller_id": "10662114003",
+      "category": "living",
+      "title": "듀라코트 리빙코트 (가구·욕실·타일)",
+      "url": "https://smartstore.naver.com/nanumlab/products/10713170202",
+      "storefront_id": "10713170202"
+    },
+    {
+      "seller_id": "11756780623",
+      "category": "living",
+      "title": "듀라코트 주방 싱크대·인조대리석",
+      "url": "https://smartstore.naver.com/nanumlab/products/10713170202",
+      "storefront_id": "10713170202"
+    },
+    {
+      "seller_id": "12092617391",
+      "category": "living",
+      "title": "듀라코트 욕실·샤워부스",
+      "url": "https://smartstore.naver.com/nanumlab/products/10713170202",
+      "storefront_id": "10713170202"
+    },
+    {
+      "seller_id": "12549607952",
+      "category": "living",
+      "title": "리빙코트 입주청소 패키지",
+      "url": "https://smartstore.naver.com/nanumlab/products/10713170202",
+      "storefront_id": "10713170202"
+    },
+    {
+      "seller_id": "12788967722",
+      "category": "living",
+      "title": "듀라코트 김치국물·기름때 주방",
+      "url": "https://smartstore.naver.com/nanumlab/products/10713170202",
+      "storefront_id": "10713170202"
+    },
+    {
+      "seller_id": "12751061889",
+      "category": "living",
+      "title": "엔지니어드스톤·대리석·가죽소파",
+      "url": "https://smartstore.naver.com/nanumlab/products/10713170202",
+      "storefront_id": "10713170202"
+    },
+    {
+      "seller_id": "12577296206",
+      "category": "car",
+      "title": "퍼마코트 자동차 디테일링·시즌오프",
+      "url": "https://smartstore.naver.com/nanumlab/products/12809532969",
+      "storefront_id": "12809532969"
+    },
+    {
+      "seller_id": "12578368490",
+      "category": "car",
+      "title": "퍼마코트 퀵·티탄·레진 건식",
+      "url": "https://smartstore.naver.com/nanumlab/products/12809532969",
+      "storefront_id": "12809532969"
+    },
+    {
+      "seller_id": "12655362429",
+      "category": "car",
+      "title": "퀵디테일러·유리발수",
+      "url": "https://smartstore.naver.com/nanumlab/products/12809532969",
+      "storefront_id": "12809532969"
+    },
+    {
+      "seller_id": "12752175192",
+      "category": "car",
+      "title": "퍼마코트 퀵 초발수·비딩·쉬팅",
+      "url": "https://smartstore.naver.com/nanumlab/products/12809532969",
+      "storefront_id": "12809532969"
+    },
+    {
+      "seller_id": "12752188305",
+      "category": "car",
+      "title": "퍼마코트 티탄 9H 딥글로스",
+      "url": "https://smartstore.naver.com/nanumlab/products/12809532969",
+      "storefront_id": "12809532969"
+    },
+    {
+      "seller_id": "12752196803",
+      "category": "car",
+      "title": "퍼마코트 9H 폴리실라잔",
+      "url": "https://smartstore.naver.com/nanumlab/products/12809532969",
+      "storefront_id": "12809532969"
+    },
+    {
+      "seller_id": "12655391634",
+      "category": "bike",
+      "title": "퍼마코트 바이크·헬멧 광택",
+      "url": "https://smartstore.naver.com/nanumlab/products/12639296730",
+      "storefront_id": "12639296730"
+    },
+    {
+      "seller_id": "12751444412",
+      "category": "bike",
+      "title": "퍼마코트 퀵 바이크 초발수",
+      "url": "https://smartstore.naver.com/nanumlab/products/12639296730",
+      "storefront_id": "12639296730"
+    },
+    {
+      "seller_id": "12751477991",
+      "category": "bike",
+      "title": "퍼마코트 티탄 9H 바이크",
+      "url": "https://smartstore.naver.com/nanumlab/products/12639296730",
+      "storefront_id": "12639296730"
+    },
+    {
+      "seller_id": "12751493962",
+      "category": "bike",
+      "title": "퍼마코트 레진 바이크",
+      "url": "https://smartstore.naver.com/nanumlab/products/12639296730",
+      "storefront_id": "12639296730"
+    }
+  ],
+  "store_slug": "nanumlab",
+  "seo_synced_at": "2026-08-29 14:03"
 }

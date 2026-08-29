@@ -538,13 +538,34 @@ def _product_url_for(config, product_id) -> str:
     return ""
 
 
+def focus_pool(config=None, summary=None) -> list[dict]:
+    """``config["focus_keywords"]`` 순서대로 정렬된 키워드 요약.
+
+    목표 순위 근처의 키워드를 집중 공략할 때 쓴다. 미진입 키워드를 새로 띄우는
+    것보다 이미 상위인 키워드를 몇 계단 올리는 편이 훨씬 값싸다.
+    """
+    config = config or {}
+    names = [str(k).strip() for k in (config.get("focus_keywords") or []) if str(k).strip()]
+    if not names:
+        return []
+    summary = summary if summary is not None else get_keyword_rank_summary(config)
+    by_keyword = {str(s.get("keyword") or "").strip(): s for s in summary}
+    return [by_keyword[name] for name in names if name in by_keyword]
+
+
 def pick_traffic_target(config=None, state=None) -> dict:
-    """미진입 키워드 상품 URL 우선, 없으면 순위 유지. referer는 쇼핑 검색."""
+    """집중 공략 목록 우선, 다음 미진입, 마지막이 순위 유지. referer는 쇼핑 검색."""
     config = config or load_config()
     state = state or {}
-    unranked, ranked = split_keywords_by_rank(config)
-    pool = unranked or ranked
-    mode = "boost" if unranked else "maintain"
+    summary = get_keyword_rank_summary(config)
+    unranked = [s for s in summary if s.get("bucket") != "ranked"]
+    ranked = [s for s in summary if s.get("bucket") == "ranked"]
+    focus = focus_pool(config, summary)
+    if focus:
+        pool, mode = focus, "focus"
+    else:
+        pool = unranked or ranked
+        mode = "boost" if unranked else "maintain"
     n = len(pool)
     idx = int(state.get("traffic_target_index") or 0) % n if n else 0
     item = pool[idx] if n else {}
@@ -568,6 +589,7 @@ def pick_traffic_target(config=None, state=None) -> dict:
         "referer_url": referer,
         "unranked_count": len(unranked),
         "ranked_count": len(ranked),
+        "focus_count": len(focus),
         "next_index": (idx + 1) % n if n else 0,
     }
 

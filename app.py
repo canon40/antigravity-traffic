@@ -26,6 +26,7 @@ from rank_tracker import (
     check_product_rank,
 )
 from keyword_progress import build_progress_board
+from keyword_top5 import build_top5_plan, collect_rows as collect_top5_rows, save_plan as save_top5_plan
 from seo_checker import get_latest_audit, run_full_audit
 from seo_auto_fix import remediate_after_traffic, remediate_from_audit, ensure_product_seo
 from hub_self_heal import (
@@ -1105,6 +1106,22 @@ def api_keyword_progress():
     config = load_config()
     summary = get_keyword_rank_summary(config)
     return jsonify(build_progress_board(config, summary))
+
+
+@app.route("/api/keyword/top5")
+def api_keyword_top5():
+    target = request.args.get("target", type=int) or 5
+    limit = request.args.get("limit", type=int)
+    live = request.args.get("live") in ("1", "true", "yes")
+    config = load_config()
+    rows = collect_top5_rows(config, live=live, limit=limit, logger=add_log if live else None)
+    plan = build_top5_plan(rows, target=target)
+    try:
+        save_top5_plan(plan)
+    except OSError:
+        pass
+    add_log(f"🎯 {plan['target']}위권 플랜: 즉시 {plan['counts'].get('strike', 0)}개")
+    return jsonify(plan)
 
 
 @app.route("/api/history")

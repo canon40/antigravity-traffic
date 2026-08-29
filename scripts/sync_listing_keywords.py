@@ -96,15 +96,20 @@ def main() -> int:
         pid = str(item.get("product_id") or "").strip()
         seen.add((kw, sn, pid))
 
+    # 스토어 실측 기준 (2026-08-29). 예전에는 CAR_ONLY_KEYWORDS 도 바이크 ID 로
+    # 보냈는데, 그 시절엔 12639296730 을 자동차로 착각하고 있었다.
+    car_pid = "12809532969"
     bike_pid = "12639296730"
     for item in config.get("keywords") or []:
         if not isinstance(item, dict):
             continue
         kw = (item.get("keyword") or "").strip()
-        if kw in CAR_ONLY_KEYWORDS and str(item.get("product_id")) == "10713170202":
-            item["product_id"] = bike_pid
+        if str(item.get("product_id")) != "10713170202":
+            continue
+        if kw in CAR_ONLY_KEYWORDS:
+            item["product_id"] = car_pid
             fixed_kw += 1
-        if kw in BIKE_KEYWORDS and str(item.get("product_id")) == "10713170202":
+        elif kw in BIKE_KEYWORDS:
             item["product_id"] = bike_pid
             fixed_kw += 1
 
@@ -119,13 +124,16 @@ def main() -> int:
         storefront_id = str(row.get("storefront_id") or seller_id).strip()
         title = (row.get("title") or "").strip()
         category = (row.get("category") or "").strip()
-        if seller_id:
+        # URL 은 반드시 storefront_id 로 만든다. seller_id 는 실제 판매 페이지가
+        # 없는 내부 구분값이라, 이걸로 URL 을 만들면 존재하지 않는 상품에
+        # 트래픽을 보내게 된다.
+        if storefront_id:
             listing_urls.append(
                 {
                     "seller_id": seller_id,
                     "category": category,
                     "title": title,
-                    "url": _listing_url(store_slug, seller_id),
+                    "url": _listing_url(store_slug, storefront_id),
                     "storefront_id": storefront_id,
                 }
             )
@@ -159,7 +167,7 @@ def main() -> int:
     CONFIG_PATH.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     _log(f"[OK] priority_keywords: {len(priority)}개 (신규 {added_kw})")
-    _log(f"[OK] 바이크 키워드 product_id 수정: {fixed_kw}건")
+    _log(f"[OK] 상품 매핑 교정: {fixed_kw}건")
     _log(f"[OK] product_listings URL: {len(listing_urls)}개")
     return 0
 

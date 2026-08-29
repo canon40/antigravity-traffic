@@ -14,8 +14,8 @@ OFFICIAL_PRODUCT_NAMES = {
 }
 OFFICIAL_STORE_URLS = {
     "living": "https://smartstore.naver.com/nanumlab/products/10713170202",
-    "car": "https://smartstore.naver.com/nanumlab/products/12639296730",
-    "bike": "https://smartstore.naver.com/nanumlab/products/12808836901",
+    "car": "https://smartstore.naver.com/nanumlab/products/12809532969",
+    "bike": "https://smartstore.naver.com/nanumlab/products/12639296730",
 }
 
 _URL_IN_TEXT_RE = re.compile(r"https?://[^\s\)\]>\'\"]+", re.I)

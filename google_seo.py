@@ -188,11 +188,22 @@ def build_google_seo(*, logger: Logger = None, base_url: str | None = None) -> d
         landing_urls.append(f"{base}/p/{pid}")
         written += 1
 
+    # 카탈로그에서 빠진 상품의 페이지는 지운다. 남겨 두면 판매하지 않는 상품이
+    # 검색엔진에 계속 노출된다.
+    live_ids = {str(p.get("id") or "").strip() for p in products}
+    removed = 0
+    for stale in p_dir.glob("*.html"):
+        if stale.stem not in live_ids:
+            stale.unlink()
+            removed += 1
+
     (products_dir / "index.html").write_text(render_products_index(products, config, base=base), encoding="utf-8")
     (_STATIC / "sitemap.xml").write_text(build_sitemap_xml(landing_urls), encoding="utf-8")
     (_STATIC / "robots.txt").write_text(build_robots_txt(base), encoding="utf-8")
 
     msg = f"🌐 구글 SEO: 상품 {written}페이지 · sitemap {len(landing_urls)}URL"
+    if removed:
+        msg += f" · 유령 페이지 {removed}개 제거"
     if logger:
         logger(msg)
 
