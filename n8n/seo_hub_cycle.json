@@ -1,0 +1,256 @@
+{
+  "name": "SEO Hub — 5위권 공략 사이클",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "schedule",
+      "name": "6시간마다",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-460, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "base",
+              "name": "hubBase",
+              "type": "string",
+              "value": "={{ $env.SEO_HUB_BASE || 'https://port-0-antigravity-traffic-mqg8473t248a0738.sel3.cloudtype.app' }}"
+            },
+            {
+              "id": "target",
+              "name": "targetRank",
+              "type": "number",
+              "value": 5
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "config",
+      "name": "설정",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.hubBase }}/api/n8n/cycle",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SEO_HUB_SECRET }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ target: $json.targetRank, live: false, set_focus: true }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "cycle",
+      "name": "공략 플랜 갱신",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-20, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "hasStrike",
+              "leftValue": "={{ $json.counts.strike || 0 }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "gate",
+      "name": "즉시 공략 대상 있나",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "queue",
+        "options": {}
+      },
+      "id": "split",
+      "name": "공략 순서대로 분리",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [420, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "strikeOnly",
+              "leftValue": "={{ $json.tier }}",
+              "rightValue": "strike",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "strikeOnly",
+      "name": "즉시 공략만",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [640, 200]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {
+          "reset": false
+        }
+      },
+      "id": "batch",
+      "name": "한 건씩",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [860, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('설정').first().json.hubBase }}/api/traffic",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SEO_HUB_SECRET }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "traffic",
+      "name": "트래픽 1회",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1080, 300],
+      "notes": "target_url 을 비우면 허브가 focus_keywords 순서대로 대상을 고른다. 429 가 오면 그대로 흘려보내고 다음 대기로 넘어간다."
+    },
+    {
+      "parameters": {
+        "amount": 300,
+        "unit": "seconds"
+      },
+      "id": "wait",
+      "name": "5분 대기",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1300, 300],
+      "webhookId": "seo-hub-traffic-wait",
+      "notes": "허브 백오프 하한(MIN_INTERVAL_SEC=300)과 같은 값. 더 줄이면 429 가 늘어난다."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "msg",
+              "name": "message",
+              "type": "string",
+              "value": "=SEO 허브 {{ $('공략 플랜 갱신').first().json.target }}위권 리포트\n달성 {{ $('공략 플랜 갱신').first().json.in_target }}건 · 즉시 {{ $('공략 플랜 갱신').first().json.counts.strike }} · 단기 {{ $('공략 플랜 갱신').first().json.counts.near }} · 중기 {{ $('공략 플랜 갱신').first().json.counts.mid }}\n집중 공략: {{ ($('공략 플랜 갱신').first().json.focus_keywords || []).join(', ') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "report",
+      "name": "리포트 문구",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [420, 440],
+      "notes": "여기에 Slack·Telegram·Gmail 노드를 이어 붙여 알림을 보낸다."
+    }
+  ],
+  "connections": {
+    "6시간마다": {
+      "main": [[{ "node": "설정", "type": "main", "index": 0 }]]
+    },
+    "설정": {
+      "main": [[{ "node": "공략 플랜 갱신", "type": "main", "index": 0 }]]
+    },
+    "공략 플랜 갱신": {
+      "main": [[{ "node": "즉시 공략 대상 있나", "type": "main", "index": 0 }]]
+    },
+    "즉시 공략 대상 있나": {
+      "main": [
+        [{ "node": "공략 순서대로 분리", "type": "main", "index": 0 }],
+        [{ "node": "리포트 문구", "type": "main", "index": 0 }]
+      ]
+    },
+    "공략 순서대로 분리": {
+      "main": [[{ "node": "즉시 공략만", "type": "main", "index": 0 }]]
+    },
+    "즉시 공략만": {
+      "main": [[{ "node": "한 건씩", "type": "main", "index": 0 }]]
+    },
+    "한 건씩": {
+      "main": [
+        [{ "node": "리포트 문구", "type": "main", "index": 0 }],
+        [{ "node": "트래픽 1회", "type": "main", "index": 0 }]
+      ]
+    },
+    "트래픽 1회": {
+      "main": [[{ "node": "5분 대기", "type": "main", "index": 0 }]]
+    },
+    "5분 대기": {
+      "main": [[{ "node": "한 건씩", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

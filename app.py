@@ -26,7 +26,12 @@ from rank_tracker import (
     check_product_rank,
 )
 from keyword_progress import build_progress_board
-from keyword_top5 import build_top5_plan, collect_rows as collect_top5_rows, save_plan as save_top5_plan
+from keyword_top5 import (
+    apply_focus as apply_top5_focus,
+    build_top5_plan,
+    collect_rows as collect_top5_rows,
+    save_plan as save_top5_plan,
+)
 from seo_checker import get_latest_audit, run_full_audit
 from seo_auto_fix import remediate_after_traffic, remediate_from_audit, ensure_product_seo
 from hub_self_heal import (
@@ -1431,6 +1436,94 @@ def api_cron_track():
         "report": report,
         "tracked": len(results),
         "persistence": persistence_backend(),
+    })
+
+
+@app.route("/api/keyword/focus", methods=["GET", "POST"])
+def api_keyword_focus():
+    """집중 공략 키워드 목록 — 트래픽 배분이 이 순서를 최우선으로 따른다."""
+    config = load_config()
+    if request.method == "GET":
+        return jsonify({
+            "success": True,
+            "focus_keywords": config.get("focus_keywords") or [],
+            "target_rank": config.get("focus_target_rank") or 5,
+            "updated_at": config.get("focus_updated_at") or "",
+            "blocklist": config.get("keyword_blocklist") or [],
+        })
+
+    if not _webhook_authorized():
+        return jsonify({"success": False, "error": "unauthorized"}), 401
+
+    data = request.get_json(silent=True) or {}
+    keywords = data.get("keywords")
+    if not isinstance(keywords, list):
+        return jsonify({"success": False, "error": "keywords 배열이 필요합니다"}), 400
+
+    cleaned = [str(k).strip() for k in keywords if str(k).strip()]
+    config["focus_keywords"] = cleaned
+    config["focus_target_rank"] = int(data.get("target_rank") or 5)
+    config["focus_updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    save_config(config)
+    add_log(f"🎯 집중 공략 {len(cleaned)}개 설정")
+    return jsonify({"success": True, "focus_keywords": cleaned})
+
+
+@app.route("/api/n8n/cycle", methods=["POST"])
+def api_n8n_cycle():
+    """n8n 오케스트레이션용 단일 호출.
+
+    순위 확인 → 5위권 플랜 → 집중 공략 지정을 한 번에 처리하고, 워크플로가
+    분기·알림에 쓸 수 있는 납작한 요약을 돌려준다.
+    """
+    if not _webhook_authorized():
+        return jsonify({"success": False, "error": "unauthorized"}), 401
+
+    data = request.get_json(silent=True) or {}
+    target = int(data.get("target") or 5)
+    live = bool(data.get("live"))
+    limit = data.get("limit")
+    set_focus = data.get("set_focus", True)
+
+    config = load_config()
+    rows = collect_top5_rows(
+        config,
+        live=live,
+        limit=int(limit) if limit else None,
+        logger=add_log if live else None,
+    )
+    plan = build_top5_plan(rows, target=target)
+    try:
+        save_top5_plan(plan)
+    except OSError:
+        pass
+
+    focus: list[str] = []
+    if set_focus:
+        focus = apply_top5_focus(plan, limit=int(limit) if limit else None)
+
+    counts = plan["counts"]
+    queue = [
+        {
+            "keyword": item["keyword"],
+            "rank": item["rank"],
+            "gap": item["gap"],
+            "tier": item["tier"],
+            "product": item["product_name"],
+            "action": item["action"],
+        }
+        for item in plan["queue"][:20]
+    ]
+    add_log(f"🤖 n8n 사이클: {target}위권 즉시 {counts.get('strike', 0)}개")
+    return jsonify({
+        "success": True,
+        "target": target,
+        "live": live,
+        "in_target": plan["in_target"],
+        "counts": counts,
+        "focus_keywords": focus,
+        "queue": queue,
+        "built_at": plan["built_at"],
     })
 
 

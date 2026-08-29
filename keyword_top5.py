@@ -135,6 +135,9 @@ def collect_rows(
     """
     config = config or load_config()
     rows = get_keyword_rank_summary(config)
+    blocked = {str(k).strip() for k in (config.get("keyword_blocklist") or []) if str(k).strip()}
+    if blocked:
+        rows = [r for r in rows if str(r.get("keyword") or "").strip() not in blocked]
     cached = _overview_ranks()
     if cached:
         merged = []
@@ -220,6 +223,30 @@ def load_plan() -> dict:
         return data if isinstance(data, dict) else {}
     except (OSError, json.JSONDecodeError):
         return {}
+
+
+def block_keyword(keyword: str, reason: str = "") -> bool:
+    """쇼핑 상품이 노출되지 않는 검색어를 공략 대상에서 제외한다.
+
+    상품 카드가 없는 검색어는 몇 위를 목표로 삼는 것 자체가 불가능하므로
+    트래픽·콘텐츠 예산을 쓰면 그대로 낭비다.
+    """
+    from rank_tracker import save_config
+
+    keyword = (keyword or "").strip()
+    if not keyword:
+        return False
+    config = load_config()
+    blocked = list(config.get("keyword_blocklist") or [])
+    if keyword in blocked:
+        return False
+    blocked.append(keyword)
+    config["keyword_blocklist"] = blocked
+    notes = dict(config.get("keyword_blocklist_notes") or {})
+    notes[keyword] = reason or "상품 검색 결과가 아님"
+    config["keyword_blocklist_notes"] = notes
+    save_config(config)
+    return True
 
 
 def focus_keywords_from_plan(plan: dict, *, tiers=("strike", "near", "mid"), limit: int | None = None) -> list[str]:
