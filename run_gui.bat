@@ -2,12 +2,28 @@
 setlocal EnableExtensions
 chcp 65001 >nul 2>&1
 
-REM === 절대 경로 (공백/@ 경로 대응) ===
+REM === AUTO BLOG 프로젝트가 있으면 그쪽 GUI, 없으면 이 저장소의 blog_main.py ===
+REM 이 저장소만 다른 PC 로 복사해도 GUI 가 뜨도록 대체 경로를 둔다.
 set "ROOT=D:\@code\AUTO BLOG"
-set "LOG=%ROOT%\archive\gui_launch.log"
-set "DESK=%USERPROFILE%\Desktop\autoblog_launch.txt"
 set "PY=%LOCALAPPDATA%\hermes\hermes-agent\venv\Scripts\python.exe"
 set "GUI=%ROOT%\apps\autoblog_gui.py"
+
+if not exist "%GUI%" goto use_local
+goto paths_ready
+
+:use_local
+REM %~dp0 는 항상 뒤에 \ 가 붙으므로 for 로 정규화한다.
+for %%I in ("%~dp0.") do set "ROOT=%%~fI"
+set "GUI=%~dp0blog_main.py"
+call "%~dp0_pc_env.cmd"
+if errorlevel 1 (
+  pause
+  exit /b 1
+)
+
+:paths_ready
+set "LOG=%ROOT%\archive\gui_launch.log"
+set "DESK=%USERPROFILE%\Desktop\autoblog_launch.txt"
 
 if not exist "%ROOT%\archive" mkdir "%ROOT%\archive" 2>nul
 
