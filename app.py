@@ -344,6 +344,9 @@ def traffic_loop():
         add_log(f"🚗 트래픽 루프 시작 (기본 {base_iv // 60}분 간격, 429 시 자동 연장)")
 
         while not traffic_stop_event.is_set():
+            if traffic_disabled_by_env():
+                add_log("⏸️ TRAFFIC_DISABLED=1 — 트래픽 루프 종료")
+                break
             state = load_hub_state()
             if not state.get("traffic_enabled", True):
                 add_log("⏸️ traffic_enabled=off — 트래픽 루프 종료")
@@ -393,13 +396,13 @@ def ensure_background_services(*, log_boot: bool = False) -> None:
 
     state = load_hub_state()
     rank_on = state.get("auto_enabled", True) is not False
-    traffic_on = state.get("traffic_enabled", True) is not False
+    traffic_on = state.get("traffic_enabled", True) is not False and not traffic_disabled_by_env()
 
     if is_cron_mode():
         if state.get("auto_enabled") is None:
             state["auto_enabled"] = True
         if state.get("traffic_enabled") is None:
-            state["traffic_enabled"] = True
+            state["traffic_enabled"] = not traffic_disabled_by_env()
         save_hub_state(state)
         if log_boot:
             add_log("▶️ Vercel Cron 24시간 — 순위·트래픽 독립 제어 (기본 켜짐)")
@@ -1039,7 +1042,10 @@ def api_start():
     if scope in ("rank", "all"):
         state["auto_enabled"] = True
     if scope in ("traffic", "all"):
-        state["traffic_enabled"] = True
+        if traffic_disabled_by_env():
+            add_log("⏭️ 트래픽 시작 거부 (TRAFFIC_DISABLED)")
+        else:
+            state["traffic_enabled"] = True
     save_hub_state(state)
 
     if is_serverless():
@@ -1238,6 +1244,16 @@ def _cron_authorized() -> bool:
     return False
 
 
+def traffic_disabled_by_env() -> bool:
+    """환경변수로 트래픽을 완전히 잠근다.
+
+    Cloudtype 은 상태를 휘발성 디스크(`cloud_tmp`)에 두기 때문에 재시작하면
+    `traffic_enabled` 가 기본값 True 로 돌아간다. API 로 끈 것이 되살아나므로,
+    영구히 끄려면 상태가 아니라 환경변수에 걸어야 한다.
+    """
+    return os.environ.get("TRAFFIC_DISABLED", "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def _webhook_authorized() -> bool:
     secret = os.environ.get("WEBHOOK_SECRET", "").strip()
     if not secret:
@@ -1302,7 +1318,11 @@ def api_health():
         "auto_mode": "cron" if is_cron_mode() else ("daemon" if is_cloudtype() else "local"),
         "scheduler_running": scheduler_running,
         "traffic_loop_running": traffic_loop_running,
-        "traffic_enabled": load_hub_state().get("traffic_enabled", True),
+        # 환경변수 잠금이 상태값을 덮으므로 실제로 동작할지를 그대로 반영한다.
+        "traffic_enabled": (
+            load_hub_state().get("traffic_enabled", True) and not traffic_disabled_by_env()
+        ),
+        "traffic_disabled_by_env": traffic_disabled_by_env(),
         "traffic_interval_sec": (
             effective_interval_sec(load_hub_state()) if effective_interval_sec else None
         ),
@@ -1314,6 +1334,8 @@ def api_health():
 def api_traffic():
     if not _webhook_authorized():
         return jsonify({"success": False, "error": "unauthorized"}), 401
+    if traffic_disabled_by_env():
+        return jsonify({"success": False, "error": "traffic_disabled_by_env"}), 409
     if run_traffic_session is None:
         return jsonify({"success": False, "error": "traffic_session 미설치"}), 500
 
@@ -1360,6 +1382,10 @@ def api_cron_traffic():
     """Vercel Cron — 주기적 스마트스토어 httpx 방문."""
     if not _cron_authorized():
         return jsonify({"success": False, "error": "unauthorized"}), 401
+
+    if traffic_disabled_by_env():
+        add_log("⏭️ 트래픽 Cron 건너뜀 (TRAFFIC_DISABLED)")
+        return jsonify({"success": True, "skipped": True, "reason": "traffic_disabled_by_env"})
 
     state = load_hub_state()
     if not state.get("traffic_enabled", True):
