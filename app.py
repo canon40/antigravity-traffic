@@ -28,6 +28,7 @@ from rank_tracker import (
 from keyword_progress import build_progress_board
 from keyword_top5 import (
     apply_focus as apply_top5_focus,
+    brand_tokens_from_config,
     build_top5_plan,
     collect_rows as collect_top5_rows,
     save_plan as save_top5_plan,
@@ -1120,7 +1121,7 @@ def api_keyword_top5():
     live = request.args.get("live") in ("1", "true", "yes")
     config = load_config()
     rows = collect_top5_rows(config, live=live, limit=limit, logger=add_log if live else None)
-    plan = build_top5_plan(rows, target=target)
+    plan = build_top5_plan(rows, target=target, brand_tokens=brand_tokens_from_config(config))
     try:
         save_top5_plan(plan)
     except OSError:
@@ -1492,7 +1493,7 @@ def api_n8n_cycle():
         limit=int(limit) if limit else None,
         logger=add_log if live else None,
     )
-    plan = build_top5_plan(rows, target=target)
+    plan = build_top5_plan(rows, target=target, brand_tokens=brand_tokens_from_config(config))
     try:
         save_top5_plan(plan)
     except OSError:
@@ -1514,13 +1515,20 @@ def api_n8n_cycle():
         }
         for item in plan["queue"][:20]
     ]
-    add_log(f"🤖 n8n 사이클: {target}위권 즉시 {counts.get('strike', 0)}개")
+    generic = plan.get("generic_counts") or counts
+    add_log(f"🤖 n8n 사이클: 일반 검색어 {target}위권 즉시 {generic.get('strike', 0)}개")
     return jsonify({
         "success": True,
         "target": target,
         "live": live,
+        # 성과·대기열 모두 일반 검색어 기준. 브랜드 검색어는 참고 수치로만 넘긴다.
         "in_target": plan["in_target"],
-        "counts": counts,
+        "counts": generic,
+        "brand": {
+            "total": plan.get("brand_total", 0),
+            "in_target": plan.get("in_target_brand", 0),
+        },
+        "counts_all": counts,
         "focus_keywords": focus,
         "queue": queue,
         "built_at": plan["built_at"],

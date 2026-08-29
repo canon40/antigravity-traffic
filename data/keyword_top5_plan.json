@@ -1,6 +1,6 @@
 {
   "target": 5,
-  "built_at": "2026-08-29 22:35:21",
+  "built_at": "2026-08-29 23:11:16",
   "total": 145,
   "counts": {
     "strike": 2,
@@ -9,34 +9,18 @@
     "long": 135,
     "locked": 6
   },
-  "in_target": 6,
+  "generic_counts": {
+    "strike": 0,
+    "near": 1,
+    "mid": 1,
+    "long": 120,
+    "locked": 1
+  },
+  "generic_total": 123,
+  "brand_total": 22,
+  "in_target": 1,
+  "in_target_brand": 5,
   "queue": [
-    {
-      "keyword": "리빙코트 처음 사용법",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": 7,
-      "rank_label": "7위",
-      "gap": 2,
-      "tier": "strike",
-      "tier_label": "즉시 공략",
-      "action": "집중 트래픽 + 상품명·태그 정밀 교정",
-      "priority": 2.0
-    },
-    {
-      "keyword": "리빙코트",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": 9,
-      "rank_label": "9위",
-      "gap": 4,
-      "tier": "strike",
-      "tier_label": "즉시 공략",
-      "action": "집중 트래픽 + 상품명·태그 정밀 교정",
-      "priority": 4.0
-    },
     {
       "keyword": "주방욕실코팅",
       "store_name": "나눔랩",
@@ -48,6 +32,7 @@
       "tier": "near",
       "tier_label": "단기 공략",
       "action": "트래픽 + 블로그 백링크 2~3건",
+      "brand": false,
       "priority": 13.0
     },
     {
@@ -61,6 +46,7 @@
       "tier": "mid",
       "tier_label": "중기 공략",
       "action": "블로그 시리즈 + 리뷰 유입",
+      "brand": false,
       "priority": 26.0
     },
     {
@@ -74,6 +60,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 113.0
     },
     {
@@ -87,6 +74,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 147.0
     },
     {
@@ -100,6 +88,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 437.0
     },
     {
@@ -113,6 +102,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -126,71 +116,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "Permacoat 레진",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "Permacoat 바이크",
-      "store_name": "나눔랩",
-      "product_id": "12639296730",
-      "product_name": "퍼마코트 바이크",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "Permacoat 퀵",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "Permacoat 티탄",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "가구 리빙코트 방법",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -204,6 +130,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -217,6 +144,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -230,6 +158,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -243,6 +172,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -256,6 +186,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -269,6 +200,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -282,6 +214,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -295,6 +228,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -308,6 +242,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -321,6 +256,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -334,6 +270,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -347,6 +284,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -360,6 +298,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -373,6 +312,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -386,6 +326,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -399,6 +340,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -412,6 +354,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -425,6 +368,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -438,45 +382,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "나눔랩",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "나눔랩 세정제",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "나눔랩 코팅제",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -490,6 +396,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -503,6 +410,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -516,19 +424,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "리빙코트 원목",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -542,6 +438,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -555,6 +452,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -568,6 +466,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -581,6 +480,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -594,6 +494,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -607,6 +508,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -620,6 +522,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -633,6 +536,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -646,6 +550,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -659,6 +564,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -672,6 +578,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -685,6 +592,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -698,6 +606,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -711,6 +620,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -724,6 +634,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -737,6 +648,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -750,6 +662,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -763,6 +676,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -776,6 +690,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -789,6 +704,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -802,6 +718,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -815,6 +732,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -828,19 +746,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "셀프 퍼마코트 순서",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -854,6 +760,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -867,6 +774,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -880,6 +788,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -893,6 +802,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -906,6 +816,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -919,6 +830,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -932,6 +844,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -945,6 +858,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -958,6 +872,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -971,6 +886,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -984,6 +900,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -997,6 +914,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1010,6 +928,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1023,6 +942,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1036,6 +956,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1049,6 +970,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1062,6 +984,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1075,6 +998,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1088,6 +1012,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1101,6 +1026,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1114,6 +1040,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1127,6 +1054,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1140,6 +1068,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1153,19 +1082,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "원목 리빙코트",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1179,6 +1096,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1192,6 +1110,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1205,6 +1124,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1218,6 +1138,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1231,6 +1152,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1244,6 +1166,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1257,6 +1180,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1270,6 +1194,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1283,6 +1208,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1296,6 +1222,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1309,6 +1236,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1322,6 +1250,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1335,6 +1264,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1348,6 +1278,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1361,6 +1292,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1374,6 +1306,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1387,6 +1320,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1400,6 +1334,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1413,6 +1348,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1426,6 +1362,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1439,6 +1376,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1452,6 +1390,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1465,6 +1404,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1478,6 +1418,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1491,6 +1432,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1504,6 +1446,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1517,6 +1460,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1530,19 +1474,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "중고차 퍼마코트",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1556,6 +1488,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1569,6 +1502,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1582,6 +1516,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1595,6 +1530,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1608,6 +1544,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1621,6 +1558,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1634,6 +1572,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1647,6 +1586,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1660,6 +1600,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1673,6 +1614,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1686,6 +1628,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1699,45 +1642,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "퍼마코트 사용 후기",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "퍼마코트 직접 해봤어요",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "퍼마코트 퀵",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1751,6 +1656,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1764,6 +1670,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1777,6 +1684,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1790,6 +1698,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1803,6 +1712,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1816,37 +1726,12 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     }
   ],
   "items": [
     {
-      "keyword": "리빙코트 처음 사용법",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": 7,
-      "rank_label": "7위",
-      "gap": 2,
-      "tier": "strike",
-      "tier_label": "즉시 공략",
-      "action": "집중 트래픽 + 상품명·태그 정밀 교정",
-      "priority": 2.0
-    },
-    {
-      "keyword": "리빙코트",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": 9,
-      "rank_label": "9위",
-      "gap": 4,
-      "tier": "strike",
-      "tier_label": "즉시 공략",
-      "action": "집중 트래픽 + 상품명·태그 정밀 교정",
-      "priority": 4.0
-    },
-    {
       "keyword": "주방욕실코팅",
       "store_name": "나눔랩",
       "product_id": "10713170202",
@@ -1857,6 +1742,7 @@
       "tier": "near",
       "tier_label": "단기 공략",
       "action": "트래픽 + 블로그 백링크 2~3건",
+      "brand": false,
       "priority": 13.0
     },
     {
@@ -1870,6 +1756,7 @@
       "tier": "mid",
       "tier_label": "중기 공략",
       "action": "블로그 시리즈 + 리뷰 유입",
+      "brand": false,
       "priority": 26.0
     },
     {
@@ -1883,6 +1770,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 113.0
     },
     {
@@ -1896,6 +1784,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 147.0
     },
     {
@@ -1909,6 +1798,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 437.0
     },
     {
@@ -1922,6 +1812,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -1935,71 +1826,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "Permacoat 레진",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "Permacoat 바이크",
-      "store_name": "나눔랩",
-      "product_id": "12639296730",
-      "product_name": "퍼마코트 바이크",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "Permacoat 퀵",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "Permacoat 티탄",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "가구 리빙코트 방법",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2013,6 +1840,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2026,6 +1854,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2039,6 +1868,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2052,6 +1882,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2065,6 +1896,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2078,6 +1910,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2091,6 +1924,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2104,6 +1938,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2117,6 +1952,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2130,6 +1966,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2143,6 +1980,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2156,6 +1994,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2169,6 +2008,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2182,6 +2022,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2195,6 +2036,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2208,6 +2050,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2221,6 +2064,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2234,6 +2078,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2247,45 +2092,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "나눔랩",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "나눔랩 세정제",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "나눔랩 코팅제",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2299,6 +2106,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2312,6 +2120,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2325,19 +2134,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "리빙코트 원목",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2351,6 +2148,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2364,6 +2162,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2377,6 +2176,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2390,6 +2190,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2403,6 +2204,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2416,6 +2218,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2429,6 +2232,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2442,6 +2246,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2455,6 +2260,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2468,6 +2274,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2481,6 +2288,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2494,6 +2302,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2507,6 +2316,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2520,6 +2330,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2533,6 +2344,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2546,6 +2358,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2559,6 +2372,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2572,6 +2386,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2585,6 +2400,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2598,6 +2414,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2611,6 +2428,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2624,6 +2442,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2637,19 +2456,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "셀프 퍼마코트 순서",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2663,6 +2470,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2676,6 +2484,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2689,6 +2498,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2702,6 +2512,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2715,6 +2526,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2728,6 +2540,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2741,6 +2554,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2754,6 +2568,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2767,6 +2582,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2780,6 +2596,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2793,6 +2610,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2806,6 +2624,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2819,6 +2638,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2832,6 +2652,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2845,6 +2666,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2858,6 +2680,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2871,6 +2694,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2884,6 +2708,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2897,6 +2722,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2910,6 +2736,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2923,6 +2750,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2936,6 +2764,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2949,6 +2778,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2962,19 +2792,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "원목 리빙코트",
-      "store_name": "나눔랩",
-      "product_id": "10713170202",
-      "product_name": "듀라코트 리빙코트",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -2988,6 +2806,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3001,6 +2820,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3014,6 +2834,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3027,6 +2848,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3040,6 +2862,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3053,6 +2876,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3066,6 +2890,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3079,6 +2904,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3092,6 +2918,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3105,6 +2932,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3118,6 +2946,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3131,6 +2960,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3144,6 +2974,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3157,6 +2988,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3170,6 +3002,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3183,6 +3016,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3196,6 +3030,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3209,6 +3044,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3222,6 +3058,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3235,6 +3072,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3248,6 +3086,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3261,6 +3100,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3274,6 +3114,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3287,6 +3128,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3300,6 +3142,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3313,6 +3156,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3326,6 +3170,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3339,19 +3184,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "중고차 퍼마코트",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3365,6 +3198,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3378,6 +3212,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3391,6 +3226,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3404,6 +3240,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3417,6 +3254,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3430,6 +3268,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3443,6 +3282,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3456,6 +3296,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3469,6 +3310,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3482,6 +3324,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3495,6 +3338,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3508,45 +3352,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "퍼마코트 사용 후기",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "퍼마코트 직접 해봤어요",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
-      "priority": 9999.0
-    },
-    {
-      "keyword": "퍼마코트 퀵",
-      "store_name": "나눔랩",
-      "product_id": "12809532969",
-      "product_name": "퍼마코트 자동차",
-      "rank": null,
-      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
-      "gap": null,
-      "tier": "long",
-      "tier_label": "장기 공략",
-      "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3560,6 +3366,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3573,6 +3380,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3586,6 +3394,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3599,6 +3408,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3612,6 +3422,7 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
       "priority": 9999.0
     },
     {
@@ -3625,6 +3436,259 @@
       "tier": "long",
       "tier_label": "장기 공략",
       "action": "신규 콘텐츠부터 구축",
+      "brand": false,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "바이크 초발수",
+      "store_name": "나눔랩",
+      "product_id": "12639296730",
+      "product_name": "퍼마코트 바이크",
+      "rank": 1,
+      "rank_label": "1위",
+      "gap": 0,
+      "tier": "locked",
+      "tier_label": "목표 달성",
+      "action": "유지 트래픽만",
+      "brand": false,
+      "priority": -1.0
+    },
+    {
+      "keyword": "리빙코트 처음 사용법",
+      "store_name": "나눔랩",
+      "product_id": "10713170202",
+      "product_name": "듀라코트 리빙코트",
+      "rank": 7,
+      "rank_label": "7위",
+      "gap": 2,
+      "tier": "strike",
+      "tier_label": "즉시 공략",
+      "action": "집중 트래픽 + 상품명·태그 정밀 교정",
+      "brand": true,
+      "priority": 2.0
+    },
+    {
+      "keyword": "리빙코트",
+      "store_name": "나눔랩",
+      "product_id": "10713170202",
+      "product_name": "듀라코트 리빙코트",
+      "rank": 9,
+      "rank_label": "9위",
+      "gap": 4,
+      "tier": "strike",
+      "tier_label": "즉시 공략",
+      "action": "집중 트래픽 + 상품명·태그 정밀 교정",
+      "brand": true,
+      "priority": 4.0
+    },
+    {
+      "keyword": "Permacoat 레진",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "Permacoat 바이크",
+      "store_name": "나눔랩",
+      "product_id": "12639296730",
+      "product_name": "퍼마코트 바이크",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "Permacoat 퀵",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "Permacoat 티탄",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "가구 리빙코트 방법",
+      "store_name": "나눔랩",
+      "product_id": "10713170202",
+      "product_name": "듀라코트 리빙코트",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "나눔랩",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "나눔랩 세정제",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "나눔랩 코팅제",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "리빙코트 원목",
+      "store_name": "나눔랩",
+      "product_id": "10713170202",
+      "product_name": "듀라코트 리빙코트",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "셀프 퍼마코트 순서",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "원목 리빙코트",
+      "store_name": "나눔랩",
+      "product_id": "10713170202",
+      "product_name": "듀라코트 리빙코트",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "중고차 퍼마코트",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "퍼마코트 사용 후기",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "퍼마코트 직접 해봤어요",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
+      "priority": 9999.0
+    },
+    {
+      "keyword": "퍼마코트 퀵",
+      "store_name": "나눔랩",
+      "product_id": "12809532969",
+      "product_name": "퍼마코트 자동차",
+      "rank": null,
+      "rank_label": "1000위까지 탐색·미노출 (API 한계)",
+      "gap": null,
+      "tier": "long",
+      "tier_label": "장기 공략",
+      "action": "신규 콘텐츠부터 구축",
+      "brand": true,
       "priority": 9999.0
     },
     {
@@ -3638,19 +3702,7 @@
       "tier": "locked",
       "tier_label": "목표 달성",
       "action": "유지 트래픽만",
-      "priority": -1.0
-    },
-    {
-      "keyword": "바이크 초발수",
-      "store_name": "나눔랩",
-      "product_id": "12639296730",
-      "product_name": "퍼마코트 바이크",
-      "rank": 1,
-      "rank_label": "1위",
-      "gap": 0,
-      "tier": "locked",
-      "tier_label": "목표 달성",
-      "action": "유지 트래픽만",
+      "brand": true,
       "priority": -1.0
     },
     {
@@ -3664,6 +3716,7 @@
       "tier": "locked",
       "tier_label": "목표 달성",
       "action": "유지 트래픽만",
+      "brand": true,
       "priority": -1.0
     },
     {
@@ -3677,6 +3730,7 @@
       "tier": "locked",
       "tier_label": "목표 달성",
       "action": "유지 트래픽만",
+      "brand": true,
       "priority": -1.0
     },
     {
@@ -3690,6 +3744,7 @@
       "tier": "locked",
       "tier_label": "목표 달성",
       "action": "유지 트래픽만",
+      "brand": true,
       "priority": -1.0
     },
     {
@@ -3703,6 +3758,7 @@
       "tier": "locked",
       "tier_label": "목표 달성",
       "action": "유지 트래픽만",
+      "brand": true,
       "priority": -1.0
     }
   ]

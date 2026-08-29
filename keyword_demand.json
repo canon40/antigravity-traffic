@@ -1,0 +1,372 @@
+{
+  "built_at": "2026-08-29 23:15:18",
+  "count": 61,
+  "rows": [
+    {
+      "keyword": "가구 코팅",
+      "position": 0,
+      "seeds": 1,
+      "demand_score": 100.0
+    },
+    {
+      "keyword": "싱크대 코팅",
+      "position": 0,
+      "seeds": 1,
+      "demand_score": 100.0
+    },
+    {
+      "keyword": "욕실 코팅제",
+      "position": 0,
+      "seeds": 1,
+      "demand_score": 100.0
+    },
+    {
+      "keyword": "유리발수코팅제",
+      "position": 0,
+      "seeds": 1,
+      "demand_score": 100.0
+    },
+    {
+      "keyword": "자동차 발수코팅",
+      "position": 0,
+      "seeds": 1,
+      "demand_score": 100.0
+    },
+    {
+      "keyword": "자동차 발수코팅제",
+      "position": 1,
+      "seeds": 2,
+      "demand_score": 100.0
+    },
+    {
+      "keyword": "자동차 유리막코팅제",
+      "position": 0,
+      "seeds": 1,
+      "demand_score": 100.0
+    },
+    {
+      "keyword": "주방 코팅",
+      "position": 0,
+      "seeds": 1,
+      "demand_score": 100.0
+    },
+    {
+      "keyword": "가구코팅오일",
+      "position": 1,
+      "seeds": 1,
+      "demand_score": 94.0
+    },
+    {
+      "keyword": "발수코팅제",
+      "position": 1,
+      "seeds": 1,
+      "demand_score": 94.0
+    },
+    {
+      "keyword": "싱크대 코팅제",
+      "position": 1,
+      "seeds": 1,
+      "demand_score": 94.0
+    },
+    {
+      "keyword": "욕실 코팅",
+      "position": 1,
+      "seeds": 1,
+      "demand_score": 94.0
+    },
+    {
+      "keyword": "자동차 유리막코팅",
+      "position": 1,
+      "seeds": 1,
+      "demand_score": 94.0
+    },
+    {
+      "keyword": "주방 코팅제",
+      "position": 1,
+      "seeds": 1,
+      "demand_score": 94.0
+    },
+    {
+      "keyword": "가구코팅벗기는법",
+      "position": 2,
+      "seeds": 1,
+      "demand_score": 88.0
+    },
+    {
+      "keyword": "다이소 발수코팅제",
+      "position": 2,
+      "seeds": 1,
+      "demand_score": 88.0
+    },
+    {
+      "keyword": "싱크대 코팅 셀프",
+      "position": 2,
+      "seeds": 1,
+      "demand_score": 88.0
+    },
+    {
+      "keyword": "욕실 코팅제 스프레이",
+      "position": 2,
+      "seeds": 1,
+      "demand_score": 88.0
+    },
+    {
+      "keyword": "자동차 발수코팅 비용",
+      "position": 2,
+      "seeds": 1,
+      "demand_score": 88.0
+    },
+    {
+      "keyword": "자동차 유리막코팅 세차",
+      "position": 2,
+      "seeds": 1,
+      "demand_score": 88.0
+    },
+    {
+      "keyword": "주방 코팅 셀프",
+      "position": 2,
+      "seeds": 1,
+      "demand_score": 88.0
+    },
+    {
+      "keyword": "불스원 발수코팅제",
+      "position": 3,
+      "seeds": 1,
+      "demand_score": 82.0
+    },
+    {
+      "keyword": "싱크대 코팅 비용",
+      "position": 3,
+      "seeds": 1,
+      "demand_score": 82.0
+    },
+    {
+      "keyword": "욕실 코팅제 추천",
+      "position": 3,
+      "seeds": 1,
+      "demand_score": 82.0
+    },
+    {
+      "keyword": "자동차 발수코팅 추천",
+      "position": 3,
+      "seeds": 1,
+      "demand_score": 82.0
+    },
+    {
+      "keyword": "자동차 유리막코팅 필요성",
+      "position": 3,
+      "seeds": 1,
+      "demand_score": 82.0
+    },
+    {
+      "keyword": "주방 코팅 시공",
+      "position": 3,
+      "seeds": 1,
+      "demand_score": 82.0
+    },
+    {
+      "keyword": "글라코 발수코팅제",
+      "position": 4,
+      "seeds": 1,
+      "demand_score": 76.0
+    },
+    {
+      "keyword": "싱크대 코팅 벗겨짐",
+      "position": 4,
+      "seeds": 1,
+      "demand_score": 76.0
+    },
+    {
+      "keyword": "욕실 코팅제 다이소",
+      "position": 4,
+      "seeds": 1,
+      "demand_score": 76.0
+    },
+    {
+      "keyword": "자동차 발수코팅 업체",
+      "position": 4,
+      "seeds": 1,
+      "demand_score": 76.0
+    },
+    {
+      "keyword": "자동차 유리막코팅 유지기간",
+      "position": 4,
+      "seeds": 1,
+      "demand_score": 76.0
+    },
+    {
+      "keyword": "주방 코팅 스프레이",
+      "position": 4,
+      "seeds": 1,
+      "demand_score": 76.0
+    },
+    {
+      "keyword": "싱크대 코팅제 추천",
+      "position": 5,
+      "seeds": 1,
+      "demand_score": 70.0
+    },
+    {
+      "keyword": "욕실 코팅제 내돈내산",
+      "position": 5,
+      "seeds": 1,
+      "demand_score": 70.0
+    },
+    {
+      "keyword": "자동차 발수코팅 제거 방법",
+      "position": 5,
+      "seeds": 1,
+      "demand_score": 70.0
+    },
+    {
+      "keyword": "자동차 유리막코팅 하는 이유",
+      "position": 5,
+      "seeds": 1,
+      "demand_score": 70.0
+    },
+    {
+      "keyword": "주방 코팅 필름",
+      "position": 5,
+      "seeds": 1,
+      "demand_score": 70.0
+    },
+    {
+      "keyword": "차량 발수코팅제",
+      "position": 5,
+      "seeds": 1,
+      "demand_score": 70.0
+    },
+    {
+      "keyword": "세알남 발수코팅제",
+      "position": 6,
+      "seeds": 1,
+      "demand_score": 64.0
+    },
+    {
+      "keyword": "싱크대 코팅 필름",
+      "position": 6,
+      "seeds": 1,
+      "demand_score": 64.0
+    },
+    {
+      "keyword": "욕실 코팅 효과",
+      "position": 6,
+      "seeds": 1,
+      "demand_score": 64.0
+    },
+    {
+      "keyword": "자동차 발수코팅 단점",
+      "position": 6,
+      "seeds": 1,
+      "demand_score": 64.0
+    },
+    {
+      "keyword": "자동차 유리막코팅 주기",
+      "position": 6,
+      "seeds": 1,
+      "demand_score": 64.0
+    },
+    {
+      "keyword": "주방 코팅 비용",
+      "position": 6,
+      "seeds": 1,
+      "demand_score": 64.0
+    },
+    {
+      "keyword": "싱크대 코팅 가격",
+      "position": 7,
+      "seeds": 1,
+      "demand_score": 58.0
+    },
+    {
+      "keyword": "욕실 코팅 가격",
+      "position": 7,
+      "seeds": 1,
+      "demand_score": 58.0
+    },
+    {
+      "keyword": "자동차 발수코팅 워셔액",
+      "position": 7,
+      "seeds": 1,
+      "demand_score": 58.0
+    },
+    {
+      "keyword": "자동차 유리막코팅 금액",
+      "position": 7,
+      "seeds": 1,
+      "demand_score": 58.0
+    },
+    {
+      "keyword": "주방 코팅 시트지",
+      "position": 7,
+      "seeds": 1,
+      "demand_score": 58.0
+    },
+    {
+      "keyword": "다이소 유리발수코팅제",
+      "position": 8,
+      "seeds": 1,
+      "demand_score": 52.0
+    },
+    {
+      "keyword": "싱크대 코팅제 다이소",
+      "position": 8,
+      "seeds": 1,
+      "demand_score": 52.0
+    },
+    {
+      "keyword": "욕실 코팅 시공",
+      "position": 8,
+      "seeds": 1,
+      "demand_score": 52.0
+    },
+    {
+      "keyword": "자동차 발수코팅제 사용방법",
+      "position": 8,
+      "seeds": 1,
+      "demand_score": 52.0
+    },
+    {
+      "keyword": "자동차 유리막코팅 장단점",
+      "position": 8,
+      "seeds": 1,
+      "demand_score": 52.0
+    },
+    {
+      "keyword": "주방 코팅 벗겨짐",
+      "position": 8,
+      "seeds": 1,
+      "demand_score": 52.0
+    },
+    {
+      "keyword": "싱크대 코팅 제거",
+      "position": 9,
+      "seeds": 1,
+      "demand_score": 46.0
+    },
+    {
+      "keyword": "욕실 코팅제 비교",
+      "position": 9,
+      "seeds": 1,
+      "demand_score": 46.0
+    },
+    {
+      "keyword": "웁시 발수코팅제",
+      "position": 9,
+      "seeds": 1,
+      "demand_score": 46.0
+    },
+    {
+      "keyword": "자동차 발수코팅제 추천",
+      "position": 9,
+      "seeds": 1,
+      "demand_score": 46.0
+    },
+    {
+      "keyword": "자동차 유리막코팅 셀프 방법",
+      "position": 9,
+      "seeds": 1,
+      "demand_score": 46.0
+    }
+  ]
+}

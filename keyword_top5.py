@@ -37,6 +37,42 @@ _FALLBACK_TIER = ("long", "장기 공략", "신규 콘텐츠부터 구축")
 
 _TIER_ORDER = {"strike": 0, "near": 1, "mid": 2, "long": 3, "locked": 4}
 
+# 자사 브랜드·상품명 토큰. 이걸 포함한 검색어는 사실상 우리 상품만 걸리므로
+# 1위를 해도 SEO 성과가 아니다. 검색하는 사람이 이미 상품을 알고 있다는 뜻이다.
+BRAND_TOKENS = (
+    "퍼마코트",
+    "듀라코트",
+    "리빙코트",
+    "나눔랩",
+    "permacoat",
+    "duracoat",
+    "nanumlab",
+)
+
+
+def brand_tokens_from_config(config=None) -> list[str]:
+    """설정의 스토어명·상품명에서 브랜드 토큰을 추가로 끌어온다."""
+    config = config or load_config()
+    tokens: list[str] = []
+    store = str(config.get("store_name") or "").strip()
+    if store:
+        tokens.append(store)
+    for product in config.get("products") or []:
+        name = str((product or {}).get("name") or "").strip()
+        if name:
+            tokens.append(name)
+    tokens.extend(str(t).strip() for t in (config.get("brand_tokens") or []) if str(t).strip())
+    return tokens
+
+
+def is_brand_keyword(keyword: str, extra_tokens=()) -> bool:
+    """브랜드·상품명이 박힌 검색어인지."""
+    folded = str(keyword or "").replace(" ", "").lower()
+    if not folded:
+        return False
+    tokens = list(BRAND_TOKENS) + [str(t).replace(" ", "").lower() for t in extra_tokens if t]
+    return any(token and token in folded for token in tokens)
+
 
 def _tier_for(rank: int | None, target: int) -> tuple[str, str, str]:
     """현재 순위를 티어로 분류. rank 는 정규화된 값 또는 None(미노출)."""
@@ -59,11 +95,19 @@ def _priority(rank: int | None, target: int) -> float:
     return float(rank - target)
 
 
-def build_top5_plan(rows: list[dict], *, target: int = DEFAULT_TARGET) -> dict:
+def build_top5_plan(
+    rows: list[dict],
+    *,
+    target: int = DEFAULT_TARGET,
+    brand_tokens=(),
+) -> dict:
     """순위 행 목록 → 공략 플랜.
 
     rows 의 각 항목은 ``keyword`` 와 순위 필드(``rank`` 또는 ``last_rank``)를
     가져야 한다. ``product_id`` / ``product_name`` / ``store_name`` 은 있으면 쓴다.
+
+    브랜드 검색어는 따로 표시하고 성과 집계에서 뺀다. 자기 상품명으로 1위를
+    하는 건 검색 유입을 만들지 못하므로 SEO 지표로 쓸 수 없다.
     """
     target = max(1, int(target or DEFAULT_TARGET))
     items: list[dict] = []
@@ -74,6 +118,7 @@ def build_top5_plan(rows: list[dict], *, target: int = DEFAULT_TARGET) -> dict:
         raw = row.get("rank") if "rank" in row else row.get("last_rank")
         rank = normalize_rank(raw)
         tier, tier_label, action = _tier_for(rank, target)
+        brand = is_brand_keyword(keyword, brand_tokens)
         items.append({
             "keyword": keyword,
             "store_name": row.get("store_name") or "",
@@ -85,21 +130,32 @@ def build_top5_plan(rows: list[dict], *, target: int = DEFAULT_TARGET) -> dict:
             "tier": tier,
             "tier_label": tier_label,
             "action": action,
+            "brand": brand,
             "priority": _priority(rank, target),
         })
 
-    items.sort(key=lambda x: (_TIER_ORDER.get(x["tier"], 9), x["priority"], x["keyword"]))
+    # 브랜드 검색어를 뒤로 밀어 일반 검색어가 먼저 공략되게 한다.
+    items.sort(key=lambda x: (x["brand"], _TIER_ORDER.get(x["tier"], 9), x["priority"], x["keyword"]))
     counts = {key: 0 for key in _TIER_ORDER}
+    generic_counts = {key: 0 for key in _TIER_ORDER}
     for item in items:
         counts[item["tier"]] = counts.get(item["tier"], 0) + 1
+        if not item["brand"]:
+            generic_counts[item["tier"]] += 1
 
+    generic = [i for i in items if not i["brand"]]
     return {
         "target": target,
         "built_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "total": len(items),
         "counts": counts,
-        "in_target": counts.get("locked", 0),
-        "queue": [i for i in items if i["tier"] != "locked"],
+        "generic_counts": generic_counts,
+        "generic_total": len(generic),
+        "brand_total": len(items) - len(generic),
+        # 성과는 일반 검색어 기준으로만 센다.
+        "in_target": generic_counts.get("locked", 0),
+        "in_target_brand": counts.get("locked", 0) - generic_counts.get("locked", 0),
+        "queue": [i for i in items if i["tier"] != "locked" and not i["brand"]],
         "items": items,
     }
 
@@ -153,8 +209,13 @@ def collect_rows(
     if not live:
         return rows[:limit] if limit else rows
 
-    # 이미 상위인 키워드를 먼저 재조회한다. 조회 예산이 한정적일 때 이득이 크다.
-    rows.sort(key=lambda r: _priority(normalize_rank(r.get("last_rank")), DEFAULT_TARGET))
+    # 조회 예산이 한정적이므로 일반 검색어를, 그중에서도 상위인 것부터 재조회한다.
+    # 브랜드 검색어는 이미 1위라 다시 재도 얻는 정보가 없다.
+    tokens = brand_tokens_from_config(config)
+    rows.sort(key=lambda r: (
+        is_brand_keyword(r.get("keyword"), tokens),
+        _priority(normalize_rank(r.get("last_rank")), DEFAULT_TARGET),
+    ))
     if limit:
         rows = rows[:limit]
 
@@ -177,17 +238,21 @@ def collect_rows(
 def render_report(plan: dict) -> str:
     target = plan["target"]
     counts = plan["counts"]
+    generic = plan.get("generic_counts") or counts
     lines = [
         f"■ {target}위권 진입 공략 플랜  ({plan['built_at']})",
-        f"  전체 {plan['total']}개 · {target}위권 달성 {plan['in_target']}개",
-        f"  즉시 {counts.get('strike', 0)} · 단기 {counts.get('near', 0)}"
-        f" · 중기 {counts.get('mid', 0)} · 장기 {counts.get('long', 0)}",
+        f"  일반 검색어 {plan.get('generic_total', plan['total'])}개"
+        f" · {target}위권 달성 {plan['in_target']}개",
+        f"  즉시 {generic.get('strike', 0)} · 단기 {generic.get('near', 0)}"
+        f" · 중기 {generic.get('mid', 0)} · 장기 {generic.get('long', 0)}",
+        f"  (브랜드 검색어 {plan.get('brand_total', 0)}개는 집계 제외"
+        f" — {target}위권 {plan.get('in_target_brand', 0)}개)",
         "",
     ]
     shown = {"locked": "✅ 이미 목표 달성", "strike": "🔥 즉시 공략", "near": "⚡ 단기 공략",
              "mid": "🌱 중기 공략", "long": "🧱 장기 공략"}
     for tier in ("locked", "strike", "near", "mid", "long"):
-        group = [i for i in plan["items"] if i["tier"] == tier]
+        group = [i for i in plan["items"] if i["tier"] == tier and not i.get("brand")]
         if not group:
             continue
         lines.append(f"{shown[tier]} ({len(group)}개)")
@@ -197,6 +262,14 @@ def render_report(plan: dict) -> str:
             lines.append(f"    {item['rank_label']:>18}  {gap:>9}  {item['keyword']}  [{name}]")
             if tier not in ("locked",):
                 lines.append(f"{'':>32}→ {item['action']}")
+        lines.append("")
+
+    brand = [i for i in plan["items"] if i.get("brand")]
+    if brand:
+        lines.append(f"🏷️ 브랜드 검색어 ({len(brand)}개) — 참고용, 성과 아님")
+        for item in brand:
+            name = item["product_name"] or item["product_id"] or "-"
+            lines.append(f"    {item['rank_label']:>18}  {item['keyword']}  [{name}]")
         lines.append("")
     return "\n".join(lines)
 
@@ -250,8 +323,16 @@ def block_keyword(keyword: str, reason: str = "") -> bool:
 
 
 def focus_keywords_from_plan(plan: dict, *, tiers=("strike", "near", "mid"), limit: int | None = None) -> list[str]:
-    """플랜에서 트래픽을 몰아줄 키워드를 공략 순서대로 뽑는다."""
-    picks = [i["keyword"] for i in plan.get("items") or [] if i.get("tier") in tiers]
+    """플랜에서 트래픽을 몰아줄 키워드를 공략 순서대로 뽑는다.
+
+    브랜드 검색어는 제외한다. 이미 1위인 자사 상품명에 트래픽을 쓰면 검색
+    유입이 늘지 않는다.
+    """
+    picks = [
+        i["keyword"]
+        for i in plan.get("items") or []
+        if i.get("tier") in tiers and not i.get("brand")
+    ]
     return picks[:limit] if limit else picks
 
 
@@ -319,7 +400,7 @@ def main(argv=None) -> int:
         limit=args.limit,
         logger=log if args.live else None,
     )
-    plan = build_top5_plan(rows, target=args.target)
+    plan = build_top5_plan(rows, target=args.target, brand_tokens=brand_tokens_from_config(config))
     path = save_plan(plan)
 
     focus: list[str] = []
