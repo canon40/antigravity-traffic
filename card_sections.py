@@ -180,8 +180,9 @@ def _adaptive_strength(image: Image.Image, *, floor: int = 150) -> int:
     상품 사진은 흰 배경 스튜디오 컷이 많다. 고정 세기로 덮으면 흰 글자가
     밝은 사진에 묻히므로, 평균 밝기가 높을수록 더 짙게 덮는다.
     """
-    grey = image.convert("L").resize((32, 32))
-    mean = sum(grey.getdata()) / 1024
+    histogram = image.convert("L").resize((32, 32)).histogram()
+    total = sum(histogram) or 1
+    mean = sum(level * count for level, count in enumerate(histogram)) / total
     # 밝기 0 → floor, 255 → 225 로 선형 증가.
     return int(min(225, floor + (225 - floor) * (mean / 255)))
 
@@ -337,7 +338,9 @@ def render_card(card: Card, theme: Theme, *, seed: int = 0) -> Image.Image:
         return image
 
     if layout == "hero":
-        band = card.image_height or 340
+        # 세로 사진이 원본인 경우가 많다. 띠가 너무 납작하면 중앙 크롭에서
+        # 피사체가 잘려 무엇을 찍었는지 알 수 없게 된다.
+        band = card.image_height or 420
         height = band + text_h + MARGIN
         image = Image.new("RGB", (WIDTH, int(height)), theme.bg)
         visual = _visual((WIDTH, band), theme, source=card.image, seed=seed)
