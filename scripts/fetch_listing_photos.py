@@ -127,10 +127,103 @@ def harvest(key: str, url: str, *, limit: int = 6) -> list[str]:
     return saved
 
 
+def _product_names() -> dict[str, str]:
+    """상품키 → 등록 상품명. API 검색 질의로 쓴다."""
+    from rank_tracker import load_config
+
+    by_id = {
+        str(item.get("id")): str(item.get("name") or "")
+        for item in (load_config().get("products") or [])
+    }
+    names: dict[str, str] = {}
+    for key, url in OFFICIAL_STORE_URLS.items():
+        match = re.search(r"/products/(\d+)", url)
+        if match:
+            names[key] = by_id.get(match.group(1), "")
+    return names
+
+
+def harvest_via_api(key: str, *, limit: int = 6) -> list[str]:
+    """검색 API 로 우리 상품을 찾아 이미지를 받는다.
+
+    스토어 페이지가 429 로 막혔을 때의 우회로다. 단, API 는 상품당 대표
+    이미지 하나만 돌려주므로 상세 갤러리 전체를 받을 수는 없다.
+    """
+    from rank_tracker import _naver_api_credentials
+
+    cid, secret = _naver_api_credentials()
+    if not cid or not secret:
+        print("  NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 이 없다. .env 에 넣어야 한다.")
+        return []
+
+    product_id = re.search(r"/products/(\d+)", OFFICIAL_STORE_URLS.get(key, "") or "")
+    if not product_id:
+        print(f"  {key}: 상품 ID 를 찾지 못했다.")
+        return []
+    product_id = product_id.group(1)
+
+    query = _product_names().get(key) or ""
+    if not query:
+        print(f"  {key}: 상품명을 찾지 못했다.")
+        return []
+
+    print(f"[{key}] API 검색: {query}")
+    try:
+        response = requests.get(
+            "https://openapi.naver.com/v1/search/shop.json",
+            params={"query": query, "display": 100, "sort": "sim"},
+            headers={
+                "X-Naver-Client-Id": cid,
+                "X-Naver-Client-Secret": secret,
+                "User-Agent": HEADERS["User-Agent"],
+            },
+            timeout=20,
+        )
+    except requests.RequestException as error:
+        print(f"  API 요청 실패: {error}")
+        return []
+    if response.status_code != 200:
+        print(f"  API HTTP {response.status_code}: {response.text[:200]}")
+        return []
+
+    for item in response.json().get("items") or []:
+        if product_id not in (item.get("link") or "") and product_id != str(
+            item.get("productId") or ""
+        ):
+            continue
+        raw = (item.get("image") or "").replace("\\/", "/")
+        if not raw:
+            continue
+        # 썸네일 파라미터를 떼면 원본이 내려온다. 카드 배경은 860px 이상 필요하다.
+        url = _RESIZE_SUFFIX.sub("", raw)
+        ext = os.path.splitext(url.split("?")[0])[1] or ".jpg"
+        dest = os.path.join(photos_dir(), f"{key}_1{ext}")
+        if not download(url, dest):
+            continue
+        try:
+            from PIL import Image
+
+            with Image.open(dest) as opened:
+                print(f"    저장 {os.path.basename(dest)}  {opened.width}x{opened.height}")
+                if opened.width < 860:
+                    print("    주의: 폭이 860px 미만이라 카드 배경으로는 흐릴 수 있다.")
+        except Exception:
+            pass
+        return [dest]
+
+    print(f"  검색 결과 100건 안에 상품 {product_id} 가 없다. 순위가 낮으면 못 찾는다.")
+    return []
+
+
 def main(argv=None) -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description="리스팅 상품 사진 내려받기")
+    parser.add_argument(
+        "--via-api",
+        action="store_true",
+        help="스토어 페이지가 429 일 때 검색 API 로 대표 이미지만 받는다",
+    )
     parser.add_argument("--product", action="append", help="living/car/bike")
     parser.add_argument("--limit", type=int, default=6, help="상품당 최대 장수")
     parser.add_argument("--url", help="URL 직접 지정 (--product 하나와 함께)")
@@ -147,7 +240,10 @@ def main(argv=None) -> int:
 
     total: list[str] = []
     for key, url in targets.items():
-        total.extend(harvest(key, url, limit=args.limit))
+        if args.via_api:
+            total.extend(harvest_via_api(key, limit=args.limit))
+        else:
+            total.extend(harvest(key, url, limit=args.limit))
 
     if not total:
         print(
