@@ -12,9 +12,10 @@ from __future__ import annotations
 
 import json
 import os
+import random
 from dataclasses import dataclass, field
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from app_resources import get_storage_dir
 
@@ -37,12 +38,24 @@ class Theme:
     accent: str = "#2563EB"
     accent_soft: str = "#EFF6FF"
     line: str = "#E5E7EB"
+    # 이미지 위에 글자를 올릴 때 쓰는 색. 배경이 어두워지므로 반전시킨다.
+    ink_on_image: str = "#FFFFFF"
+    muted_on_image: str = "#E5E7EB"
+    # 사진이 없을 때 대신 깔 그라디언트.
+    grad_from: str = "#1E3A8A"
+    grad_to: str = "#2563EB"
 
 
 THEMES = {
-    "living": Theme(accent="#0F9488", accent_soft="#ECFDF5"),
-    "car": Theme(accent="#1D4ED8", accent_soft="#EFF6FF"),
-    "bike": Theme(accent="#B91C1C", accent_soft="#FEF2F2"),
+    "living": Theme(
+        accent="#0F9488", accent_soft="#ECFDF5", grad_from="#0F766E", grad_to="#14B8A6"
+    ),
+    "car": Theme(
+        accent="#1D4ED8", accent_soft="#EFF6FF", grad_from="#1E3A8A", grad_to="#3B82F6"
+    ),
+    "bike": Theme(
+        accent="#B91C1C", accent_soft="#FEF2F2", grad_from="#7F1D1D", grad_to="#DC2626"
+    ),
 }
 
 
@@ -90,6 +103,120 @@ def _text_block(draw, xy, text, font, fill, max_width, leading) -> int:
     return y
 
 
+def _rgb(value: str) -> tuple[int, int, int]:
+    value = value.lstrip("#")
+    return tuple(int(value[i : i + 2], 16) for i in (0, 2, 4))  # type: ignore[return-value]
+
+
+def _gradient(size: tuple[int, int], start: str, end: str) -> Image.Image:
+    """대각선 그라디언트. 작게 그려 확대하면 빠르고 결과도 같다."""
+    r1, g1, b1 = _rgb(start)
+    r2, g2, b2 = _rgb(end)
+    small = Image.new("RGB", (64, 64))
+    pixels = small.load()
+    for y in range(64):
+        for x in range(64):
+            t = (x + y) / 126
+            pixels[x, y] = (
+                int(r1 + (r2 - r1) * t),
+                int(g1 + (g2 - g1) * t),
+                int(b1 + (b2 - b1) * t),
+            )
+    return small.resize(size, Image.LANCZOS)
+
+
+def _beading(image: Image.Image, seed: int = 0) -> Image.Image:
+    """물방울이 맺힌 듯한 모티프.
+
+    코팅제의 핵심 효용이 비딩이라 배경 장식으로 그대로 쓸 수 있다. 사진을
+    구하지 못한 상태에서도 제품 성격이 드러난다.
+    """
+    width, height = image.size
+    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    rng = random.Random(seed or 7)
+    for _ in range(int(width * height / 5200)):
+        radius = rng.randint(6, 34)
+        x = rng.randint(-radius, width + radius)
+        y = rng.randint(-radius, height + radius)
+        # 방울 몸체는 아주 옅게, 위쪽 하이라이트로 볼륨을 만든다.
+        draw.ellipse(
+            [x - radius, y - radius, x + radius, y + radius],
+            fill=(255, 255, 255, rng.randint(16, 40)),
+        )
+        hi = max(2, radius // 3)
+        draw.ellipse(
+            [
+                x - radius * 0.45 - hi,
+                y - radius * 0.5 - hi,
+                x - radius * 0.45 + hi,
+                y - radius * 0.5 + hi,
+            ],
+            fill=(255, 255, 255, rng.randint(70, 120)),
+        )
+    layer = layer.filter(ImageFilter.GaussianBlur(0.6))
+    base = image.convert("RGBA")
+    base.alpha_composite(layer)
+    return base.convert("RGB")
+
+
+def _scrim(image: Image.Image, *, strength: int = 150, top_down: bool = False) -> Image.Image:
+    """글자 가독성용 어두운 덮개. 이미지 위 텍스트에는 반드시 필요하다."""
+    width, height = image.size
+    overlay = Image.new("L", (1, height))
+    pixels = overlay.load()
+    for y in range(height):
+        t = (y / max(1, height - 1)) if not top_down else 1 - (y / max(1, height - 1))
+        # 아래쪽(또는 위쪽)으로 갈수록 짙게 — 텍스트가 놓이는 쪽을 덮는다.
+        pixels[0, y] = int(strength * (0.35 + 0.65 * t))
+    mask = overlay.resize((width, height))
+    dark = Image.new("RGB", (width, height), (0, 0, 0))
+    return Image.composite(dark, image.convert("RGB"), mask)
+
+
+def _resolve_image_path(source: str) -> str | None:
+    if not source:
+        return None
+    if os.path.isabs(source) and os.path.exists(source):
+        return source
+    for base in (get_storage_dir(), os.path.dirname(os.path.abspath(__file__))):
+        path = os.path.join(base, source)
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def _cover(source: str, size: tuple[int, int]) -> Image.Image | None:
+    """비율 유지하며 채우고 중앙 크롭. CSS object-fit: cover 와 같다."""
+    path = _resolve_image_path(source)
+    if not path:
+        return None
+    try:
+        with Image.open(path) as handle:
+            photo = handle.convert("RGB")
+    except OSError:
+        return None
+    target_w, target_h = size
+    scale = max(target_w / photo.width, target_h / photo.height)
+    resized = photo.resize(
+        (max(1, round(photo.width * scale)), max(1, round(photo.height * scale))),
+        Image.LANCZOS,
+    )
+    left = (resized.width - target_w) // 2
+    top = (resized.height - target_h) // 2
+    return resized.crop((left, top, left + target_w, top + target_h))
+
+
+def _visual(
+    size: tuple[int, int], theme: Theme, *, source: str = "", seed: int = 0
+) -> Image.Image:
+    """카드용 시각 요소. 사진이 있으면 사진, 없으면 그라디언트 + 비딩."""
+    photo = _cover(source, size) if source else None
+    if photo is not None:
+        return photo
+    return _beading(_gradient(size, theme.grad_from, theme.grad_to), seed=seed)
+
+
 @dataclass
 class Card:
     """카드 한 장의 내용."""
@@ -99,77 +226,127 @@ class Card:
     body: str = ""
     bullets: list[str] = field(default_factory=list)
     note: str = ""
+    # plain: 기존 흰 배경 / hero: 위쪽 이미지 띠 / overlay: 이미지 위 텍스트
+    layout: str = "plain"
+    image: str = ""
+    image_height: int = 0
 
 
-def render_card(card: Card, theme: Theme) -> Image.Image:
-    """내용 길이에 맞춰 높이를 계산해 카드를 그린다."""
-    inner = WIDTH - MARGIN * 2
-    probe = Image.new("RGB", (WIDTH, 10), theme.bg)
-    draw = ImageDraw.Draw(probe)
+def _fonts() -> dict:
+    return {
+        "eyebrow": _font(24, bold=True),
+        "title": _font(46, bold=True),
+        "body": _font(28),
+        "bullet": _font(28),
+        "note": _font(22),
+    }
 
-    f_eyebrow = _font(24, bold=True)
-    f_title = _font(46, bold=True)
-    f_body = _font(28)
-    f_bullet = _font(28)
-    f_note = _font(22)
 
-    height = MARGIN
+def _text_height(draw, card: Card, fonts: dict, inner: int) -> int:
+    """본문 영역이 차지할 높이. 카드 높이를 미리 정하는 데 쓴다."""
+    height = 0
     if card.eyebrow:
         height += 40
     if card.title:
-        height += len(_wrap(draw, card.title, f_title, inner)) * 62 + 18
+        height += len(_wrap(draw, card.title, fonts["title"], inner)) * 62 + 18
     if card.body:
-        height += len(_wrap(draw, card.body, f_body, inner)) * 44 + 12
+        height += len(_wrap(draw, card.body, fonts["body"], inner)) * 44 + 12
     if card.bullets:
         height += 14
         for bullet in card.bullets:
-            height += len(_wrap(draw, bullet, f_bullet, inner - 46)) * 42 + 20
+            height += len(_wrap(draw, bullet, fonts["bullet"], inner - 46)) * 42 + 20
     if card.note:
-        height += 24 + len(_wrap(draw, card.note, f_note, inner - 40)) * 34 + 32
-    height += MARGIN
+        height += 24 + len(_wrap(draw, card.note, fonts["note"], inner - 40)) * 34 + 32
+    return height
 
-    image = Image.new("RGB", (WIDTH, int(height)), theme.bg)
-    draw = ImageDraw.Draw(image)
 
-    # 왼쪽 강조 바 — 카드가 여러 장 이어질 때 시각적 리듬을 만든다.
-    draw.rectangle([0, 0, 6, image.height], fill=theme.accent)
+def _draw_text(
+    draw, card: Card, theme: Theme, fonts: dict, inner: int, y: int, *, on_image: bool
+) -> int:
+    ink = theme.ink_on_image if on_image else theme.ink
+    muted = theme.muted_on_image if on_image else theme.muted
+    # 이미지 위에서는 accent 가 배경에 묻히므로 흰색으로 대체한다.
+    mark = theme.ink_on_image if on_image else theme.accent
 
-    y = MARGIN
     if card.eyebrow:
-        draw.text((MARGIN, y), card.eyebrow, font=f_eyebrow, fill=theme.accent)
+        draw.text((MARGIN, y), card.eyebrow, font=fonts["eyebrow"], fill=mark)
         y += 40
     if card.title:
-        y = _text_block(draw, (MARGIN, y), card.title, f_title, theme.ink, inner, 62) + 18
+        y = _text_block(draw, (MARGIN, y), card.title, fonts["title"], ink, inner, 62) + 18
     if card.body:
-        y = _text_block(draw, (MARGIN, y), card.body, f_body, theme.muted, inner, 44) + 12
+        y = _text_block(draw, (MARGIN, y), card.body, fonts["body"], muted, inner, 44) + 12
 
     if card.bullets:
         y += 14
         for bullet in card.bullets:
             cy = y + 14
-            draw.ellipse([MARGIN, cy, MARGIN + 12, cy + 12], fill=theme.accent)
-            y = _text_block(
-                draw, (MARGIN + 46, y), bullet, f_bullet, theme.ink, inner - 46, 42
-            ) + 20
+            draw.ellipse([MARGIN, cy, MARGIN + 12, cy + 12], fill=mark)
+            y = (
+                _text_block(
+                    draw, (MARGIN + 46, y), bullet, fonts["bullet"], ink, inner - 46, 42
+                )
+                + 20
+            )
 
     if card.note:
         y += 24
-        lines = _wrap(draw, card.note, f_note, inner - 40)
+        lines = _wrap(draw, card.note, fonts["note"], inner - 40)
         box_h = len(lines) * 34 + 36
-        draw.rounded_rectangle(
-            [MARGIN, y, WIDTH - MARGIN, y + box_h], radius=12, fill=theme.accent_soft
-        )
+        box = [MARGIN, y, WIDTH - MARGIN, y + box_h]
+        if on_image:
+            draw.rounded_rectangle(box, radius=12, outline=theme.ink_on_image, width=2)
+        else:
+            draw.rounded_rectangle(box, radius=12, fill=theme.accent_soft)
         ny = y + 18
         for line in lines:
-            draw.text((MARGIN + 20, ny), line, font=f_note, fill=theme.ink)
+            draw.text((MARGIN + 20, ny), line, font=fonts["note"], fill=ink)
             ny += 34
+        y += box_h
 
+    return y
+
+
+def render_card(card: Card, theme: Theme, *, seed: int = 0) -> Image.Image:
+    """내용 길이에 맞춰 높이를 계산해 카드를 그린다."""
+    inner = WIDTH - MARGIN * 2
+    fonts = _fonts()
+    probe = ImageDraw.Draw(Image.new("RGB", (WIDTH, 10), theme.bg))
+    text_h = _text_height(probe, card, fonts, inner)
+    layout = (card.layout or "plain").lower()
+
+    if layout == "overlay":
+        # 카드 전체가 이미지. 여백을 넉넉히 줘야 사진 위에서 글자가 읽힌다.
+        height = text_h + MARGIN * 2 + 40
+        image = _visual((WIDTH, height), theme, source=card.image, seed=seed)
+        image = _scrim(image, strength=165)
+        draw = ImageDraw.Draw(image)
+        draw.rectangle([0, 0, 6, height], fill=theme.accent)
+        _draw_text(draw, card, theme, fonts, inner, MARGIN + 20, on_image=True)
+        return image
+
+    if layout == "hero":
+        band = card.image_height or 340
+        height = band + text_h + MARGIN
+        image = Image.new("RGB", (WIDTH, int(height)), theme.bg)
+        visual = _visual((WIDTH, band), theme, source=card.image, seed=seed)
+        image.paste(visual, (0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle([0, 0, 6, image.height], fill=theme.accent)
+        _draw_text(draw, card, theme, fonts, inner, band + 40, on_image=False)
+        return image
+
+    height = text_h + MARGIN * 2
+    image = Image.new("RGB", (WIDTH, int(height)), theme.bg)
+    draw = ImageDraw.Draw(image)
+    # 왼쪽 강조 바 — 카드가 여러 장 이어질 때 시각적 리듬을 만든다.
+    draw.rectangle([0, 0, 6, image.height], fill=theme.accent)
+    _draw_text(draw, card, theme, fonts, inner, MARGIN, on_image=False)
     return image
 
 
 def render_section(cards: list[Card], theme: Theme, *, gap: int = 24) -> Image.Image:
     """카드를 세로로 이어 붙인 한 장의 섹션 이미지."""
-    rendered = [render_card(card, theme) for card in cards]
+    rendered = [render_card(card, theme, seed=index + 1) for index, card in enumerate(cards)]
     total = sum(image.height for image in rendered) + gap * (len(rendered) - 1)
     canvas = Image.new("RGB", (WIDTH, total), theme.line)
     y = 0
@@ -214,6 +391,9 @@ def build_from_spec(spec: dict | None = None) -> list[str]:
                 body=item.get("body", ""),
                 bullets=item.get("bullets") or [],
                 note=item.get("note", ""),
+                layout=item.get("layout", "plain"),
+                image=item.get("image", ""),
+                image_height=int(item.get("image_height") or 0),
             )
             for item in block.get("cards") or []
         ]
@@ -221,7 +401,7 @@ def build_from_spec(spec: dict | None = None) -> list[str]:
             continue
         written.append(save(render_section(cards, theme), f"{key}_section.jpg"))
         for index, card in enumerate(cards, 1):
-            written.append(save(render_card(card, theme), f"{key}_card{index}.jpg"))
+            written.append(save(render_card(card, theme, seed=index), f"{key}_card{index}.jpg"))
     return written
 
 
