@@ -174,6 +174,18 @@ def _scrim(image: Image.Image, *, strength: int = 150, top_down: bool = False) -
     return Image.composite(dark, image.convert("RGB"), mask)
 
 
+def _adaptive_strength(image: Image.Image, *, floor: int = 150) -> int:
+    """사진 밝기에 맞춘 덮개 세기.
+
+    상품 사진은 흰 배경 스튜디오 컷이 많다. 고정 세기로 덮으면 흰 글자가
+    밝은 사진에 묻히므로, 평균 밝기가 높을수록 더 짙게 덮는다.
+    """
+    grey = image.convert("L").resize((32, 32))
+    mean = sum(grey.getdata()) / 1024
+    # 밝기 0 → floor, 255 → 225 로 선형 증가.
+    return int(min(225, floor + (225 - floor) * (mean / 255)))
+
+
 def _resolve_image_path(source: str) -> str | None:
     if not source:
         return None
@@ -318,7 +330,7 @@ def render_card(card: Card, theme: Theme, *, seed: int = 0) -> Image.Image:
         # 카드 전체가 이미지. 여백을 넉넉히 줘야 사진 위에서 글자가 읽힌다.
         height = text_h + MARGIN * 2 + 40
         image = _visual((WIDTH, height), theme, source=card.image, seed=seed)
-        image = _scrim(image, strength=165)
+        image = _scrim(image, strength=_adaptive_strength(image))
         draw = ImageDraw.Draw(image)
         draw.rectangle([0, 0, 6, height], fill=theme.accent)
         _draw_text(draw, card, theme, fonts, inner, MARGIN + 20, on_image=True)
@@ -378,12 +390,30 @@ def load_spec() -> dict:
         return json.load(handle)
 
 
-def build_from_spec(spec: dict | None = None) -> list[str]:
+def available_photos(key: str) -> list[str]:
+    """photos/ 에 놓인 해당 상품 사진. `living_1.jpg` 처럼 상품키로 시작해야 한다.
+
+    사진을 넣기만 하면 잡히도록 해서, 정의 파일을 매번 고치지 않아도 되게 한다.
+    """
+    folder = os.path.join(get_storage_dir(), "photos")
+    if not os.path.isdir(folder):
+        return []
+    names = [
+        name
+        for name in sorted(os.listdir(folder))
+        if name.lower().startswith(f"{key}_")
+        and name.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+    ]
+    return [os.path.join(folder, name) for name in names]
+
+
+def build_from_spec(spec: dict | None = None, *, auto_photos: bool = True) -> list[str]:
     """정의 파일에 있는 모든 상품의 카드 섹션을 뽑는다."""
     spec = spec or load_spec()
     written: list[str] = []
     for key, block in (spec.get("products") or {}).items():
         theme = THEMES.get(key, Theme())
+        pool = available_photos(key) if auto_photos else []
         cards = [
             Card(
                 eyebrow=item.get("eyebrow", ""),
@@ -399,6 +429,12 @@ def build_from_spec(spec: dict | None = None) -> list[str]:
         ]
         if not cards:
             continue
+
+        # 사진은 시각 요소를 쓰는 카드에만, 놓인 순서대로 배분한다.
+        for card in cards:
+            if card.image or card.layout not in ("overlay", "hero") or not pool:
+                continue
+            card.image = pool.pop(0)
         written.append(save(render_section(cards, theme), f"{key}_section.jpg"))
         for index, card in enumerate(cards, 1):
             written.append(save(render_card(card, theme, seed=index), f"{key}_card{index}.jpg"))
@@ -410,6 +446,11 @@ def main(argv=None) -> int:
 
     parser = argparse.ArgumentParser(description="상세페이지 카드 섹션 생성")
     parser.add_argument("--product", action="append", help="특정 상품만 (living/car/bike)")
+    parser.add_argument(
+        "--no-photos",
+        action="store_true",
+        help="photos/ 사진을 무시하고 그라디언트 배경으로만 뽑는다",
+    )
     args = parser.parse_args(argv)
 
     spec = load_spec()
@@ -419,7 +460,11 @@ def main(argv=None) -> int:
             "products": {k: v for k, v in (spec.get("products") or {}).items() if k in wanted}
         }
 
-    paths = build_from_spec(spec)
+    for key in (spec.get("products") or {}):
+        count = 0 if args.no_photos else len(available_photos(key))
+        print(f"{key:8} photos/ 사진 {count}장")
+
+    paths = build_from_spec(spec, auto_photos=not args.no_photos)
     if not paths:
         print("생성할 카드가 없다. data/card_sections.json 을 확인한다.")
         return 1

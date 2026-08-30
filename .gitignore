@@ -65,3 +65,6 @@ _titles.txt
 _comp.txt
 
 generated_cards/
+
+# 스토어에서 다시 받을 수 있는 상품 사진 — 저장소는 가볍게 유지한다
+photos/
