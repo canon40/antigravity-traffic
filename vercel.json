@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "framework": null,
   "installCommand": "pip install -r requirements-vercel-proxy.txt",
   "rewrites": [
     {
