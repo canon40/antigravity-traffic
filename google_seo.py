@@ -200,6 +200,12 @@ def build_google_seo(*, logger: Logger = None, base_url: str | None = None) -> d
     (products_dir / "index.html").write_text(render_products_index(products, config, base=base), encoding="utf-8")
     (_STATIC / "sitemap.xml").write_text(build_sitemap_xml(landing_urls), encoding="utf-8")
     (_STATIC / "robots.txt").write_text(build_robots_txt(base), encoding="utf-8")
+    try:
+        from visibility import build_visibility
+
+        build_visibility(base_url=base)
+    except Exception:
+        pass
 
     msg = f"🌐 구글 SEO: 상품 {written}페이지 · sitemap {len(landing_urls)}URL"
     if removed:

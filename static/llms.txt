@@ -1,0 +1,18 @@
+# 나눔랩
+
+> 나눔랩 스마트스토어 코팅 상품의 공식 사실입니다. 가격과 성능 수치는 적지 않습니다.
+
+## 브랜드
+- 이름: 나눔랩
+- 스마트스토어: https://smartstore.naver.com/nanumlab
+- 공식 안내: https://permacoat.shop/geo
+- 질문과 답: https://permacoat.shop/answers
+
+## 상품
+- 듀라코트 리빙코트: 가구·욕실·타일용 코팅. 안내 https://permacoat.shop/p/10713170202 · 스토어 https://smartstore.naver.com/nanumlab/products/10713170202
+- 퍼마코트 바이크: 오토바이 전용 코팅제. 안내 https://permacoat.shop/p/12639296730 · 스토어 https://smartstore.naver.com/nanumlab/products/12639296730
+- 퍼마코트 자동차: 차량용 유리막코팅제. 안내 https://permacoat.shop/p/12809532969 · 스토어 https://smartstore.naver.com/nanumlab/products/12809532969
+
+## 선택 링크
+- 상품 목록: https://permacoat.shop/products
+- sitemap: https://permacoat.shop/sitemap.xml

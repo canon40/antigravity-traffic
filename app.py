@@ -513,6 +513,54 @@ def blog_studio_page():
     return resp
 
 
+@app.route("/llms.txt")
+def llms_txt():
+    path = _ROOT / "static" / "llms.txt"
+    if not path.is_file():
+        from visibility import build_visibility
+
+        build_visibility()
+    return send_from_directory(_ROOT / "static", "llms.txt", mimetype="text/plain")
+
+
+@app.route("/answers")
+@app.route("/answers/")
+def answers_page():
+    path = _ROOT / "static" / "answers.html"
+    if not path.is_file():
+        from visibility import build_visibility
+
+        build_visibility()
+    return send_from_directory(_ROOT / "static", "answers.html")
+
+
+@app.route("/geo")
+@app.route("/geo/")
+def geo_page():
+    path = _ROOT / "static" / "geo.html"
+    if not path.is_file():
+        from visibility import build_visibility
+
+        build_visibility()
+    return send_from_directory(_ROOT / "static", "geo.html")
+
+
+@app.route("/api/visibility/build", methods=["POST"])
+def api_visibility_build():
+    try:
+        from google_seo import build_google_seo
+        from visibility import build_visibility
+
+        data = request.get_json(silent=True) or {}
+        base = (data.get("base_url") or "").strip() or None
+        seo = build_google_seo(logger=add_log, base_url=base)
+        vis = build_visibility(base_url=base)
+        return jsonify({"success": True, **seo, **vis})
+    except Exception as exc:
+        add_log(traceback.format_exc())
+        return _json_error("/api/visibility/build", exc)
+
+
 @app.route("/sitemap.xml")
 def sitemap_xml():
     path = _ROOT / "static" / "sitemap.xml"

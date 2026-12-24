@@ -31,6 +31,18 @@
       "destination": "/static/sitemap.xml"
     },
     {
+      "source": "/llms.txt",
+      "destination": "/static/llms.txt"
+    },
+    {
+      "source": "/answers",
+      "destination": "/static/answers.html"
+    },
+    {
+      "source": "/geo",
+      "destination": "/static/geo.html"
+    },
+    {
       "source": "/products",
       "destination": "/static/products/index.html"
     },

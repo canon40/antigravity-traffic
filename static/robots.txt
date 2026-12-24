@@ -2,4 +2,7 @@ User-agent: *
 Allow: /
 Allow: /p/
 Allow: /products
+Allow: /llms.txt
+Allow: /geo
+Allow: /answers
 Sitemap: https://permacoat.shop/sitemap.xml

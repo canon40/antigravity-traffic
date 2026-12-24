@@ -354,6 +354,7 @@
             <button class="tab-btn active" data-tab="tab-dashboard" data-ws="both">대시보드</button>
             <button class="tab-btn" data-tab="tab-chart" data-ws="traffic-only">순위 그래프</button>
             <button class="tab-btn" data-tab="tab-seo" data-ws="traffic-only">SEO 체크</button>
+            <button class="tab-btn" data-tab="tab-visibility" data-ws="traffic-only">SEO·GEO·AEO·LLMEO</button>
             <button class="tab-btn" data-tab="tab-blog" data-ws="traffic-only">블로그</button>
             <button class="tab-btn" data-tab="tab-local" data-ws="traffic-only">로컬 실행</button>
             <button class="tab-btn" data-tab="tab-javis" data-ws="javis-only">JARVIS</button>
@@ -440,6 +441,25 @@
                     순위 그래프는 「지금 추적」 후 표시됩니다.<br>
                     PC에서는 <code style="color:#93c5fd;">python scripts/rank_daily.py</code>로 전체 키워드 일괄 추적 가능
                 </div>
+            </div>
+        </div>
+
+        <div id="tab-visibility" class="tab-content">
+            <div class="glass-panel">
+                <h3 style="font-size:0.95rem;margin-bottom:10px;">검색 노출 페이지</h3>
+                <p style="font-size:0.78rem;color:var(--text-sub);margin-bottom:12px;">SEO는 상품 랜딩, GEO는 브랜드 사실, AEO는 질문과 답, LLMEO는 llms.txt입니다. 확인된 상품 이름과 분류만 적습니다.</p>
+                <div class="btn-grid">
+                    <button class="btn" style="background:#0f766e;" onclick="buildVisibility()">
+                        <i class="fa-solid fa-layer-group"></i> 노출 페이지 만들기
+                    </button>
+                </div>
+                <div id="visibilityBox" class="sidebar-mini" style="margin-top:12px;">아직 만들지 않았습니다.</div>
+                <p style="margin-top:12px;font-size:0.78rem;line-height:1.7;">
+                    <a href="/geo" style="color:#93c5fd">/geo</a> ·
+                    <a href="/answers" style="color:#93c5fd">/answers</a> ·
+                    <a href="/llms.txt" style="color:#93c5fd">/llms.txt</a> ·
+                    <a href="/products" style="color:#93c5fd">/products</a>
+                </p>
             </div>
         </div>
 
@@ -770,12 +790,13 @@
             document.getElementById(tabId).classList.add('active');
             if (tabId.startsWith('tab-javis')) {
                 if (currentWorkspace !== 'javis') setWorkspace('javis');
-            } else if (['tab-chart', 'tab-seo', 'tab-blog', 'tab-local'].includes(tabId)) {
+            } else if (['tab-chart', 'tab-seo', 'tab-visibility', 'tab-blog', 'tab-local'].includes(tabId)) {
                 if (currentWorkspace !== 'traffic') setWorkspace('traffic');
             }
             if (tabId === 'tab-chart') setTimeout(() => loadChart(), 0);
             if (tabId === 'tab-report') loadReport();
             if (tabId === 'tab-seo') loadLatestAudit();
+            if (tabId === 'tab-visibility') loadVisibility();
             if (tabId === 'tab-blog') initBlogTab();
             if (tabId === 'tab-javis' || tabId === 'tab-javis-bridge') loadProgramHub('javis');
             if (tabId === 'tab-local') loadProgramHub('traffic');
@@ -1496,6 +1517,26 @@ const HUB_INLINE = {"/api/status": {"running": false, "traffic_running": false, 
                 showToast(fixN ? `SEO 평균 ${data.audit.summary.average_score}점 · 자동 보완 ${fixN}건` : `SEO 평균 ${data.audit.summary.average_score}점`);
             } else {
                 showToast(data.error || 'SEO 점검 실패');
+            }
+        }
+
+        async function loadVisibility() {
+            const box = document.getElementById('visibilityBox');
+            if (!box) return;
+            box.innerHTML = '공개 주소: <a href="/geo" style="color:#93c5fd">GEO</a> · <a href="/answers" style="color:#93c5fd">AEO</a> · <a href="/llms.txt" style="color:#93c5fd">LLMEO</a> · <a href="/sitemap.xml" style="color:#93c5fd">SEO sitemap</a>';
+        }
+
+        async function buildVisibility() {
+            showToast('검색 노출 페이지 생성 중...');
+            try {
+                const res = await fetch('/api/visibility/build', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+                const data = await res.json();
+                if (!res.ok || data.success === false) throw new Error(data.error || '생성 실패');
+                const box = document.getElementById('visibilityBox');
+                if (box) box.innerHTML = `상품 ${data.products || 0}개 · <a href="/geo" style="color:#93c5fd">GEO</a> · <a href="/answers" style="color:#93c5fd">AEO</a> · <a href="/llms.txt" style="color:#93c5fd">LLMEO</a>`;
+                showToast('SEO·GEO·AEO·LLMEO 페이지를 만들었습니다.');
+            } catch (e) {
+                showToast('노출 페이지 실패: ' + (e.message || e));
             }
         }
 
